@@ -80,3 +80,14 @@
 /* Pages not rebuilt yet sit under the Provant header in the brand typefaces. */
 .pvl{font-family:'Red Hat Text',system-ui,sans-serif}
 .pvl h1,.pvl h2,.pvl h3,.pvl h4{font-family:'Red Hat Display',system-ui,sans-serif}
+/* Interim restyle of pages not rebuilt yet (.pvl): brand type, no gradients. */
+.pvl{color:#0B1D3A}
+.pvl h1,.pvl h2,.pvl h3{font-weight:900;letter-spacing:-0.025em}
+.pvl [class*="bg-clip-text"]{background:none !important;-webkit-text-fill-color:#0E7490;color:#0E7490 !important}
+.pvl [style*="linear-gradient"]:not([class*="bg-clip-text"]){background:#0B1D3A !important}
+.pvl [class*="bg-gradient"][class*="text-white"],.pvl button[class*="bg-gradient"],.pvl a[class*="bg-gradient"]{background:#0B1D3A !important}
+.pvl [class*="rounded-2xl"],.pvl [class*="rounded-3xl"],.pvl [class*="rounded-xl"]{border-radius:8px}
+.pvl [class*="shadow-"]{box-shadow:none}
+.pvl [class*="text-slate-4"],.pvl [class*="text-slate-5"]{color:#33425C}
+.pvl a{text-underline-offset:4px}
+.pvl [style*="background-clip"]{background:none !important;-webkit-text-fill-color:currentColor !important;color:inherit !important}

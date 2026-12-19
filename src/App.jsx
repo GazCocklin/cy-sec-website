@@ -15,6 +15,10 @@ import ProvantHomePage from '@/provant/ProvantHomePage';
 import ProvantConsultancyPage from '@/provant/ProvantConsultancyPage';
 import ProvantLearnPage from '@/provant/ProvantLearnPage';
 import ProvantGrcPage from '@/provant/ProvantGrcPage';
+import ProvantCertPage from '@/provant/ProvantCertPage';
+import ProvantStorePage from '@/provant/ProvantStorePage';
+import ProvantFooter from '@/provant/ProvantFooter';
+import { Band } from '@/provant/parts';
 import SecuritySuiteLogin from '@/pages/SecuritySuiteLogin';
 import SignUpPage from '@/pages/SignUpPage';
 import ContactPage from '@/pages/ContactPage'; 
@@ -33,12 +37,6 @@ import PlanLogicGuide from '@/pages/PlanLogicGuide';
 import SecurityCalendar from '@/pages/security-suite/SecurityCalendar';
 import LinkedinMarketingGenerator from '@/pages/LinkedinMarketingGenerator';
 import ComingSoonPage from '@/pages/ComingSoonPage';
-import StorePage from '@/pages/StorePage';
-import CySAPlusLabsPage from '@/pages/CySAPlusLabsPage';
-import SecurityPlusLabsPage from '@/pages/SecurityPlusLabsPage';
-import NetworkPlusLabsPage from '@/pages/NetworkPlusLabsPage';
-import APlusCore1LabsPage from '@/pages/APlusCore1LabsPage';
-import APlusCore2LabsPage from '@/pages/APlusCore2LabsPage';
 import WhatIsAComptiaPbqPage from '@/pages/WhatIsAComptiaPbqPage';
 import CookieConsentBanner from '@/components/CookieConsentBanner';
 import usePageTracking from '@/hooks/usePageTracking';
@@ -92,21 +90,30 @@ function AppContent() {
                               location.pathname !== '/fortify-one/login' &&
                               location.pathname !== '/fortify-one/signup';
   const isAdminPage = location.pathname.startsWith('/admin');
-  // Provant rebuild: rebuilt pages carry their own header and footer, so the
-  // legacy Navbar, Footer and top padding are switched off for them. Add each
-  // path here as its page is rebuilt.
-  const isProvantPage = ['/', '/consultancy', '/learn', '/grc'].includes(location.pathname);
+  // Provant rebuild. Three kinds of page:
+  //  - rebuilt pages carry their own Provant header and footer (isProvantPage);
+  //  - the legacy sign-in screens, the signed-in FortifyOne screens and /admin
+  //    keep the legacy Navbar and Footer (isLegacyApp);
+  //  - every other public page is not rebuilt yet, so it sits under the Provant
+  //    header band and footer until it is (isFramedPage).
+  const PROVANT_PATHS = ['/', '/consultancy', '/learn', '/grc', '/store',
+    '/comptia-cysa-plus-labs', '/comptia-security-plus-labs', '/comptia-network-plus-labs',
+    '/comptia-aplus-core1-labs', '/comptia-aplus-core2-labs'];
+  const isProvantPage = PROVANT_PATHS.includes(location.pathname);
+  const isLegacyApp = isAdminPage || location.pathname.startsWith('/fortify-one/') || location.pathname === '/login';
+  const isFramedPage = !isProvantPage && !isLegacyApp;
 
   // Homepage uses the standard fixed-navbar offset. (Was pt-0 for the old
   // immersive dark hero, which self-handled the offset; the new white
   // FortifyLearn hero needs the normal pt-24 like every other page.)
-  const mainPaddingClass = isProvantPage ? "" : (isFortifyOnePage || isAdminPage ? "pt-20" : "pt-24");
+  const mainPaddingClass = !isLegacyApp ? "" : (isFortifyOnePage || isAdminPage ? "pt-20" : "pt-24");
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
-      {!isAdminPage && !isProvantPage && <Navbar />}
+      {!isAdminPage && isLegacyApp && <Navbar />}
+      {isFramedPage && <Band id="tf-frame" />}
       
-      <div className={`flex-grow ${mainPaddingClass}`}>
+      <div className={`flex-grow ${mainPaddingClass}${isFramedPage ? ' pvl' : ''}`}>
         <main>
           <Routes>
             <Route path="/" element={<ProvantHomePage />} />
@@ -131,12 +138,12 @@ function AppContent() {
             <Route path="/fortifylearn" element={<Navigate to="/learn" replace />} />
             <Route path="/pbq-engine" element={<Navigate to="/learn" replace />} />
             <Route path="/fortifyone" element={<Navigate to="/grc" replace />} />
-            <Route path="/store" element={<StorePage />} />
-            <Route path="/comptia-cysa-plus-labs" element={<CySAPlusLabsPage />} />
-            <Route path="/comptia-security-plus-labs" element={<SecurityPlusLabsPage />} />
-            <Route path="/comptia-network-plus-labs" element={<NetworkPlusLabsPage />} />
-            <Route path="/comptia-aplus-core1-labs" element={<APlusCore1LabsPage />} />
-            <Route path="/comptia-aplus-core2-labs" element={<APlusCore2LabsPage />} />
+            <Route path="/store" element={<ProvantStorePage />} />
+            <Route path="/comptia-cysa-plus-labs" element={<ProvantCertPage key="cysa" certKey="cysa" />} />
+            <Route path="/comptia-security-plus-labs" element={<ProvantCertPage key="secplus" certKey="secplus" />} />
+            <Route path="/comptia-network-plus-labs" element={<ProvantCertPage key="netplus" certKey="netplus" />} />
+            <Route path="/comptia-aplus-core1-labs" element={<ProvantCertPage key="aplus_core1" certKey="aplus_core1" />} />
+            <Route path="/comptia-aplus-core2-labs" element={<ProvantCertPage key="aplus_core2" certKey="aplus_core2" />} />
             <Route path="/what-is-a-comptia-pbq" element={<WhatIsAComptiaPbqPage />} />
             <Route path="/coming-soon" element={<ComingSoonPage />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
@@ -179,7 +186,8 @@ function AppContent() {
         </main>
       </div>
 
-      {!isAdminPage && !isProvantPage && <Footer />}
+      {!isAdminPage && isLegacyApp && <Footer />}
+      {isFramedPage && <ProvantFooter />}
       <CookieConsentBanner />
       <Toaster />
     </div>

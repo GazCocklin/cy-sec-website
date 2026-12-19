@@ -12,6 +12,7 @@ import { triggerStripe } from '@/lib/checkout';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import HomePage from '@/pages/HomePage';
+import ProvantHomePage from '@/provant/ProvantHomePage';
 import SecuritySuiteLogin from '@/pages/SecuritySuiteLogin';
 import SignUpPage from '@/pages/SignUpPage';
 import ContactPage from '@/pages/ContactPage'; 
@@ -94,20 +95,24 @@ function AppContent() {
                               location.pathname !== '/fortify-one/login' &&
                               location.pathname !== '/fortify-one/signup';
   const isAdminPage = location.pathname.startsWith('/admin');
+  // Provant rebuild: rebuilt pages carry their own header and footer, so the
+  // legacy Navbar, Footer and top padding are switched off for them. Add each
+  // path here as its page is rebuilt.
+  const isProvantPage = ['/'].includes(location.pathname);
 
   // Homepage uses the standard fixed-navbar offset. (Was pt-0 for the old
   // immersive dark hero, which self-handled the offset; the new white
   // FortifyLearn hero needs the normal pt-24 like every other page.)
-  const mainPaddingClass = isFortifyOnePage || isAdminPage ? "pt-20" : "pt-24";
+  const mainPaddingClass = isProvantPage ? "" : (isFortifyOnePage || isAdminPage ? "pt-20" : "pt-24");
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
-      {!isAdminPage && <Navbar />}
+      {!isAdminPage && !isProvantPage && <Navbar />}
       
       <div className={`flex-grow ${mainPaddingClass}`}>
         <main>
           <Routes>
-            <Route path="/" element={<HomePage />} />
+            <Route path="/" element={<ProvantHomePage />} />
             <Route path="/training/hybrid" element={<HybridCoursesPage />} />
             <Route path="/training/self-study" element={<SelfStudyModulesPage />} />
             <Route path="/training/instructor-led" element={<InstructorLedPage />} />
@@ -173,7 +178,7 @@ function AppContent() {
         </main>
       </div>
 
-      {!isAdminPage && <Footer />}
+      {!isAdminPage && !isProvantPage && <Footer />}
       <CookieConsentBanner />
       <Toaster />
     </div>

@@ -11,8 +11,10 @@ import { triggerStripe } from '@/lib/checkout';
 
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import HomePage from '@/pages/HomePage';
 import ProvantHomePage from '@/provant/ProvantHomePage';
+import ProvantConsultancyPage from '@/provant/ProvantConsultancyPage';
+import ProvantLearnPage from '@/provant/ProvantLearnPage';
+import ProvantGrcPage from '@/provant/ProvantGrcPage';
 import SecuritySuiteLogin from '@/pages/SecuritySuiteLogin';
 import SignUpPage from '@/pages/SignUpPage';
 import ContactPage from '@/pages/ContactPage'; 
@@ -30,12 +32,7 @@ import MarketingInsights from '@/pages/MarketingInsights';
 import PlanLogicGuide from '@/pages/PlanLogicGuide';
 import SecurityCalendar from '@/pages/security-suite/SecurityCalendar';
 import LinkedinMarketingGenerator from '@/pages/LinkedinMarketingGenerator';
-import VCISOPage from '@/pages/VCISOPage';
-import DORAComplianceSprintPage from '@/pages/DORAComplianceSprintPage';
-import NIS2CompliancePage from '@/pages/NIS2CompliancePage';
 import ComingSoonPage from '@/pages/ComingSoonPage';
-import FortifyLearnPage from '@/pages/FortifyLearnPage';
-import FortifyOnePage from '@/pages/FortifyOnePage';
 import StorePage from '@/pages/StorePage';
 import CySAPlusLabsPage from '@/pages/CySAPlusLabsPage';
 import SecurityPlusLabsPage from '@/pages/SecurityPlusLabsPage';
@@ -98,7 +95,7 @@ function AppContent() {
   // Provant rebuild: rebuilt pages carry their own header and footer, so the
   // legacy Navbar, Footer and top padding are switched off for them. Add each
   // path here as its page is rebuilt.
-  const isProvantPage = ['/'].includes(location.pathname);
+  const isProvantPage = ['/', '/consultancy', '/learn', '/grc'].includes(location.pathname);
 
   // Homepage uses the standard fixed-navbar offset. (Was pt-0 for the old
   // immersive dark hero, which self-handled the offset; the new white
@@ -118,18 +115,22 @@ function AppContent() {
             <Route path="/training/instructor-led" element={<InstructorLedPage />} />
             <Route path="/training/comptia-certifications" element={<CompTIACertificationsPage />} />
             <Route path="/training/certnexus-certifications" element={<CertNexusCertificationsPage />} />
-            <Route path="/fortify-one" element={<Navigate to="/fortifyone" replace />} />
+            <Route path="/fortify-one" element={<Navigate to="/grc" replace />} />
             <Route path="/fortify-one/login" element={<SecuritySuiteLogin />} />
             <Route path="/login" element={<SecuritySuiteLogin />} />
             <Route path="/fortify-one/signup" element={<SignUpPage />} />
             <Route path="/pricing" element={<PricingPage />} />
             <Route path="/contact" element={<ContactPage />} />
-            <Route path="/vciso" element={<VCISOPage />} />
-            <Route path="/dora-compliance" element={<DORAComplianceSprintPage />} />
-            <Route path="/nis2-compliance" element={<NIS2CompliancePage />} />
-            <Route path="/fortifylearn" element={<FortifyLearnPage />} />
-            <Route path="/pbq-engine" element={<Navigate to="/fortifylearn" replace />} />
-            <Route path="/fortifyone" element={<FortifyOnePage />} />
+            <Route path="/consultancy" element={<ProvantConsultancyPage />} />
+            <Route path="/learn" element={<ProvantLearnPage />} />
+            <Route path="/grc" element={<ProvantGrcPage />} />
+            {/* Old addresses of pages folded into the Provant rebuild */}
+            <Route path="/vciso" element={<Navigate to="/consultancy#vciso" replace />} />
+            <Route path="/dora-compliance" element={<Navigate to="/consultancy#dora" replace />} />
+            <Route path="/nis2-compliance" element={<Navigate to="/consultancy#nis2" replace />} />
+            <Route path="/fortifylearn" element={<Navigate to="/learn" replace />} />
+            <Route path="/pbq-engine" element={<Navigate to="/learn" replace />} />
+            <Route path="/fortifyone" element={<Navigate to="/grc" replace />} />
             <Route path="/store" element={<StorePage />} />
             <Route path="/comptia-cysa-plus-labs" element={<CySAPlusLabsPage />} />
             <Route path="/comptia-security-plus-labs" element={<SecurityPlusLabsPage />} />
@@ -153,7 +154,7 @@ function AppContent() {
             <Route path="/fortify-one/calendar" element={<ProtectedRoute><SecurityCalendar /></ProtectedRoute>} />
 
             {/* Legacy /security-suite/* redirects → /fortify-one/* */}
-            <Route path="/security-suite" element={<Navigate to="/fortifyone" replace />} />
+            <Route path="/security-suite" element={<Navigate to="/grc" replace />} />
             <Route path="/security-suite/login" element={<Navigate to="/fortify-one/login" replace />} />
             <Route path="/security-suite/signup" element={<Navigate to="/fortify-one/signup" replace />} />
             <Route path="/security-suite/dashboard" element={<Navigate to="/fortify-one/dashboard" replace />} />

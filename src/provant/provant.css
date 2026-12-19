@@ -1,6 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800;900&family=Red+Hat+Text:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800;900&family=Red+Hat+Text:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap');
+/* Provant rebuild. Rules come from the approved design canvas; one line per rule set. */
 .pv a{color:#0B1D3A}
 .pv a:hover{color:#0E7490}
+.pv .pvmenu a{color:#FFFFFF}
 .mb{display:none}
 @media (max-width:720px){.nl{display:none !important}.mb{display:inline-flex}.bigtick{height:140px !important;top:84px !important;right:-40px !important}}
 .tf{animation:field 1.5s .1s steps(20,end) backwards}
@@ -65,3 +67,8 @@
 @media (prefers-reduced-motion: reduce){.ex *{transition:none !important;animation:none !important}}
 .exalt{display:none}
 @media (max-width:720px){.exwrap{display:none}.exalt{display:block}}
+.tk{animation:draw .45s cubic-bezier(.2,.7,.2,1) backwards}
+@media (prefers-reduced-motion: reduce){.tf,.bigtick,.tk{animation:none}}
+.ap{animation:ap .35s ease-out backwards}
+@keyframes ap{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.tf,.ap{animation:none}}

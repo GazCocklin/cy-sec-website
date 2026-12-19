@@ -93,6 +93,7 @@ export default function BasketDrawer({ onCheckout }) {
               width: 400,
               maxWidth: '92vw',
               boxShadow: '-24px 0 60px rgba(11,29,58,0.22)',
+              fontFamily: "'Red Hat Text', system-ui, sans-serif",
             }}
           >
             {/* Header */}
@@ -102,7 +103,7 @@ export default function BasketDrawer({ onCheckout }) {
             >
               <h2
                 className="font-extrabold"
-                style={{ fontSize: 18, letterSpacing: '-0.3px', color: '#0B1D3A' }}
+                style={{ fontSize: 22, letterSpacing: '-0.3px', color: '#0B1D3A', fontFamily: "'Red Hat Display', system-ui, sans-serif" }}
               >
                 Your basket
               </h2>
@@ -121,7 +122,7 @@ export default function BasketDrawer({ onCheckout }) {
               {isEmpty ? (
                 <p
                   className="text-center"
-                  style={{ fontSize: 14, color: '#94a3b8', padding: '48px 8px', textWrap: 'pretty' }}
+                  style={{ fontSize: 15, color: '#33425C', padding: '48px 8px', textWrap: 'pretty' }}
                 >
                   Nothing here yet. Add a lab pack and it will appear without leaving this page.
                 </p>
@@ -147,7 +148,7 @@ export default function BasketDrawer({ onCheckout }) {
                           type="button"
                           onClick={() => remove(key)}
                           className="underline transition-colors"
-                          style={{ fontSize: 12, color: '#94a3b8', marginTop: 8 }}
+                          style={{ fontSize: 14, color: '#33425C', marginTop: 8 }}
                           onMouseEnter={e => { e.currentTarget.style.color = '#dc2626'; }}
                           onMouseLeave={e => { e.currentTarget.style.color = '#94a3b8'; }}
                         >
@@ -169,9 +170,9 @@ export default function BasketDrawer({ onCheckout }) {
               {upsell && (
                 <div
                   style={{
-                    background: '#e0f2f9',
-                    border: '1px solid rgba(8,145,178,0.25)',
-                    borderRadius: 12,
+                    background: '#F1F5F9',
+                    border: '1px solid #C5D0DE',
+                    borderRadius: 8,
                     padding: '16px 18px',
                     margin: '20px 0',
                   }}
@@ -185,8 +186,8 @@ export default function BasketDrawer({ onCheckout }) {
                     onClick={() => switchToBundle(upsell.certKey, upsell.bundleKey)}
                     className="mt-3 text-white transition-all hover:brightness-110"
                     style={{
-                      fontSize: 13, fontWeight: 700, background: '#0891B2',
-                      borderRadius: 9, padding: '9px 14px',
+                      fontSize: 14, fontWeight: 700, background: '#0B1D3A',
+                      borderRadius: 8, padding: '11px 16px',
                     }}
                   >
                     Switch to the bundle — {formatPrice(upsell.bundlePrice)}
@@ -198,11 +199,11 @@ export default function BasketDrawer({ onCheckout }) {
             {/* Footer */}
             <div
               className="shrink-0"
-              style={{ background: '#F4F7FA', borderTop: '1px solid #e2e8f0', padding: '20px 28px 24px' }}
+              style={{ background: '#F1F5F9', borderTop: '1px solid #C5D0DE', padding: '20px 28px 24px' }}
             >
               <div className="flex items-baseline justify-between mb-4">
-                <span style={{ fontSize: 14, color: '#64748b' }}>Total</span>
-                <span style={{ fontSize: 24, fontWeight: 800, letterSpacing: '-0.5px', color: '#0B1D3A' }}>
+                <span style={{ fontSize: 15, color: '#33425C' }}>Total</span>
+                <span style={{ fontSize: 30, fontWeight: 900, letterSpacing: '-0.03em', color: '#0B1D3A', fontFamily: "'Red Hat Display', system-ui, sans-serif" }}>
                   {formatPrice(total)}
                 </span>
               </div>
@@ -212,13 +213,13 @@ export default function BasketDrawer({ onCheckout }) {
                 onClick={() => { if (!isEmpty) onCheckout?.(); }}
                 className="w-full text-white transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:hover:brightness-100"
                 style={{
-                  fontSize: 15, fontWeight: 700, padding: 15, borderRadius: 12,
-                  background: isEmpty ? '#cbd5e1' : 'linear-gradient(135deg,#0B1D3A,#0891B2)',
+                  fontSize: 16, fontWeight: 700, padding: 15, borderRadius: 8,
+                  background: isEmpty ? '#8FA1BD' : '#0B1D3A',
                 }}
               >
                 Checkout
               </button>
-              <p className="text-center" style={{ fontSize: 12, color: '#94a3b8', marginTop: 10 }}>
+              <p className="text-center" style={{ fontSize: 14, color: '#33425C', marginTop: 10 }}>
                 Lifetime access · 14-day refund before you start a lab
               </p>
             </div>

@@ -116,7 +116,7 @@ export default function CheckoutModal({ basket, onClose }) {
         {error && <p className="text-red-600 text-xs bg-red-50 border border-red-200 rounded-lg px-3 py-2">{error}</p>}
         <button type="submit" disabled={loading}
           className="w-full py-3.5 rounded-xl font-bold text-white text-sm flex items-center justify-center gap-2 transition-all hover:brightness-110 disabled:opacity-60"
-          style={{ background: 'linear-gradient(135deg,#0B1D3A,#0891B2)' }}>
+          style={{ background: '#0B1D3A' }}>
           {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <LogIn className="w-4 h-4" />}
           {loading ? 'Please wait…'
             : tab === 'signin' ? `Sign In & Pay £${displayPrice.toFixed(2)}`

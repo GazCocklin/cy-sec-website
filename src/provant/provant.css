@@ -91,3 +91,16 @@
 .pvl [class*="text-slate-4"],.pvl [class*="text-slate-5"]{color:#33425C}
 .pvl a{text-underline-offset:4px}
 .pvl [style*="background-clip"]{background:none !important;-webkit-text-fill-color:currentColor !important;color:inherit !important}
+/* Long-form article body (PBQ guide). Overrides the utility classes carried over with the prose. */
+.pvart p{font-size:18px;line-height:1.6;color:#33425C;margin:0 0 20px}
+.pvart h2{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:900;font-size:clamp(30px,3.4vw,42px);line-height:1.05;letter-spacing:-0.025em;color:#0B1D3A;margin:64px 0 16px}
+.pvart h3{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:22px;line-height:1.2;color:#0B1D3A;margin:28px 0 8px}
+.pvart strong{color:#0B1D3A}
+.pvart code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.88em;background:#F1F5F9;border:1px solid #C5D0DE;border-radius:4px;padding:1px 6px;color:#0B1D3A}
+.pvart ul{font-size:17px}
+.pvart li{font-size:17px;color:#33425C}
+.pvart > div[class*="rounded-2xl"]{background:#F1F5F9;border:1px solid #C5D0DE;border-radius:0;padding:28px}
+.pvart > div[class*="rounded-2xl"] > p:first-child{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:20px;letter-spacing:0;text-transform:none;color:#0B1D3A;margin:0 0 12px}
+.pvart > div[class*="rounded-2xl"] li > span:first-child{display:none}
+.exm{display:none}
+@media (max-width:720px){.exm{display:block}.pvart{padding-left:24px !important;padding-right:24px !important}}

@@ -7,15 +7,21 @@ import useProvantPage, { prefersStill } from './useProvantPage';
 import './provant.css';
 
 // Markup follows the approved design canvas (Provant brand directions).
+// The phone version of the explainer (className "exm") is hand-built here; it has no canvas design yet.
+const MOB_ASKS = ['Auditor', 'The board', 'Regulator', 'Customers', 'Insurer', 'Procurement', 'Exam board', 'Your team'];
+const MOB_LINES = [['Consultancy', 'vCISO and readiness'], ['Learn', 'Workforce training'], ['GRC', 'Risk and compliance']];
+const MOB_OUTS = ['Audit ready', 'A board report', 'A certified team'];
 export default function ProvantHomePage() {
   useProvantPage();
   // Explainer: each step adds an "on-N" class; provant.css does the rest.
   const wrapRef = useRef(null);
+  const mobRef = useRef(null);
   const [t, setT] = useState(16);
   const [rs, setRs] = useState(false);
   const [k, setK] = useState(0.9333);
   useEffect(() => {
     const wrap = wrapRef.current;
+    const mob = mobRef.current;
     if (!wrap) return undefined;
     const waits = [500, 260, 260, 260, 260, 260, 260, 260, 260, 1100, 1900, 1200, 600, 420, 420, 700, 1100];
     const fit = () => { if (wrap.clientWidth) setK(wrap.clientWidth / 1200); };
@@ -38,9 +44,10 @@ export default function ProvantHomePage() {
       timer = setTimeout(() => { setRs(false); timer = setTimeout(go, waits[0]); }, 80);
     };
     const io = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting && !played) { played = true; play(); }
+      if (entries.some((en) => en.isIntersecting) && !played) { played = true; play(); }
     }, { threshold: 0.4 });
     io.observe(wrap);
+    if (mob) io.observe(mob);
     return () => { clearTimeout(timer); io.disconnect(); if (ro) ro.disconnect(); };
   }, []);
   let cls = 'ex';
@@ -107,7 +114,20 @@ export default function ProvantHomePage() {
 </div>
 </div>
 </div>
-<h2 className="exalt" style={{"margin": "0", "fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "900", "letterSpacing": "-0.025em", "lineHeight": "1.02", "fontSize": "clamp(38px, 5.6vw, 76px)", "maxWidth": "900px"}}>One firm for the advice, the training and the tooling.</h2>
+<div ref={mobRef} className="exm" role="img" aria-label="How Provant works. Demands for proof arrive from every direction. Provant steps in with Consultancy, Learn and GRC. The result is proof you can show: audit ready, a board report, and a certified team." style={{ background: '#0B1D3A', color: '#FFFFFF', padding: '32px 22px 36px', margin: '0 -16px' }}>
+<div aria-hidden="true" style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
+<div style={{ fontFamily: "'Red Hat Display', system-ui, sans-serif", fontWeight: 900, fontSize: '36px', lineHeight: 1, letterSpacing: '-0.035em', minHeight: '72px' }}>{t < 10 ? <>Everyone wants <span style={{ color: '#35C3DE' }}>proof.</span></> : (t < 16 ? <>Provant steps <span style={{ color: '#35C3DE' }}>in.</span></> : <>Security you can <span style={{ color: '#35C3DE' }}>prove.</span></>)}</div>
+<div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+{MOB_ASKS.map((a, i) => (<div key={a} style={{ background: '#FFFFFF', color: '#0B1D3A', borderRadius: '8px', padding: '8px 12px', fontWeight: 700, fontSize: '15px', opacity: t > i ? (t >= 10 ? 0.55 : 1) : 0, transform: t > i ? 'none' : 'translateY(14px) scale(.8)', transition: 'opacity .35s, transform .5s cubic-bezier(.2,1.5,.4,1)' }}>{a}</div>))}
+</div>
+<div style={{ background: '#FFFFFF', color: '#0B1D3A', borderRadius: '12px', padding: '6px 18px', opacity: t >= 11 ? 1 : 0, transform: t >= 11 ? 'none' : 'translateY(18px)', transition: 'opacity .45s, transform .6s cubic-bezier(.2,1.4,.4,1)' }}>
+{MOB_LINES.map(([name, note], i) => (<div key={name} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', borderTop: i ? '1px solid #DCE4EE' : 0, padding: '12px 0' }}><div><div style={{ fontFamily: "'Red Hat Display', system-ui, sans-serif", fontWeight: 800, fontSize: '18px', lineHeight: 1.15 }}>{name}</div><div style={{ fontSize: '14px', color: '#33425C' }}>{note}</div></div><div style={{ flex: 'none', width: '46px', height: '26px', borderRadius: '13px', position: 'relative', background: t >= 12 + i ? '#0891B2' : '#C5D0DE', transition: 'background .3s' }}><div style={{ position: 'absolute', left: '3px', top: '3px', width: '20px', height: '20px', borderRadius: '50%', background: '#FFFFFF', transform: t >= 12 + i ? 'translateX(20px)' : 'none', transition: 'transform .3s cubic-bezier(.2,1.4,.4,1)' }}></div></div></div>))}
+</div>
+<div style={{ display: 'flex', flexDirection: 'column' }}>
+{MOB_OUTS.map((o, i) => (<div key={o} style={{ display: 'flex', alignItems: 'center', gap: '14px', borderTop: '1px solid #2B3D5C', padding: '14px 0', fontWeight: 700, opacity: t >= 15 ? 1 : 0, transform: t >= 15 ? 'none' : 'translateX(24px)', transition: `opacity .45s ${i * 0.14}s, transform .6s ${i * 0.14}s cubic-bezier(.2,1.3,.4,1)` }}><svg viewBox="-2 -742 701 742" style={{ height: '20px', width: 'auto', flex: 'none', clipPath: t >= 16 ? 'inset(0 0 0 0)' : 'inset(0 100% 0 0)', transition: `clip-path .45s ${i * 0.18}s cubic-bezier(.2,.7,.2,1)` }}><path fill="#35C3DE" d="M224 0 -2 -529H174L305 -205L522.1203703703704 -742.0H698.9981096408318L382 0Z"></path></svg>{o}</div>))}
+</div>
+</div>
+</div>
 <div id="advisory" style={{"display": "flex", "flexWrap": "wrap", "gap": "36px 64px", "alignItems": "center", "padding": "56px 0"}}>
 <div style={{"flex": "1 1 380px", "minWidth": "0", "display": "flex", "flexDirection": "column", "gap": "20px", "alignItems": "flex-start"}}>
 <h3 style={{"margin": "0", "fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "900", "letterSpacing": "-0.025em", "lineHeight": "1.02", "fontSize": "46px"}}>Consultancy</h3>

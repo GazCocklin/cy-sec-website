@@ -19,11 +19,12 @@ import ProvantCertPage from '@/provant/ProvantCertPage';
 import ProvantStorePage from '@/provant/ProvantStorePage';
 import ProvantTrainingPage from '@/provant/ProvantTrainingPage';
 import ProvantAboutPage from '@/provant/ProvantAboutPage';
+import ProvantContactPage from '@/provant/ProvantContactPage';
+import ProvantPbqPage from '@/provant/ProvantPbqPage';
 import ProvantFooter from '@/provant/ProvantFooter';
 import { Band } from '@/provant/parts';
 import SecuritySuiteLogin from '@/pages/SecuritySuiteLogin';
 import SignUpPage from '@/pages/SignUpPage';
-import ContactPage from '@/pages/ContactPage'; 
 import LeadMagnetPage from '@/pages/LeadMagnetPage';
 import PrivacyPolicy from '@/pages/PrivacyPolicy';
 import TermsOfService from '@/pages/TermsOfService';
@@ -32,7 +33,6 @@ import MarketingInsights from '@/pages/MarketingInsights';
 import PlanLogicGuide from '@/pages/PlanLogicGuide';
 import SecurityCalendar from '@/pages/security-suite/SecurityCalendar';
 import LinkedinMarketingGenerator from '@/pages/LinkedinMarketingGenerator';
-import WhatIsAComptiaPbqPage from '@/pages/WhatIsAComptiaPbqPage';
 import CookieConsentBanner from '@/components/CookieConsentBanner';
 import usePageTracking from '@/hooks/usePageTracking';
 
@@ -91,7 +91,7 @@ function AppContent() {
   //    keep the legacy Navbar and Footer (isLegacyApp);
   //  - every other public page is not rebuilt yet, so it sits under the Provant
   //    header band and footer until it is (isFramedPage).
-  const PROVANT_PATHS = ['/', '/consultancy', '/learn', '/grc', '/store', '/training', '/about',
+  const PROVANT_PATHS = ['/', '/consultancy', '/learn', '/grc', '/store', '/training', '/about', '/contact', '/what-is-a-comptia-pbq',
     '/comptia-cysa-plus-labs', '/comptia-security-plus-labs', '/comptia-network-plus-labs',
     '/comptia-aplus-core1-labs', '/comptia-aplus-core2-labs'];
   const isProvantPage = PROVANT_PATHS.includes(location.pathname);
@@ -124,7 +124,7 @@ function AppContent() {
             <Route path="/login" element={<SecuritySuiteLogin />} />
             <Route path="/fortify-one/signup" element={<SignUpPage />} />
             <Route path="/pricing" element={<Navigate to="/store" replace />} />
-            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/contact" element={<ProvantContactPage />} />
             <Route path="/consultancy" element={<ProvantConsultancyPage />} />
             <Route path="/learn" element={<ProvantLearnPage />} />
             <Route path="/grc" element={<ProvantGrcPage />} />
@@ -141,7 +141,7 @@ function AppContent() {
             <Route path="/comptia-network-plus-labs" element={<ProvantCertPage key="netplus" certKey="netplus" />} />
             <Route path="/comptia-aplus-core1-labs" element={<ProvantCertPage key="aplus_core1" certKey="aplus_core1" />} />
             <Route path="/comptia-aplus-core2-labs" element={<ProvantCertPage key="aplus_core2" certKey="aplus_core2" />} />
-            <Route path="/what-is-a-comptia-pbq" element={<WhatIsAComptiaPbqPage />} />
+            <Route path="/what-is-a-comptia-pbq" element={<ProvantPbqPage />} />
             <Route path="/coming-soon" element={<Navigate to="/" replace />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms-of-service" element={<TermsOfService />} />

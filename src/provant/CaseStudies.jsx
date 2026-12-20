@@ -9,6 +9,15 @@
 // The diagrams show the method of each piece of work, not its findings. They hold
 // no client data, and the section says they are illustrative. Do not turn them
 // into charts with numbers unless Gaz supplies real figures.
+//
+// The photographs are stock images from Unsplash (free licence), cropped and
+// tinted navy by /home/claude/tools/duo.py at build time of this change. They are
+// generic on purpose: no identifiable ground, building or office, so a photo can
+// never point at a client. The section says they are stock. Sources:
+//   sport.jpg            photo-1659617929571-98383e4baf82  Steve DiMatteo
+//   government.jpg       photo-1594025598468-f2ac06104cb6  Darryl Low
+//   private-equity.jpg   photo-1431540015161-0bf868a2d407  Benjamin Child
+//   threat-modelling.jpg photo-1544197150-b99a580bb7a8     Jordan Harrison
 import React from 'react';
 import { DISPLAY, WRAP, H2, Tick, TICK } from './parts';
 import './provant.css';
@@ -39,7 +48,7 @@ function ArchVisual() {
   );
 }
 
-// 2. Programme: several consultants, one scoring standard, twenty organisations.
+// 2. Programme: several consultants, one scoring standard, twenty organisations (a private equity firm's).
 function ProgrammeVisual() {
   const dots = [];
   for (let r = 0; r < 4; r += 1) for (let c = 0; c < 5; c += 1) dots.push([286 + c * 22, 58 + r * 28, r * 5 + c]);
@@ -102,28 +111,28 @@ function CafVisual() {
 
 const CASES = [
   {
-    sector: 'Professional sport', Visual: ArchVisual,
+    sector: 'Professional sport', Visual: ArchVisual, photo: 'sport',
     title: 'Security architecture review of a data-sharing platform',
     problem: 'A professional sports club was sharing internal data through a cloud-hosted platform and wanted an independent view of how well it was protected.',
     done: 'A security architecture review of the platform, carried out by one of our consultants.',
     tags: ['Architecture review', 'Cloud platform'],
   },
   {
-    sector: "Arm's-length government body", Visual: CafVisual,
+    sector: "Arm's-length government body", Visual: CafVisual, photo: 'government',
     title: 'Assessment against the NCSC Cyber Assessment Framework',
     problem: "An arm's-length government body needed its security assessed against the NCSC Cyber Assessment Framework.",
     done: "A CAF assessment across the framework's four objectives and fourteen principles, led by one of our consultants.",
     tags: ['NCSC CAF', 'Public sector'],
   },
   {
-    sector: 'Multi-client programme', Visual: ProgrammeVisual,
+    sector: 'Private equity', Visual: ProgrammeVisual, photo: 'private-equity',
     title: 'Twenty organisations, one scoring standard',
-    problem: 'Security maturity assessments across twenty organisations, delivered by several consultants, had to give scores that could be compared with each other and year on year.',
+    problem: 'A private equity firm wanted security maturity assessed across twenty organisations in its portfolio. With several consultants delivering, the scores had to be comparable with each other and year on year.',
     done: 'The programme was scheduled and run to a single scoring standard, so two consultants looking at the same evidence reach the same score.',
-    tags: ['Maturity assessment', '20 organisations'],
+    tags: ['Maturity assessment', 'Private equity', '20 organisations'],
   },
   {
-    sector: 'Threat modelling', Visual: PathVisual,
+    sector: 'Threat modelling', Visual: PathVisual, photo: 'threat-modelling',
     title: 'Attack paths mapped before a test was run',
     problem: 'An organisation wanted to see how an attacker could move through its estate, starting from its own asset and threat list and not from penetration test findings.',
     done: 'Attack path maps built from threat modelling, with each step mapped to MITRE ATT&CK, the CIS Controls and MITRE ATLAS.',
@@ -139,11 +148,12 @@ export default function CaseStudies() {
       <div style={{ ...WRAP, paddingTop: '88px', paddingBottom: '96px' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px 64px', alignItems: 'flex-end', justifyContent: 'space-between', paddingBottom: '44px' }}>
           <h2 style={{ ...H2, fontSize: 'clamp(40px, 5.6vw, 76px)', flex: '1 1 420px', minWidth: 0 }}>Consultant case studies.</h2>
-          <p style={{ margin: 0, flex: '1 1 320px', minWidth: 0, maxWidth: '460px', color: '#33425C' }}>Work our consultants have led for other organisations. Names and identifying detail are withheld, and the diagrams are illustrative.</p>
+          <p style={{ margin: 0, flex: '1 1 320px', minWidth: 0, maxWidth: '460px', color: '#33425C' }}>Work our consultants have led for other organisations. Names and identifying detail are withheld. The photographs are stock images and the diagrams are illustrative.</p>
         </div>
         <div className="sq cases">
           {CASES.map((c, i) => (
             <article key={c.title} className="case">
+              <div className="case-photo"><img src={`/provant/cases/${c.photo}.jpg`} alt="" width="1280" height="480" loading="lazy" decoding="async" /></div>
               <div className="case-vis"><c.Visual /></div>
               <div className="case-body">
                 <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '12px' }}>

@@ -123,7 +123,7 @@ function SprintCard({ run }) {
 
 // True shortly after mount, so entrance transitions run. A timer backs up the
 // animation frame because a tab opened in the background gets no frames.
-function useArrive() {
+export function useArrive() {
   const [on, setOn] = useState(prefersStill());
   useEffect(() => {
     const id = requestAnimationFrame(() => setOn(true));
@@ -298,29 +298,17 @@ export function LearnVisual() {
   );
 }
 
+// Homepage GRC visual: the home screen of the Provant GRC mock-up with its fix-first
+// list in front. Mock-up captures with example data (see GrcSections.jsx); the
+// product is in development.
 export function GrcVisual() {
   const ref = useRef(null);
   const seen = useSeen(ref, 0.35);
-  const n = useStepper(seen, 2, 900, 700);
   return (
     <div ref={ref} className={`lv lv-grc${seen ? ' lv-on' : ''}`}>
-      <div className="lv-base" style={{ background: '#FFFFFF', border: '1px solid #C5D0DE', padding: '44px 44px 130px', boxSizing: 'border-box', display: 'flex', flexWrap: 'wrap', gap: '24px 44px', alignItems: 'center', boxShadow: '0 30px 60px -32px rgba(11,29,58,.35)' }}>
-        <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 'clamp(96px, 12vw, 168px)', lineHeight: 0.85, letterSpacing: '-0.05em', color: '#0B1D3A' }}>6+</div>
-        <div style={{ flex: '1 1 200px', minWidth: 0, display: 'flex', flexDirection: 'column' }}>
-          <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '24px', lineHeight: 1.2, paddingBottom: '16px' }}>compliance frameworks in one platform</div>
-          <div style={{ borderTop: '1px solid #C5D0DE', padding: '12px 0', fontWeight: 500 }}>Unlimited users</div>
-          <div style={{ borderTop: '1px solid #C5D0DE', borderBottom: '1px solid #C5D0DE', padding: '12px 0', fontWeight: 500 }}>Board-ready PDF reports</div>
-        </div>
-      </div>
-      <div className="lv-over lv-over-br" role="img" aria-label="A questionnaire answer being drafted: Is multi-factor authentication enforced for remote access? Yes, from your answer that two-step sign-in is on for every member of staff.">
-        <div aria-hidden="true" style={{ background: '#0B1D3A', color: '#FFFFFF', borderRadius: '10px', padding: '20px 22px', boxShadow: '0 30px 60px -22px rgba(11,29,58,.6)' }}>
-          <div style={{ fontSize: '13px', color: '#B8C4D6' }}>Supplier security questionnaire · question 12 of 62</div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px', marginTop: '8px' }}>
-            <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '18px', lineHeight: 1.25 }}>Is multi-factor authentication enforced for remote access?</div>
-            <div style={{ flex: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px', borderRadius: '6px', padding: '4px 10px', fontWeight: 700, fontSize: '14px', background: n >= 1 ? '#35C3DE' : 'transparent', color: n >= 1 ? '#0B1D3A' : '#B8C4D6', border: `1px solid ${n >= 1 ? '#35C3DE' : '#2B3D5C'}`, transition: 'background .35s, color .35s, border-color .35s' }}>{n >= 1 ? <><Tick h={11} color="#0B1D3A" />Yes</> : 'Drafting'}</div>
-          </div>
-          <div style={{ fontSize: '15px', color: '#D5DEEB', marginTop: '10px', opacity: n >= 2 ? 1 : 0, transform: n >= 2 ? 'none' : 'translateY(6px)', transition: 'opacity .4s, transform .4s' }}>From your answer: two-step sign-in is on for every member of staff.</div>
-        </div>
+      <img className="lv-base gshot gshot-light" src="/provant/grc/home.webp" width="2880" height="1366" loading="lazy" alt="Provant GRC home screen: 22 of 36 controls in place today, with each control shown by area" />
+      <div className="lv-over lv-over-br" style={{ width: 'min(46%, 250px)' }}>
+        <img className="gshot gshot-light" src="/provant/grc/fix-first.webp" width="950" height="976" loading="lazy" alt="Fix first: three actions in priority order, each with an owner and a due date" />
       </div>
     </div>
   );

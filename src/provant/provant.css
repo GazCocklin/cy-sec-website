@@ -281,3 +281,17 @@
 .asx-card{background:#071225;border:1px solid #2B3D5C;border-radius:10px;padding:26px 26px 18px;display:flex;flex-direction:column;box-sizing:border-box;scroll-margin-top:24px}
 @media (max-width:1000px){.asx{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.asx{grid-template-columns:minmax(0,1fr)}}
+
+/* Provant GRC page: mock-up screens */
+.gshot{display:block;width:100%;height:auto;border-radius:12px}
+.gshot-light{border:1px solid #C5D0DE;box-shadow:0 30px 60px -30px rgba(11,29,58,.45)}
+.gshot-dark{border:1px solid #2B3D5C;box-shadow:0 34px 70px -24px rgba(1,6,16,.85)}
+.gh-stage{position:relative;margin:60px 0 -170px;z-index:1}
+.gh-stage .gh-a{position:relative}
+.gh-b{right:-34px;bottom:-64px;width:32%;z-index:2}
+.gh-after{padding-top:270px !important}
+.gdoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px;align-items:start}
+.gsteps{list-style:none;margin:0;padding:52px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px}
+.gsteps li{border-top:3px solid #0B1D3A;padding-top:14px}
+@media (max-width:900px){.gdoes{grid-template-columns:minmax(0,1fr)}.gsteps{grid-template-columns:repeat(2,minmax(0,1fr))}.gh-b{right:-14px;width:40%}}
+@media (max-width:640px){.gh-stage{margin:40px 0 -80px}.gh-b{display:none}.gh-after{padding-top:112px !important}.gsteps{grid-template-columns:minmax(0,1fr)}}

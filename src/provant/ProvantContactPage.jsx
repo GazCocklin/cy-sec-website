@@ -17,8 +17,8 @@ const CONTACT_FORM_SECRET = 'I0EaNqHxvPPlvuqbWZnpokVefeXReIpfUfDXCIUlQYk';
 // Values are stored with each submission, so they are unchanged; only labels moved to Provant names.
 const INTERESTS = [
   { value: 'vciso', label: 'Virtual CISO' },
-  { value: 'dora', label: 'DORA sprint' },
-  { value: 'nis2', label: 'NIS2 review' },
+  { value: 'dora', label: 'DORA readiness' },
+  { value: 'nis2', label: 'NIS2 readiness' },
   { value: 'training', label: 'Training' },
   { value: 'fortifyone', label: 'Provant GRC' },
   { value: 'fortifylearn', label: 'Provant Learn' },

@@ -245,7 +245,24 @@
 @media (max-width:900px){.cl{grid-template-columns:repeat(3,minmax(0,1fr))}.cl li{height:96px}}
 @media (max-width:480px){.cl{grid-template-columns:repeat(2,minmax(0,1fr))}.cl li{height:88px;padding:0 14px}}
 /* Consultant case studies */
-.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
-.case{background:#FFFFFF;border-radius:10px;padding:28px 28px 26px;box-shadow:0 30px 60px -34px rgba(11,29,58,.45);display:flex;flex-direction:column;box-sizing:border-box}
-@media (min-width:1001px){.cases .case:nth-child(2){margin-top:36px;margin-bottom:-36px}}
-@media (max-width:1000px){.cases{grid-template-columns:minmax(0,1fr);gap:18px}}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:stretch}
+.case{background:#FFFFFF;border-radius:10px;box-shadow:0 30px 60px -34px rgba(11,29,58,.45);display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box}
+.case-vis{background:#0B1D3A;padding:10px 18px}
+.case-vis svg{display:block;width:100%;height:auto;max-height:230px}
+.case-body{padding:26px 28px 26px;display:flex;flex-direction:column;flex:1 1 auto}
+@media (max-width:820px){.cases{grid-template-columns:minmax(0,1fr);gap:20px}}
+/* Diagram parts animate once their card's block has been revealed */
+.cv-rise{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.cv-pop{opacity:0;transition:opacity .35s;transition-delay:var(--d,0s)}
+.cv-draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset var(--t,.5s) cubic-bezier(.4,0,.2,1);transition-delay:var(--d,0s)}
+.cv-fill{fill:#16305A;transition:fill .35s;transition-delay:var(--d,0s)}
+.sq-on .cv-rise{opacity:1;transform:none}
+.sq-on .cv-pop{opacity:1}
+.sq-on .cv-draw{stroke-dashoffset:0}
+.sq-on .cv-fill{fill:#35C3DE}
+@media (prefers-reduced-motion:reduce){.cv-rise,.cv-pop{opacity:1;transform:none;transition:none}.cv-draw{stroke-dashoffset:0;transition:none}.cv-fill{fill:#35C3DE;transition:none}}
+/* Assessment types */
+.asx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.asx-card{background:#071225;border:1px solid #2B3D5C;border-radius:10px;padding:26px 26px 18px;display:flex;flex-direction:column;box-sizing:border-box;scroll-margin-top:24px}
+@media (max-width:1000px){.asx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.asx{grid-template-columns:minmax(0,1fr)}}

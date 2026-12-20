@@ -105,14 +105,14 @@ function ScoreCard({ run }) {
 function SprintCard({ run }) {
   const n = useStepper(run, 3, 520, 1500);
   return (
-    <div role="img" aria-label="DORA compliance sprint, week 6 of 8" style={{ background: '#FFFFFF', color: '#0B1D3A', borderRadius: '10px', padding: '16px 18px 18px', boxShadow: '0 28px 60px -22px rgba(1,6,16,.85)' }}>
+    <div role="img" aria-label="An assessment in progress, at step 3 of 4" style={{ background: '#FFFFFF', color: '#0B1D3A', borderRadius: '10px', padding: '16px 18px 18px', boxShadow: '0 28px 60px -22px rgba(1,6,16,.85)' }}>
       <div aria-hidden="true">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px' }}>
-          <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '16px', whiteSpace: 'nowrap' }}>DORA sprint</div>
-          <div style={{ fontSize: '13px', color: '#33425C', whiteSpace: 'nowrap' }}>Week 6 of 8</div>
+          <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '16px', whiteSpace: 'nowrap' }}>Assessment</div>
+          <div style={{ fontSize: '13px', color: '#33425C', whiteSpace: 'nowrap' }}>Step 3 of 4</div>
         </div>
         <div style={{ display: 'flex', gap: '4px', marginTop: '12px' }}>
-          {[2, 3, 2, 1].map((w, i) => (
+          {[1, 1, 1, 1].map((w, i) => (
             <div key={i} style={{ flex: `${w} 1 0`, height: '8px', background: i < n ? '#0891B2' : '#DCE4EE', transition: 'background .35s' }} />
           ))}
         </div>
@@ -402,9 +402,9 @@ export function useRevealAll() {
   }, []);
 }
 
-const PHASES = [['Weeks 1 to 2', 'Discovery and scoping'], ['Weeks 3 to 5', 'Gap assessment'], ['Weeks 6 to 7', 'Remediation strategy'], ['Week 8 onward', 'Implementation support']];
+const PHASES = [['Step 1', 'Scope agreed'], ['Step 2', 'Evidence and interviews'], ['Step 3', 'Findings ranked'], ['Step 4', 'Prioritised plan']];
 
-// Consultancy hero: the sprint's four phases stepping through, the NIS2 reporting
+// Consultancy hero: an assessment's four steps ticking through, the NIS2 reporting
 // clock running, and one deliverable. All wording is from the page below it.
 export function ConsultStage() {
   const ref = useRef(null);
@@ -424,11 +424,11 @@ export function ConsultStage() {
   return (
     <div ref={ref} className={`cs${on ? ' hv-on' : ''}`}>
       <div className="hv-in cs-a" style={{ '--i': 1 }}><div className="hv-l" style={{ '--d': 20 }}>
-        <div role="img" aria-label="DORA compliance sprint: eight weeks in four phases, from discovery and scoping to implementation support" style={{ background: '#FFFFFF', color: '#0B1D3A', borderRadius: '10px', padding: '20px 22px 8px', boxShadow: SHADOW_DARK }}>
+        <div role="img" aria-label="An assessment in four steps: scope agreed, evidence and interviews, findings ranked, prioritised plan" style={{ background: '#FFFFFF', color: '#0B1D3A', borderRadius: '10px', padding: '20px 22px 8px', boxShadow: SHADOW_DARK }}>
           <div aria-hidden="true">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px', paddingBottom: '12px' }}>
-              <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '18px' }}>DORA sprint</div>
-              <div style={{ fontSize: '14px', color: '#33425C' }}>8 weeks</div>
+              <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '18px' }}>Assessment</div>
+              <div style={{ fontSize: '14px', color: '#33425C' }}>Scoped to you</div>
             </div>
             {PHASES.map(([when, what], i) => (
               <div key={what} style={{ display: 'flex', alignItems: 'center', gap: '14px', borderTop: '1px solid #DCE4EE', padding: '11px 0' }}>

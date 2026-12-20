@@ -15,7 +15,7 @@ const FACTS = [
   ['Accredited trainer', 'APMG-accredited for CISM and CRISC, and a BCS end-point assessor.'],
 ];
 const DOES = [
-  ['Consultancy', 'A virtual CISO for the ongoing job, and fixed-scope readiness work for DORA and NIS2.', '/consultancy'],
+  ['Consultancy', 'A virtual CISO for the ongoing job, and fixed-scope assessments that show where you stand.', '/consultancy'],
   ['Learn', 'Hands-on CompTIA exam preparation, with live labs and timed mock exams.', '/learn'],
   ['Training', 'CompTIA and CertNexus certifications: self-study, instructor-led or hybrid.', '/training'],
   ['GRC', 'Cyber risk and compliance in one place, with reports a board can read.', '/grc'],

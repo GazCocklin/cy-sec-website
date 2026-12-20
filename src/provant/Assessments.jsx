@@ -1,0 +1,72 @@
+// The Assessments section of the Consultancy page. Decided by Gaz, 20 Dec 2026:
+// DORA and NIS2 are assessment types alongside the others, not separate packages;
+// there is no fixed "eight-week sprint" and no fixed price. Every type is scoped
+// on enquiry. The ids "dora" and "nis2" are kept because the old /dora-compliance
+// and /nis2-compliance addresses redirect to them.
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { DISPLAY, WRAP, H2, LINK, Tick } from './parts';
+import './provant.css';
+
+const TYPES = [
+  {
+    id: 'maturity', name: 'Security maturity assessment',
+    line: 'Where your security stands today, scored against the framework you report to.',
+    gets: ['Scored against a recognised framework', 'Evidence reviewed, not just answers taken', 'Findings ranked by what to fix first'],
+  },
+  {
+    id: 'caf', name: 'NCSC CAF assessment',
+    line: 'An assessment against the NCSC Cyber Assessment Framework, for public bodies, essential services and their suppliers.',
+    gets: ['All four objectives and fourteen principles', 'Each outcome judged achieved, partially achieved or not achieved', 'A plan to close the gaps'],
+  },
+  {
+    id: 'architecture', name: 'Security architecture review',
+    line: 'An independent review of how a system or platform is designed and protected.',
+    gets: ['Design reviewed against how the system is really used', 'Weak points and trust boundaries identified', 'Recommendations your engineers can act on'],
+  },
+  {
+    id: 'threat', name: 'Threat modelling and attack paths',
+    line: 'How an attacker could move through your estate, built from your own assets and threats.',
+    gets: ['Attack paths drawn from threat modelling', 'Each step mapped to MITRE ATT&CK', 'Controls that break the most paths first'],
+  },
+  {
+    id: 'dora', name: 'DORA readiness',
+    line: 'For financial entities and their ICT providers. DORA has applied since 17 January 2025.',
+    gets: ['Gap analysis against DORA', 'Incident reporting and third-party risk', 'Resilience testing strategy', 'Prioritised remediation plan'],
+  },
+  {
+    id: 'nis2', name: 'NIS2 readiness',
+    line: 'Whether you are in scope, where the gaps are, and the reporting clock you will be measured against: 24 hours, 72 hours, one month.',
+    gets: ['Applicability and scope assessment', 'NIS2 gap analysis', 'Supply chain and third-party risk review', 'Written, prioritised remediation roadmap'],
+  },
+];
+
+export default function Assessments() {
+  return (
+    <section id="assessments" style={{ background: '#0B1D3A', color: '#FFFFFF', position: 'relative', overflow: 'hidden' }}>
+      <Tick h={420} color="#16305A" style={{ position: 'absolute', right: '-60px', top: '-40px' }} />
+      <div style={{ ...WRAP, position: 'relative', paddingTop: '88px', paddingBottom: '96px' }}>
+        <div style={{ color: '#35C3DE', fontWeight: 700, fontSize: '16px', paddingBottom: '14px' }}>Assessments · fixed scope</div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px 64px', alignItems: 'flex-end', justifyContent: 'space-between', paddingBottom: '44px' }}>
+          <h2 style={{ ...H2, fontSize: 'clamp(40px, 5.6vw, 76px)', flex: '1 1 420px', minWidth: 0 }}>Find out where you stand.</h2>
+          <p style={{ margin: 0, flex: '1 1 320px', minWidth: 0, maxWidth: '460px', color: '#D5DEEB' }}>Six kinds of assessment. Each is scoped to your organisation before any work starts, and each ends with a prioritised plan.</p>
+        </div>
+        <div className="sq asx">
+          {TYPES.map((t) => (
+            <article key={t.id} id={t.id} className="asx-card">
+              <h3 style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 800, fontSize: '25px', lineHeight: 1.14, letterSpacing: '-0.02em' }}>{t.name}</h3>
+              <p style={{ margin: '12px 0 18px', color: '#D5DEEB', fontSize: '17px' }}>{t.line}</p>
+              <ul style={{ listStyle: 'none', margin: 0, padding: 0, borderBottom: '1px solid #2B3D5C', flex: '1 1 auto' }}>
+                {t.gets.map((g) => <li key={g} style={{ display: 'flex', gap: '12px', alignItems: 'flex-start', borderTop: '1px solid #2B3D5C', padding: '11px 0', fontSize: '16px' }}><Tick h={13} color="#35C3DE" style={{ marginTop: '6px', flex: 'none' }} /><span>{g}</span></li>)}
+              </ul>
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px 16px', paddingTop: '16px' }}>
+                <div style={{ color: '#B8C4D6', fontSize: '15px' }}>Scoped on enquiry</div>
+                <Link to={`/contact?source=assessment_${t.id}`} style={{ ...LINK, color: '#FFFFFF', padding: '9px 0' }}>Ask about this</Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -104,3 +104,14 @@
 .pvart > div[class*="rounded-2xl"] li > span:first-child{display:none}
 .exm{display:none}
 @media (max-width:720px){.exm{display:block}.pvart{padding-left:24px !important;padding-right:24px !important}}
+
+/* Legal pages: same article column, tighter headings, ruled table */
+.pvlegal h2{font-size:clamp(24px,2.4vw,30px);margin:48px 0 12px;letter-spacing:-0.02em}
+.pvlegal section:first-child p{font-size:20px;color:#0B1D3A}
+.pvlegal p,.pvlegal li{font-size:17px}
+.pvlegal p{margin:0 0 14px}
+.pvlegal ul{margin:0 0 14px}
+.pvlegal a{color:#0E7490;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.pvlegal table{width:100%;border-collapse:collapse;font-size:16px;margin:8px 0 14px}
+.pvlegal th{text-align:left;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;color:#0B1D3A;border-bottom:2px solid #0B1D3A;padding:10px 16px 10px 0}
+.pvlegal td{border-bottom:1px solid #C5D0DE;padding:12px 16px 12px 0;color:#33425C;vertical-align:top}

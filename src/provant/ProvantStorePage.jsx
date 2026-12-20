@@ -73,7 +73,7 @@ export default function ProvantStorePage() {
           <div style={{ flex: '1.2 1 440px', minWidth: 0 }}>
             <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '8px 24px', flexWrap: 'wrap', paddingBottom: '14px' }}>
               <h2 style={{ ...H2, fontSize: '30px' }}>{cert?.title}: buy individually</h2>
-              {cert?.landingPage && <Link to={cert.landingPage} style={{ ...LINK, color: '#0B1D3A', padding: 0 }}>See what is in each pack</Link>}
+              {cert?.landingPage && <Link to={cert.landingPage} style={{ ...LINK, color: '#0B1D3A', padding: '9px 0' }}>See what is in each pack</Link>}
             </div>
             <div style={{ borderBottom: '1px solid #C5D0DE' }}>
               {individual.map(({ config, note }) => (

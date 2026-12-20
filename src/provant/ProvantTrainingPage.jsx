@@ -26,7 +26,7 @@ function CourseRow({ course, dark }) {
         {course.price && <div style={{ color: soft, paddingTop: '4px' }}>{course.price.replace('£1200', '£1,200')}</div>}
       </div>
       <div style={{ flex: '1.4 1 320px', minWidth: 0, color: soft, fontSize: '17px' }}>{course.features.join(' · ')}</div>
-      <Link to={`/contact?source=${course.ctaSource}`} style={{ ...LINK, color: dark ? '#FFFFFF' : '#0B1D3A', padding: 0 }}>Enquire</Link>
+      <Link to={`/contact?source=${course.ctaSource}`} style={{ ...LINK, color: dark ? '#FFFFFF' : '#0B1D3A', padding: '9px 0' }}>Enquire</Link>
     </div>
   );
 }

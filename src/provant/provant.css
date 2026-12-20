@@ -331,3 +331,55 @@
 
 /* Footer: below desktop width the brand block takes its own row so the four link columns stay together */
 @media (max-width:1139px){.pf-brand{flex-basis:100%!important}}
+
+/* Sign-in page: a dark panel that says what the account opens, beside one form */
+.si{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:#F1F5F9;color:#0B1D3A;font-family:'Red Hat Text',system-ui,sans-serif;font-size:18px;line-height:1.5}
+.si-side{position:relative;overflow:hidden;background:#0B1D3A;color:#fff}
+.si-big{position:absolute;right:-30%;bottom:-10%;height:74%;width:auto;animation:si-rise .9s cubic-bezier(.2,.8,.2,1) backwards}
+.si-side-in{position:relative;min-height:100vh;box-sizing:border-box;padding:56px clamp(32px,6vw,96px);display:flex;flex-direction:column;justify-content:space-between;gap:48px;max-width:760px}
+.si-mark{display:inline-block;align-self:flex-start}
+.si-h{margin:0;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:900;font-size:clamp(36px,3.9vw,60px);line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.si-h span{color:#35C3DE;display:block}
+.si-p{margin:24px 0 0;font-size:clamp(18px,1.5vw,21px);line-height:1.45;color:#D5DEEB;max-width:30ch}
+.si-products{list-style:none;margin:44px 0 0;padding:0;border-top:1px solid #2B3D5C;max-width:480px}
+.si-products li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;align-items:baseline;padding:16px 0;border-bottom:1px solid #2B3D5C}
+.si-pn{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:20px;letter-spacing:-.01em}
+.si-pl{grid-column:1;font-size:16px;color:#C9D3E2}
+.si-ps{grid-column:2;grid-row:1 / span 2;align-self:center;display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;color:#C9D3E2;white-space:nowrap}
+.si-ps.on{color:#35C3DE}
+.si a.si-out{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;color:#35C3DE;font-weight:700;font-size:17px;text-decoration:none}
+.si-out svg{transition:transform .25s cubic-bezier(.2,.8,.2,1)}.si-out:hover svg{transform:translateX(5px)}
+.si-pitch > *,.si-mark,.si-out{animation:si-in .7s cubic-bezier(.2,.8,.2,1) backwards}
+.si-pitch > :nth-child(2){animation-delay:.08s}.si-pitch > :nth-child(3){animation-delay:.16s}.si-out{animation-delay:.24s}
+.si-main{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:48px 24px;box-sizing:border-box}
+.si-card{width:100%;max-width:440px;box-sizing:border-box;background:#fff;border:1px solid #C5D0DE;border-radius:14px;padding:40px;animation:si-in .7s .12s cubic-bezier(.2,.8,.2,1) backwards}
+.si-title{margin:28px 0 0;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:900;font-size:34px;line-height:1.05;letter-spacing:-.03em}
+.si-sub{margin:10px 0 0;font-size:16px;color:#33425C}
+.si-card form{margin-top:26px;display:flex;flex-direction:column}
+.si-card label{font-weight:700;font-size:15px;margin:0 0 7px}
+.si-card input{width:100%;box-sizing:border-box;height:52px;padding:0 16px;margin:0 0 18px;border:1px solid #C5D0DE;border-radius:8px;background:#F1F5F9;color:#0B1D3A;font:inherit;font-size:17px}
+.si-card input:focus{outline:2px solid #0891B2;outline-offset:1px;background:#fff}
+.si-pw{position:relative}.si-pw input{padding-right:72px}
+.si-pw button{position:absolute;right:6px;top:6px;height:40px;padding:0 12px;border:0;background:transparent;color:#0E7490;font:inherit;font-size:15px;font-weight:700;cursor:pointer;border-radius:6px}
+.si-go{height:54px;border:0;border-radius:8px;background:#0B1D3A;color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer;transition:background-color .2s}
+.si-go:hover{background:#16305A}.si-go:disabled{opacity:.6;cursor:default}
+.si-error{margin:0 0 16px;padding:10px 12px;border:1px solid #0B1D3A;border-radius:8px;background:#F1F5F9;font-size:15px}
+.si-under{margin:20px 0 0;font-size:16px;color:#33425C;text-align:center}
+.si-link{border:0;background:none;padding:0;font:inherit;font-weight:700;color:#0E7490;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.si-card div > .si-link{margin-top:22px}
+.si a.si-new{display:flex;flex-direction:column;gap:2px;margin-top:24px;padding:18px 20px;border:1px solid #C5D0DE;border-left:4px solid #0891B2;border-radius:8px;text-decoration:none;color:#0B1D3A;transition:background-color .2s}
+.si-new:hover{background:#F1F5F9}
+.si-new-k{font-size:14px;color:#33425C}.si-new-t{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:20px;color:#0E7490}.si-new-s{font-size:15px;color:#33425C}
+.si-foot{display:flex;gap:24px;font-size:15px}.si .si-foot a{color:#33425C;text-decoration:none;font-weight:500}.si-foot a:hover{color:#0B1D3A;text-decoration:underline}
+@keyframes si-in{from{opacity:0;transform:translateY(18px)}}
+@keyframes si-rise{from{opacity:0;transform:translateY(60px)}}
+@media (max-width:900px){
+  .si{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+  .si-side-in{min-height:0;padding:28px 24px 32px;gap:26px}
+  .si-big{height:150%;right:-18%;bottom:-40%}
+  .si-h{font-size:clamp(26px,8vw,34px);white-space:normal}.si-h span{display:inline}
+  .si-p,.si-products,.si-out{display:none}
+  .si-main{justify-content:flex-start;padding:28px 16px 40px}
+  .si-card{padding:28px 22px}
+}
+@media (prefers-reduced-motion:reduce){.si-big,.si-pitch > *,.si-mark,.si-out,.si-card{animation:none}}

@@ -12,6 +12,7 @@ import { triggerStripe } from '@/lib/checkout';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ProvantNotFoundPage from '@/provant/ProvantNotFoundPage';
+import ProvantLoginPage from '@/provant/ProvantLoginPage';
 import ProvantConsultancyPage from '@/provant/ProvantConsultancyPage';
 import ProvantLearnPage from '@/provant/ProvantLearnPage';
 import ProvantGrcPage from '@/provant/ProvantGrcPage';
@@ -45,11 +46,9 @@ import AdminPagesList from '@/pages/AdminPagesList';
 import StrategicRoadmap from '@/pages/StrategicRoadmap';
 import FullAdminDashboard from '@/pages/FullAdminDashboard';
 
-// /login used to be a separate sign-in page. Sign-in, sign-up and password reset all
-// live in Provant Learn, so this just sends people there.
+// The retired FortifyOne sign-in and sign-up addresses go to the Provant sign-in page.
 function ToLearnSignIn() {
-  React.useEffect(() => { window.location.replace('https://fortifylearn.co.uk'); }, []);
-  return null;
+  return <Navigate to="/login" replace />;
 }
 
 function AppContent() {
@@ -118,8 +117,8 @@ function AppContent() {
             <Route path="/security-suite/signup" element={<ToLearnSignIn />} />
             <Route path="/fortify-one/*" element={<Navigate to="/grc" replace />} />
             <Route path="/security-suite/*" element={<Navigate to="/grc" replace />} />
-            {/* One sign-in, in Provant Learn. vercel.json redirects /login at the edge; this covers in-app navigation. */}
-            <Route path="/login" element={<ToLearnSignIn />} />
+            {/* The Provant sign-in page. It signs the visitor in and hands the session to the product they use. */}
+            <Route path="/login" element={<ProvantLoginPage />} />
             <Route path="/pricing" element={<Navigate to="/store" replace />} />
             <Route path="/contact" element={<ProvantContactPage />} />
             <Route path="/consultancy" element={<ProvantConsultancyPage />} />

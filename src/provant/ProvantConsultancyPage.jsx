@@ -5,6 +5,7 @@ import ProvantNav from './ProvantNav';
 import ProvantFooter from './ProvantFooter';
 import useProvantPage, { prefersStill } from './useProvantPage';
 import { ConsultStage, useRevealAll } from './homeV2';
+import CaseStudies from './CaseStudies';
 import './provant.css';
 
 // Markup follows the approved design canvas (Provant brand directions).
@@ -129,6 +130,8 @@ export default function ProvantConsultancyPage() {
 </div>
 </div>
 </div></section>
+
+<CaseStudies />
 
 <section style={{"background": "#FFFFFF"}}><div style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "0 40px", "boxSizing": "border-box", "paddingTop": "88px", "paddingBottom": "88px"}}>
 <h2 style={{"margin": "0", "fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "900", "letterSpacing": "-0.025em", "lineHeight": "1.02", "fontSize": "clamp(36px, 4.6vw, 60px)", "paddingBottom": "36px"}}>Which one do you need?</h2>

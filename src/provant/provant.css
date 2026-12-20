@@ -244,3 +244,8 @@
 .cl li:hover img{filter:none;opacity:1}
 @media (max-width:900px){.cl{grid-template-columns:repeat(3,minmax(0,1fr))}.cl li{height:96px}}
 @media (max-width:480px){.cl{grid-template-columns:repeat(2,minmax(0,1fr))}.cl li{height:88px;padding:0 14px}}
+/* Consultant case studies */
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.case{background:#FFFFFF;border-radius:10px;padding:28px 28px 26px;box-shadow:0 30px 60px -34px rgba(11,29,58,.45);display:flex;flex-direction:column;box-sizing:border-box}
+@media (min-width:1001px){.cases .case:nth-child(2){margin-top:36px;margin-bottom:-36px}}
+@media (max-width:1000px){.cases{grid-template-columns:minmax(0,1fr);gap:18px}}

@@ -1,5 +1,5 @@
 // Privacy policy in the Provant layout. The legal text below is unchanged from
-// src/pages/PrivacyPolicy.jsx; only the page frame is new.
+// the legacy src/pages/PrivacyPolicy.jsx (removed from this branch; still on main); only the page frame is new.
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import ProvantFooter from './ProvantFooter';

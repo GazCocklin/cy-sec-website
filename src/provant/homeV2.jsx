@@ -120,6 +120,18 @@ function SprintCard({ run }) {
   );
 }
 
+// True shortly after mount, so entrance transitions run. A timer backs up the
+// animation frame because a tab opened in the background gets no frames.
+function useArrive() {
+  const [on, setOn] = useState(prefersStill());
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setOn(true));
+    const timer = setTimeout(() => setOn(true), 150);
+    return () => { cancelAnimationFrame(id); clearTimeout(timer); };
+  }, []);
+  return on;
+}
+
 // Sets --mx, --my and --sy on the element from the pointer and scroll position.
 // Children with class hv-l move by their own --d, so nearer layers move more.
 export function useDrift(ref) {
@@ -157,11 +169,7 @@ export function useDrift(ref) {
 // --d sets how far it moves, so nearer layers move more.
 export function HeroV2() {
   const stage = useRef(null);
-  const [on, setOn] = useState(prefersStill());
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setOn(true));
-    return () => cancelAnimationFrame(id);
-  }, []);
+  const on = useArrive();
   useDrift(stage);
   const [go, setGo] = useState(prefersStill());
   useEffect(() => {
@@ -325,11 +333,7 @@ const SHADOW_DARK = '0 34px 70px -24px rgba(1,6,16,.85)';
 // Learn hero: the page's own typing terminal (children) in front of two real lab screens.
 export function LearnStage({ children }) {
   const ref = useRef(null);
-  const [on, setOn] = useState(prefersStill());
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setOn(true));
-    return () => cancelAnimationFrame(id);
-  }, []);
+  const on = useArrive();
   useDrift(ref);
   return (
     <div ref={ref} className={`ls${on ? ' hv-on' : ''}`}>
@@ -398,15 +402,6 @@ export function useRevealAll() {
     blocks.forEach((b) => io.observe(b));
     return () => io.disconnect();
   }, []);
-}
-
-function useArrive() {
-  const [on, setOn] = useState(prefersStill());
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setOn(true));
-    return () => cancelAnimationFrame(id);
-  }, []);
-  return on;
 }
 
 const PHASES = [['Weeks 1 to 2', 'Discovery and scoping'], ['Weeks 3 to 5', 'Gap assessment'], ['Weeks 6 to 7', 'Remediation strategy'], ['Week 8 onward', 'Implementation support']];

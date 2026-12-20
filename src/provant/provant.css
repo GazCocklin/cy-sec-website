@@ -115,3 +115,62 @@
 .pvlegal table{width:100%;border-collapse:collapse;font-size:16px;margin:8px 0 14px}
 .pvlegal th{text-align:left;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;color:#0B1D3A;border-bottom:2px solid #0B1D3A;padding:10px 16px 10px 0}
 .pvlegal td{border-bottom:1px solid #C5D0DE;padding:12px 16px 12px 0;color:#33425C;vertical-align:top}
+
+/* Homepage trial (/home-v2): moving, layered hero */
+.hv-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:48px;padding-top:24px !important;padding-bottom:72px !important}
+.hv{overflow-x:clip}
+.hv-copy{display:flex;flex-direction:column;gap:28px;align-items:flex-start;padding-top:20px}
+.hv-stats{display:flex;gap:16px 44px;flex-wrap:wrap;border-top:1px solid #2B3D5C;padding-top:22px;width:100%}
+.hv-stage{position:relative;height:720px;align-self:end;margin-bottom:-140px}
+.hv-in{position:absolute;opacity:0;transform:translateY(46px) scale(.97);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .95s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*130ms + 150ms)}
+.hv-on .hv-in{opacity:1;transform:none}
+.hv-l{transform:translate3d(calc(var(--mx,0)*var(--d)*-1px),calc(var(--my,0)*var(--d)*-1px + var(--sy,0)*var(--d)*-1.4px),0);transition:transform .6s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.hv-tickwrap{right:-9%;top:-7%;width:72%}
+.hv-a{left:10%;top:19%;width:90%}
+.hv-d{left:-4%;top:5%;width:38%}
+.hv-b{left:-8%;top:58%;width:66%}
+.hv-c{right:-3%;top:60%;width:40%}
+.hv-term{height:184px}
+.hv-word{display:inline-block;opacity:0;transform:translateY(.35em);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*110ms)}
+.hv-fade{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*110ms)}
+.hv-on .hv-word,.hv-on .hv-fade{opacity:1;transform:none}
+.hv-caret{display:inline-block;width:8px;height:15px;background:#35C3DE;vertical-align:-2px;margin-left:1px;animation:hvblink 1s steps(1) infinite}
+@keyframes hvblink{50%{opacity:0}}
+.hv-clients{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 36px;padding-top:36px !important;padding-bottom:36px !important;min-height:170px;box-sizing:border-box}
+@media (min-width:1001px){.hv-clients{padding-right:56% !important}}
+@media (max-width:1000px){
+  .hv-grid{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:32px !important}
+  .hv-stage{height:min(118vw,740px);margin-bottom:-170px;align-self:auto}
+  .hv-clients{padding-top:130px !important}
+}
+@media (max-width:620px){
+  .hv-stage{height:auto;margin-bottom:-176px;display:flex;flex-direction:column}
+  .hv-in{position:relative;left:auto;right:auto;top:auto;width:auto}
+  .hv-tickwrap{position:absolute;right:-40px;top:-30px;width:60%}
+  .hv-d{display:none}
+  .hv-a{order:1}
+  .hv-b{order:2;margin-top:-34px;margin-right:22px}
+  .hv-c{order:3;margin-top:-26px;margin-left:24%}
+  .hv-term{font-size:10.5px !important;padding:12px 14px 14px !important;height:150px}
+  .hv-clients{padding-top:140px !important}
+}
+/* Layered visuals in the product rows */
+.lv{position:relative;padding-bottom:72px}
+.lv-learn{padding-bottom:96px}
+.lv-over{position:absolute;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .85s cubic-bezier(.2,.8,.2,1);transition-delay:.15s}
+.lv-on .lv-over{opacity:1;transform:none}
+.lv-over-br{right:-28px;bottom:0;width:min(88%,410px)}
+.lv-over-bl{left:-30px;bottom:0;width:54%}
+.lv-over-tr{right:-24px;top:-34px;transition-delay:.4s}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv-on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .hv-in,.hv-word,.hv-fade,.lv-over,.rv{opacity:1;transform:none;transition:none}
+  .hv-l{transform:none;transition:none}
+  .hv-caret{animation:none}
+}
+@media (max-width:620px){
+  .lv-consult,.lv-grc{padding-bottom:0}
+  .lv-consult .lv-over-br{position:relative;right:auto;bottom:auto;width:auto;margin:-128px -12px 0 28px}
+  .lv-grc .lv-over-br{position:relative;right:auto;bottom:auto;width:auto;margin:-96px -12px 0 28px}
+}

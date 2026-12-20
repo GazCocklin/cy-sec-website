@@ -19,6 +19,7 @@ import ProvantCertPage from '@/provant/ProvantCertPage';
 import ProvantStorePage from '@/provant/ProvantStorePage';
 import ProvantTrainingPage from '@/provant/ProvantTrainingPage';
 import ProvantAboutPage from '@/provant/ProvantAboutPage';
+import ProvantHomeV2Page from '@/provant/ProvantHomeV2Page';
 import ProvantContactPage from '@/provant/ProvantContactPage';
 import ProvantPbqPage from '@/provant/ProvantPbqPage';
 import ProvantFooter from '@/provant/ProvantFooter';
@@ -91,7 +92,7 @@ function AppContent() {
   //    keep the legacy Navbar and Footer (isLegacyApp);
   //  - every other public page is not rebuilt yet, so it sits under the Provant
   //    header band and footer until it is (isFramedPage).
-  const PROVANT_PATHS = ['/', '/consultancy', '/learn', '/grc', '/store', '/training', '/about', '/contact', '/what-is-a-comptia-pbq', '/privacy-policy', '/terms-of-service',
+  const PROVANT_PATHS = ['/', '/home-v2', '/consultancy', '/learn', '/grc', '/store', '/training', '/about', '/contact', '/what-is-a-comptia-pbq', '/privacy-policy', '/terms-of-service',
     '/comptia-cysa-plus-labs', '/comptia-security-plus-labs', '/comptia-network-plus-labs',
     '/comptia-aplus-core1-labs', '/comptia-aplus-core2-labs'];
   const isProvantPage = PROVANT_PATHS.includes(location.pathname);
@@ -112,6 +113,7 @@ function AppContent() {
         <main>
           <Routes>
             <Route path="/" element={<ProvantHomePage />} />
+            <Route path="/home-v2" element={<ProvantHomeV2Page />} />
             <Route path="/training" element={<ProvantTrainingPage />} />
             <Route path="/about" element={<ProvantAboutPage />} />
             <Route path="/training/hybrid" element={<Navigate to="/training" replace />} />

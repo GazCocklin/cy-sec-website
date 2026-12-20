@@ -215,3 +215,19 @@
 .gs-c{right:-26px;bottom:0;width:62%;z-index:3}
 @media (max-width:620px){.gs .gs-b{width:100%}.gs-a{right:-12px;width:86%}.gs-c{right:-10px;width:84%}.gs{padding:70px 0 96px}}
 @media (prefers-reduced-motion:reduce){.sq > *{opacity:1;transform:none;transition:none}}
+
+/* Two lab screens on their own (Store hero) */
+.ls.ls-solo{padding:0 0 56px}
+.ls.ls-solo .ls-a{position:relative;right:auto;width:84%}
+.ls.ls-solo .ls-c{right:0;bottom:0;width:50%}
+.sq > *:nth-child(8){transition-delay:.77s}.sq > *:nth-child(9){transition-delay:.88s}.sq > *:nth-child(10){transition-delay:.99s}
+/* Store: the featured card and price rows re-enter when the exam tab changes */
+@keyframes pvpop{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.pop{animation:pvpop .6s cubic-bezier(.2,.8,.2,1) both}
+.sq-on-load > *{animation:pvpop .55s cubic-bezier(.2,.8,.2,1) both;opacity:1;transform:none;transition:none}
+.sq-on-load > *:nth-child(2){animation-delay:.08s}.sq-on-load > *:nth-child(3){animation-delay:.16s}.sq-on-load > *:nth-child(4){animation-delay:.24s}
+@media (prefers-reduced-motion:reduce){.pop,.sq-on-load > *{animation:none}}
+
+.ls.ls-card{padding-bottom:118px}
+.ls.ls-card .ls-c{width:38%}
+@media (max-width:620px){.ls.ls-card{padding-bottom:96px}}

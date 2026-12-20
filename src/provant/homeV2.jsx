@@ -497,3 +497,19 @@ export function GrcStage({ children }) {
     </div>
   );
 }
+
+// A card (children) in front of one or two lab screens from the price catalogue.
+// With no children, the two screens stand on their own.
+export function ShotStage({ back, front, backAlt, frontAlt, children }) {
+  const ref = useRef(null);
+  const on = useArrive();
+  useDrift(ref);
+  const img = (src, alt) => <img src={src} alt={alt} loading="lazy" style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '10px', boxShadow: SHADOW_DARK }} />;
+  return (
+    <div ref={ref} className={`ls${children ? ' ls-card' : ' ls-solo'}${on ? ' hv-on' : ''}`}>
+      {back && <div className="hv-in ls-a" style={{ '--i': 1 }}><div className="hv-l" style={{ '--d': 14 }}>{img(back, backAlt)}</div></div>}
+      {children && <div className="hv-in ls-b" style={{ '--i': 2 }}><div className="hv-l" style={{ '--d': 26, boxShadow: SHADOW_DARK, borderRadius: '10px' }}>{children}</div></div>}
+      {front && front !== back && <div className="hv-in ls-c" style={{ '--i': 3 }}><div className="hv-l" style={{ '--d': 42 }}>{img(front, frontAlt)}</div></div>}
+    </div>
+  );
+}

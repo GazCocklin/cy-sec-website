@@ -6,6 +6,7 @@ import { STORE_CERT_TABS, featuredFor, individualFor, formatPrice, CERTS } from 
 import ProvantFooter from './ProvantFooter';
 import useProvantPage from './useProvantPage';
 import { Band, Tick, ProvantBuy, DISPLAY, WRAP, H2, LINK, BTN_BRIGHT } from './parts';
+import { ShotStage } from './homeV2';
 import './provant.css';
 
 // /store in the Provant identity. Same jobs and same logic as the legacy
@@ -30,11 +31,18 @@ export default function ProvantStorePage() {
         <meta name="description" content="Buy Provant Learn CompTIA lab packs, exam engines and prep bundles. Hands-on performance-based question practice for Network+, Security+, CySA+ and A+. One-off payment, lifetime access." />
       </Helmet>
       <Band id="tf-store">
-        <div style={{ ...WRAP, position: 'relative', paddingTop: '48px', paddingBottom: '64px', display: 'flex', flexDirection: 'column', gap: '22px', alignItems: 'flex-start' }}>
+        <div style={{ ...WRAP, position: 'relative', paddingTop: '48px', paddingBottom: '64px', display: 'flex', flexWrap: 'wrap', gap: '36px 56px', alignItems: 'center' }}>
+        <div style={{ flex: '1.2 1 460px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '22px', alignItems: 'flex-start' }}>
           <div style={{ fontWeight: 700, fontSize: '16px', color: '#35C3DE' }}>Provant Learn store</div>
           <h1 style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, lineHeight: 0.96, letterSpacing: '-0.04em', fontSize: 'clamp(44px, 6vw, 84px)', maxWidth: '820px' }}>Review your basket and check out.</h1>
           <p style={{ margin: 0, fontSize: '20px', lineHeight: 1.45, color: '#D5DEEB', maxWidth: '560px' }}>Every pack is a one-off payment with lifetime access. If you arrived from a certification page, your basket is already waiting.</p>
           {count > 0 && <button type="button" onClick={openDrawer} style={BTN_BRIGHT}>View basket ({count})</button>}
+        </div>
+        {cert?.pack1?.thumbnail && (
+          <div style={{ flex: '1 1 360px', minWidth: 0 }}>
+            <ShotStage key={activeCert} back={cert.pack1.thumbnail} front={cert.pack2?.thumbnail} backAlt={`A Provant Learn lab screen from ${cert.short} ${cert.pack1.label}`} frontAlt={`A Provant Learn lab screen from ${cert.short} ${cert.pack2?.label}`} />
+          </div>
+        )}
         </div>
       </Band>
 
@@ -57,7 +65,7 @@ export default function ProvantStorePage() {
       <section style={{ background: '#F1F5F9' }}>
         <div style={{ ...WRAP, display: 'flex', flexWrap: 'wrap', gap: '48px 64px', alignItems: 'stretch', paddingTop: '64px', paddingBottom: '88px' }}>
           {featured && (
-            <div style={{ flex: '1 1 400px', minWidth: 0, background: '#0B1D3A', color: '#FFFFFF', padding: '44px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '16px', alignItems: 'flex-start', position: 'relative', overflow: 'hidden' }}>
+            <div key={activeCert} className="pop" style={{ flex: '1 1 400px', minWidth: 0, background: '#0B1D3A', color: '#FFFFFF', borderRadius: '10px', boxShadow: '0 34px 70px -28px rgba(11,29,58,.6)', padding: '44px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '16px', alignItems: 'flex-start', position: 'relative', overflow: 'hidden' }}>
               <Tick h={200} color="#16305A" style={{ position: 'absolute', right: '-24px', top: '-20px' }} />
               <div style={{ position: 'relative', color: '#35C3DE', fontWeight: 700, fontSize: '16px' }}>{featured.comingSoon ? 'Launching soon' : 'Recommended'}</div>
               <h2 style={{ ...H2, position: 'relative', fontSize: 'clamp(32px, 3.6vw, 46px)' }}>{featured.cardTitle || `${cert?.short} ${featured.label}`}</h2>
@@ -75,7 +83,7 @@ export default function ProvantStorePage() {
               <h2 style={{ ...H2, fontSize: '30px' }}>{cert?.title}: buy individually</h2>
               {cert?.landingPage && <Link to={cert.landingPage} style={{ ...LINK, color: '#0B1D3A', padding: '9px 0' }}>See what is in each pack</Link>}
             </div>
-            <div style={{ borderBottom: '1px solid #C5D0DE' }}>
+            <div key={activeCert} className="sq-on-load" style={{ borderBottom: '1px solid #C5D0DE' }}>
               {individual.map(({ config, note }) => (
                 <div key={config.key} style={{ display: 'flex', flexWrap: 'wrap', gap: '10px 24px', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid #C5D0DE', padding: '18px 0' }}>
                   <div style={{ flex: '1 1 260px', minWidth: 0 }}>

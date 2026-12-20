@@ -6,6 +6,7 @@ import { CERT_PAGES } from './certData';
 import ProvantFooter from './ProvantFooter';
 import useProvantPage from './useProvantPage';
 import { Band, Tick, ProvantBuy, DISPLAY, WRAP, H2, LINK, useSeen, useEase, useStepper } from './parts';
+import { ShotStage, useRevealAll } from './homeV2';
 import './provant.css';
 
 // One template for all five certification pages. Products and prices come from
@@ -15,7 +16,7 @@ const num = (v) => Number(v).toLocaleString('en-GB');
 
 function LabList({ labs, code }) {
   return (
-    <ul style={{ listStyle: 'none', margin: 0, padding: 0, borderBottom: '1px solid #C5D0DE' }}>
+    <ul className="sq" style={{ listStyle: 'none', margin: 0, padding: 0, borderBottom: '1px solid #C5D0DE' }}>
       {labs.map((lab) => (
         <li key={lab.title} style={{ borderTop: '1px solid #C5D0DE', padding: '14px 0', display: 'flex', gap: '6px 20px', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between' }}>
           <div style={{ flex: '1 1 300px', minWidth: 0 }}>
@@ -47,6 +48,7 @@ function Pack({ pack, labs, code }) {
 
 export default function ProvantCertPage({ certKey }) {
   useProvantPage();
+  useRevealAll();
   const cert = CERTS.find((c) => c.key === certKey);
   const page = CERT_PAGES[certKey];
   const content = CONTENT[certKey] || {};
@@ -91,6 +93,7 @@ export default function ProvantCertPage({ certKey }) {
             {bundle.comingSoon && <div style={{ fontSize: '16px', color: '#B8C4D6', maxWidth: '520px' }}>Launching soon. {SOON}</div>}
           </div>
           <div ref={cardRef} style={{ flex: '1 1 420px', minWidth: 0 }}>
+            <ShotStage key={certKey} back={cert.pack1.thumbnail} front={cert.pack2.thumbnail} backAlt={`A Provant Learn lab screen from ${cert.short} ${cert.pack1.label}`} frontAlt={`A Provant Learn lab screen from ${cert.short} ${cert.pack2.label}`}>
             <div role="img" aria-label={`The five ${cert.short} Foundation Labs, each ticked off in turn`} style={{ background: '#061122', border: '1px solid #2B3D5C', borderRadius: '10px', overflow: 'hidden' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', padding: '16px 22px', borderBottom: '1px solid #2B3D5C', fontSize: '15px' }}>
                 <div style={{ fontWeight: 700 }}>{cert.pack1.label}</div>
@@ -110,6 +113,7 @@ export default function ProvantCertPage({ certKey }) {
                 ))}
               </div>
             </div>
+            </ShotStage>
           </div>
         </div>
       </Band>
@@ -151,7 +155,7 @@ export default function ProvantCertPage({ certKey }) {
             <ProvantBuy productKey={bundle.key}>Add the prep bundle</ProvantBuy>
           </div>
           <div style={{ flex: '1 1 400px', minWidth: 0 }}>
-            <ul style={{ listStyle: 'none', margin: 0, padding: 0, borderBottom: '1px solid #2B3D5C' }}>
+            <ul className="sq" style={{ listStyle: 'none', margin: 0, padding: 0, borderBottom: '1px solid #2B3D5C' }}>
               {cert.includes.map((line) => (
                 <li key={line} style={{ display: 'flex', gap: '14px', alignItems: 'flex-start', borderTop: '1px solid #2B3D5C', padding: '14px 0' }}><Tick color="#35C3DE" style={{ marginTop: '6px' }} /><span>{line}</span></li>
               ))}

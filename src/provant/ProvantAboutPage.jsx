@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import ProvantFooter from './ProvantFooter';
 import useProvantPage from './useProvantPage';
 import { Band, Tick, DISPLAY, WRAP, H2, LINK, BTN_BRIGHT, useSeen, useEase } from './parts';
+import { AboutStage, useRevealAll } from './homeV2';
 import './provant.css';
 
 // About page. Every fact here already appears on the approved homepage.
@@ -23,6 +24,7 @@ const NUMBERS = [[1000, '+', 'people trained'], [10, '+', 'countries'], [6, '', 
 
 export default function ProvantAboutPage() {
   useProvantPage();
+  useRevealAll();
   const numRef = useRef(null);
   const e = useEase(useSeen(numRef), 1400);
   return (
@@ -32,10 +34,13 @@ export default function ProvantAboutPage() {
         <meta name="description" content="Provant is run by a working head of security and virtual CISO: consultancy, certification training and tooling from one UK firm." />
       </Helmet>
       <Band id="tf-about">
-        <div style={{ ...WRAP, position: 'relative', paddingTop: '64px', paddingBottom: '56px', display: 'flex', flexDirection: 'column', gap: '28px', alignItems: 'flex-start' }}>
+        <div className="ch-grid" style={{ ...WRAP, position: 'relative', paddingTop: '56px', paddingBottom: '56px' }}>
+        <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: '28px', alignItems: 'flex-start' }}>
           <div style={{ fontWeight: 700, fontSize: '16px', color: '#35C3DE' }}>About</div>
-          <h1 style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, lineHeight: 0.94, letterSpacing: '-0.045em', fontSize: 'clamp(50px, 7.6vw, 108px)', maxWidth: '900px' }}>Led by someone who still does the job.</h1>
+          <h1 style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, lineHeight: 0.94, letterSpacing: '-0.045em', fontSize: 'clamp(46px, 5.9vw, 86px)', maxWidth: '900px' }}>Led by someone who still does the job.</h1>
           <p style={{ margin: 0, fontSize: 'clamp(19px, 1.7vw, 23px)', lineHeight: 1.4, color: '#D5DEEB', maxWidth: '560px' }}>Provant is run by a working head of security and virtual CISO, not a sales team.</p>
+        </div>
+        <AboutStage />
         </div>
         <div ref={numRef} style={{ ...WRAP, position: 'relative', paddingBottom: '48px' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '24px 64px', borderTop: '1px solid #2B3D5C', paddingTop: '26px' }}>
@@ -52,7 +57,7 @@ export default function ProvantAboutPage() {
       <section style={{ background: '#FFFFFF' }}>
         <div style={{ ...WRAP, display: 'flex', flexWrap: 'wrap', gap: '36px 64px', paddingTop: '88px', paddingBottom: '88px' }}>
           <h2 style={{ ...H2, fontSize: 'clamp(36px, 4.6vw, 60px)', flex: '1 1 340px', minWidth: 0 }}>The experience behind it.</h2>
-          <div style={{ flex: '1.4 1 420px', minWidth: 0, borderBottom: '1px solid #C5D0DE' }}>
+          <div className="sq" style={{ flex: '1.4 1 420px', minWidth: 0, borderBottom: '1px solid #C5D0DE' }}>
             {FACTS.map(([a, b]) => (
               <div key={a} style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 32px', borderTop: '1px solid #C5D0DE', padding: '18px 0' }}>
                 <div style={{ flex: '0 0 230px', fontFamily: DISPLAY, fontWeight: 800, fontSize: '20px' }}>{a}</div>
@@ -66,7 +71,7 @@ export default function ProvantAboutPage() {
       <section style={{ background: '#F1F5F9' }}>
         <div style={{ ...WRAP, paddingTop: '88px', paddingBottom: '88px' }}>
           <h2 style={{ ...H2, fontSize: 'clamp(40px, 5.6vw, 76px)', maxWidth: '900px', paddingBottom: '36px' }}>One firm for the advice, the training and the tooling.</h2>
-          <div style={{ borderBottom: '1px solid #C5D0DE' }}>
+          <div className="sq" style={{ borderBottom: '1px solid #C5D0DE' }}>
             {DOES.map(([a, b, to]) => (
               <Link key={a} to={to} style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 32px', alignItems: 'baseline', borderTop: '1px solid #C5D0DE', padding: '24px 0', textDecoration: 'none', color: '#0B1D3A' }}>
                 <span style={{ flex: '0 0 260px', fontFamily: DISPLAY, fontWeight: 900, fontSize: '34px', letterSpacing: '-0.025em' }}>{a}</span>

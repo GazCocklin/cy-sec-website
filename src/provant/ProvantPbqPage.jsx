@@ -11,6 +11,7 @@ import { Link } from 'react-router-dom';
 import ProvantFooter from './ProvantFooter';
 import useProvantPage from './useProvantPage';
 import { Band, Tick, DISPLAY, WRAP, H2, LINK, BTN_BRIGHT } from './parts';
+import { ShotStage } from './homeV2';
 import './provant.css';
 
 const FAQ = [
@@ -90,10 +91,15 @@ export default function ProvantPbqPage() {
       </Helmet>
 
       <Band id="tf-pbq">
-        <div style={{ ...WRAP, position: 'relative', paddingTop: '56px', paddingBottom: '64px', display: 'flex', flexDirection: 'column', gap: '24px', alignItems: 'flex-start' }}>
+        <div style={{ ...WRAP, position: 'relative', paddingTop: '56px', paddingBottom: '64px', display: 'flex', flexWrap: 'wrap', gap: '40px 56px', alignItems: 'center' }}>
+        <div style={{ flex: '1.2 1 460px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '24px', alignItems: 'flex-start' }}>
           <div style={{ fontWeight: 700, fontSize: '16px', color: '#35C3DE' }}>Provant Learn · CompTIA exam guide</div>
-          <h1 style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, lineHeight: 0.94, letterSpacing: '-0.045em', fontSize: 'clamp(48px, 7vw, 100px)', maxWidth: '900px' }}>What is a CompTIA PBQ?</h1>
+          <h1 style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, lineHeight: 0.94, letterSpacing: '-0.045em', fontSize: 'clamp(46px, 5.8vw, 84px)', maxWidth: '900px' }}>What is a CompTIA PBQ?</h1>
           <p style={{ margin: 0, fontSize: 'clamp(19px, 1.7vw, 22px)', lineHeight: 1.45, color: '#D5DEEB', maxWidth: '680px' }}>A practitioner&#39;s guide to Performance-Based Questions: what they are, how they&#39;re scored, why they&#39;re harder than multiple choice, and how to prepare for them properly.</p>
+        </div>
+        <div style={{ flex: '1 1 380px', minWidth: 0 }}>
+          <ShotStage back="/screenshots/fl-netsim.png" front="/screenshots/fl-netpulse.png" backAlt="A performance-based question in Provant Learn: a Cisco switch command line to configure" frontAlt="A performance-based question in Provant Learn: a network monitoring console showing two active faults" />
+        </div>
         </div>
       </Band>
 

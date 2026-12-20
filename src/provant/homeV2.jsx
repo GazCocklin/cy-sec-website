@@ -508,3 +508,89 @@ export function ShotStage({ back, front, backAlt, frontAlt, children }) {
     </div>
   );
 }
+
+// A card (children) between a back layer and a front layer, any content.
+export function LayerStage({ back, front, children }) {
+  const ref = useRef(null);
+  const on = useArrive();
+  useDrift(ref);
+  return (
+    <div ref={ref} className={`gs${on ? ' hv-on' : ''}`}>
+      {back && <div className="hv-in gs-a" style={{ '--i': 1 }}><div className="hv-l" style={{ '--d': 14 }}>{back}</div></div>}
+      <div className="hv-in gs-b" style={{ '--i': 2 }}><div className="hv-l" style={{ '--d': 26, boxShadow: SHADOW_DARK, borderRadius: '10px' }}>{children}</div></div>
+      {front && <div className="hv-in gs-c" style={{ '--i': 4 }}><div className="hv-l" style={{ '--d': 44 }}>{front}</div></div>}
+    </div>
+  );
+}
+
+export function BackCard({ label, items }) {
+  return (
+    <div style={{ background: '#16305A', color: '#FFFFFF', borderRadius: '10px', padding: '14px 18px 120px', boxShadow: SHADOW_DARK }}>
+      <div style={{ fontSize: '13px', fontWeight: 700, color: '#B8C4D6' }}>{label}</div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 16px', fontWeight: 700, fontSize: '14px', paddingTop: '4px' }}>
+        {items.map((f) => <span key={f} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', whiteSpace: 'nowrap' }}><Tick h={11} color="#35C3DE" />{f}</span>)}
+      </div>
+    </div>
+  );
+}
+
+export function FrontChip({ small, children }) {
+  return (
+    <div style={{ background: '#35C3DE', color: '#0B1D3A', borderRadius: '10px', padding: '14px 18px', boxShadow: SHADOW_DARK, display: 'flex', gap: '12px', alignItems: 'center' }}>
+      <Tick h={18} color="#0B1D3A" style={{ flex: 'none' }} />
+      <div>{small && <div style={{ fontSize: '13px', fontWeight: 700 }}>{small}</div>}<div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '17px', lineHeight: 1.2 }}>{children}</div></div>
+    </div>
+  );
+}
+
+const CAREER = ['RAF systems architecture', 'MOD and NATO roles', 'Commercial consulting'];
+const CERTS6 = ['CISSP-ISSAP', 'CISM', 'CRISC', 'CGEIT', 'CCSP', 'AAISM'];
+
+// About hero: the experience facts from the page, as three layered cards.
+export function AboutStage() {
+  const ref = useRef(null);
+  const on = useArrive();
+  useDrift(ref);
+  const n = useStepper(on, CERTS6.length, 260, 1200);
+  const c = useStepper(on, CAREER.length, 520, 900);
+  return (
+    <div ref={ref} className={`cs${on ? ' hv-on' : ''}`}>
+      <div className="hv-in cs-a" style={{ '--i': 1 }}><div className="hv-l" style={{ '--d': 20 }}>
+        <div role="img" aria-label="Six senior certifications: CISSP-ISSAP, CISM, CRISC, CGEIT, CCSP and AAISM" style={{ background: '#FFFFFF', color: '#0B1D3A', borderRadius: '10px', padding: '20px 22px 22px', boxShadow: SHADOW_DARK }}>
+          <div aria-hidden="true">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px', paddingBottom: '14px' }}>
+              <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '18px' }}>Senior certifications</div>
+              <div style={{ fontSize: '14px', color: '#33425C', fontVariantNumeric: 'tabular-nums' }}>{n} of {CERTS6.length}</div>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+              {CERTS6.map((x, i) => (
+                <div key={x} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', border: '1px solid #C5D0DE', borderRadius: '6px', padding: '9px 12px', fontFamily: DISPLAY, fontWeight: 800, fontSize: '15px', background: i < n ? '#F1F5F9' : '#FFFFFF', transition: 'background .3s' }}>
+                  <span>{x}</span>
+                  <Tick h={12} style={{ clipPath: i < n ? 'inset(0 0 0 0)' : 'inset(0 100% 0 0)', transition: 'clip-path .35s cubic-bezier(.2,.7,.2,1)' }} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <div className="hv-in cs-b" style={{ '--i': 2 }}><div className="hv-l" style={{ '--d': 38 }}>
+        <div role="img" aria-label="18 years in security: RAF systems architecture, MOD and NATO roles, commercial consulting" style={{ background: '#071225', color: '#FFFFFF', border: '1px solid #2B3D5C', borderRadius: '10px', padding: '18px 22px 12px', boxShadow: SHADOW_DARK }}>
+          <div aria-hidden="true">
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px' }}>
+              <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: '46px', lineHeight: 1, letterSpacing: '-0.03em' }}>18</div>
+              <div style={{ color: '#B8C4D6', fontSize: '15px' }}>years in security</div>
+            </div>
+            <div style={{ paddingTop: '12px' }}>
+              {CAREER.map((x, i) => (
+                <div key={x} style={{ display: 'flex', alignItems: 'center', gap: '12px', borderTop: '1px solid #16305A', padding: '9px 0', fontSize: '15px', color: i < c ? '#FFFFFF' : '#8FA1BD', transition: 'color .35s' }}>
+                  <div style={{ flex: 'none', width: '8px', height: '8px', background: i < c ? '#35C3DE' : '#2B3D5C', transition: 'background .35s' }} />{x}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <div className="hv-in cs-c" style={{ '--i': 3 }}><div className="hv-l" style={{ '--d': 54 }}><FrontChip small="Accredited trainer">APMG for CISM and CRISC</FrontChip></div></div>
+    </div>
+  );
+}

@@ -231,3 +231,9 @@
 .ls.ls-card{padding-bottom:118px}
 .ls.ls-card .ls-c{width:38%}
 @media (max-width:620px){.ls.ls-card{padding-bottom:96px}}
+
+/* Contact: the form sits on a card that overlaps the bottom of the hero */
+.ct-hero{padding-bottom:64px !important}
+.ct-card{background:#FFFFFF;border-radius:10px;box-shadow:0 34px 70px -30px rgba(11,29,58,.55);padding:36px;box-sizing:border-box}
+@media (min-width:1000px){.ct-hero{padding-bottom:150px !important}.ct-card{margin-top:-190px}}
+@media (max-width:620px){.ct-card{padding:24px 20px}}

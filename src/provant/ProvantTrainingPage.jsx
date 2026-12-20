@@ -5,6 +5,7 @@ import { hybridModules, selfStudyModules, instructorLedModules, certNexusCourses
 import ProvantFooter from './ProvantFooter';
 import useProvantPage from './useProvantPage';
 import { Band, Tick, DISPLAY, WRAP, H2, LINK, BTN_BRIGHT, useSeen, useStepper } from './parts';
+import { LayerStage, BackCard, FrontChip, useRevealAll } from './homeV2';
 import './provant.css';
 
 // One training page in place of the five legacy ones. The reader picks a
@@ -33,6 +34,7 @@ function CourseRow({ course, dark }) {
 
 export default function ProvantTrainingPage() {
   useProvantPage();
+  useRevealAll();
   const [fmt, setFmt] = useState('instructor-led');
   const format = FORMATS.find((f) => f.key === fmt);
   const nexus = certNexusCourses.filter((c) => c.delivery === fmt);
@@ -72,6 +74,7 @@ export default function ProvantTrainingPage() {
             <Link to={`/contact?source=${format.source}`} style={BTN_BRIGHT}>Enquire about a course</Link>
           </div>
           <div ref={cardRef} style={{ flex: '1 1 420px', minWidth: 0 }}>
+            <LayerStage back={<BackCard label={`CompTIA, ${format.label.toLowerCase()}`} items={format.comptia.slice(0, 3).map((c) => c.name.replace('CompTIA ', '').replace(/ \(.*\)/, ''))} />} front={<FrontChip small="Authorised partner">CompTIA and CertNexus</FrontChip>}>
             <div style={{ background: '#061122', border: '1px solid #2B3D5C', borderRadius: '10px', overflow: 'hidden' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', padding: '16px 22px', borderBottom: '1px solid #2B3D5C', fontSize: '15px' }}>
                 <div style={{ fontWeight: 700 }}>{format.label}: what you get</div>
@@ -86,6 +89,7 @@ export default function ProvantTrainingPage() {
                 ))}
               </div>
             </div>
+            </LayerStage>
           </div>
         </div>
       </Band>
@@ -95,7 +99,7 @@ export default function ProvantTrainingPage() {
           <h2 style={{ ...H2, fontSize: 'clamp(40px, 5.6vw, 76px)', maxWidth: '860px' }}>CompTIA, {format.label.toLowerCase()}.</h2>
           <p style={{ margin: 0, padding: '22px 0 28px', color: '#33425C', maxWidth: '640px' }}>{format.blurb}</p>
           {tabs(false)}
-          <div style={{ borderBottom: '1px solid #C5D0DE', marginTop: '36px' }}>
+          <div key={fmt} className="sq-on-load" style={{ borderBottom: '1px solid #C5D0DE', marginTop: '36px' }}>
             {format.comptia.map((c) => <CourseRow key={c.ctaSource} course={c} />)}
           </div>
         </div>
@@ -106,7 +110,7 @@ export default function ProvantTrainingPage() {
         <div style={{ ...WRAP, position: 'relative', paddingTop: '88px', paddingBottom: '96px' }}>
           <h2 style={{ ...H2, fontSize: 'clamp(38px, 4.6vw, 62px)', maxWidth: '760px' }}>CertNexus, {format.label.toLowerCase()}.</h2>
           <p style={{ margin: 0, padding: '20px 0 36px', color: '#D5DEEB', maxWidth: '600px' }}>Official CertNexus certifications in cybersecurity response and end-user security awareness.</p>
-          <div style={{ borderBottom: '1px solid #2B3D5C' }}>
+          <div key={fmt} className="sq-on-load" style={{ borderBottom: '1px solid #2B3D5C' }}>
             {nexus.map((c) => <CourseRow key={c.ctaSource} course={c} dark />)}
           </div>
         </div>
@@ -119,7 +123,7 @@ export default function ProvantTrainingPage() {
             <p style={{ margin: 0, color: '#33425C', maxWidth: '440px' }}>Roles and courses can be mapped to UK Cyber Security Council job roles.</p>
             <Link to="/learn" style={{ ...LINK, color: '#0B1D3A' }}>Preparing on your own? See Provant Learn</Link>
           </div>
-          <div style={{ flex: '1.4 1 420px', minWidth: 0, borderBottom: '1px solid #C5D0DE' }}>
+          <div className="sq" style={{ flex: '1.4 1 420px', minWidth: 0, borderBottom: '1px solid #C5D0DE' }}>
             {FRAMEWORKS.map(([a, b]) => (
               <div key={a} style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 32px', borderTop: '1px solid #C5D0DE', padding: '18px 0' }}>
                 <div style={{ flex: '0 0 250px', fontFamily: DISPLAY, fontWeight: 800, fontSize: '20px' }}>{a}</div>

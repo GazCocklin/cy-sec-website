@@ -88,16 +88,16 @@ export default function ProvantContactPage() {
         <meta name="description" content="Talk to Provant about a virtual CISO, DORA or NIS2 readiness, training, or our platforms." />
       </Helmet>
       <Band id="tf-contact">
-        <div style={{ ...WRAP, position: 'relative', paddingTop: '56px', paddingBottom: '64px', display: 'flex', flexDirection: 'column', gap: '24px', alignItems: 'flex-start' }}>
+        <div className="ct-hero" style={{ ...WRAP, position: 'relative', paddingTop: '56px', display: 'flex', flexDirection: 'column', gap: '24px', alignItems: 'flex-start' }}>
           <div style={{ fontWeight: 700, fontSize: '16px', color: '#35C3DE' }}>Contact</div>
           <h1 style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, lineHeight: 0.94, letterSpacing: '-0.045em', fontSize: 'clamp(48px, 7vw, 100px)', maxWidth: '900px' }}>Tell us what you need to prove.</h1>
           <p style={{ margin: 0, fontSize: 'clamp(19px, 1.7vw, 23px)', lineHeight: 1.4, color: '#D5DEEB', maxWidth: '560px' }}>An audit date, a board question or an exam. Start with a conversation.</p>
         </div>
       </Band>
 
-      <section>
+      <section style={{ position: 'relative', zIndex: 2 }}>
         <div style={{ ...WRAP, display: 'flex', flexWrap: 'wrap', gap: '48px 72px', alignItems: 'flex-start', paddingTop: '72px', paddingBottom: '96px' }}>
-          <div style={{ flex: '1 1 280px', minWidth: 0, borderBottom: '1px solid #C5D0DE' }}>
+          <div className="sq-on-load" style={{ flex: '1 1 280px', minWidth: 0, borderBottom: '1px solid #C5D0DE' }}>
             {INFO.map(([a, b]) => (
               <div key={a} style={{ borderTop: '1px solid #C5D0DE', padding: '18px 0' }}>
                 <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '20px' }}>{a}</div>
@@ -105,7 +105,7 @@ export default function ProvantContactPage() {
               </div>
             ))}
           </div>
-          <div style={{ flex: '2 1 480px', minWidth: 0 }}>
+          <div className="ct-card" style={{ flex: '2 1 480px', minWidth: 0 }}>
             {submitted ? (
               <div role="status" style={{ background: '#0B1D3A', color: '#FFFFFF', padding: '48px 44px', display: 'flex', flexDirection: 'column', gap: '18px', alignItems: 'flex-start' }}>
                 <Tick className="tk" h={64} color="#35C3DE" />

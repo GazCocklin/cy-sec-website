@@ -16,11 +16,15 @@ const CLIENTS = [
 
 // Customer logos as one ruled bar of equal cells, for a white or mist background.
 // Grey at rest so six brand colours do not fight the page; own colours on hover.
-export function ClientLogos({ style }) {
+// The heading sits tight on top of the bar so the two read as one block.
+export function ClientLogos({ label = 'Clients include', style }) {
   return (
-    <ul className="cl" style={style}>
-      {CLIENTS.map((c) => <li key={c.alt}><img src={c.src} alt={c.alt} loading="lazy" style={{ maxHeight: `${c.h}px` }} /></li>)}
-    </ul>
+    <div style={{ width: '100%', ...style }}>
+      {label && <h2 style={{ margin: '0 0 16px', fontFamily: "'Red Hat Display', system-ui, sans-serif", fontWeight: 800, fontSize: '20px', lineHeight: 1.2, letterSpacing: '-0.01em', color: '#0B1D3A' }}>{label}</h2>}
+      <ul className="cl">
+        {CLIENTS.map((c) => <li key={c.alt}><img src={c.src} alt={c.alt} loading="lazy" style={{ maxHeight: `${c.h}px` }} /></li>)}
+      </ul>
+    </div>
   );
 }
 

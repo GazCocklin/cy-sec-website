@@ -136,8 +136,8 @@
 .hv-on .hv-word,.hv-on .hv-fade{opacity:1;transform:none}
 .hv-caret{display:inline-block;width:8px;height:15px;background:#35C3DE;vertical-align:-2px;margin-left:1px;animation:hvblink 1s steps(1) infinite}
 @keyframes hvblink{50%{opacity:0}}
-.hv-clients{display:flex;flex-direction:column;gap:18px;padding-top:36px !important;padding-bottom:56px !important;box-sizing:border-box}
-@media (min-width:1001px){.hv-clients{gap:72px}}
+.hv-clients{padding-top:44px !important;padding-bottom:56px !important;box-sizing:border-box}
+@media (min-width:1001px){.hv-clients{padding-top:112px !important}}
 @media (max-width:1000px){
   .hv-grid{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:32px !important}
   .hv-stage{height:min(118vw,740px);margin-bottom:-170px;align-self:auto}

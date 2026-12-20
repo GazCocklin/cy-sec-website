@@ -230,7 +230,6 @@ export function ClientsV2() {
   return (
     <section style={{ background: '#FFFFFF' }}>
       <div className="hv-clients" style={{ ...WRAP }}>
-        <div style={{ fontSize: '16px', color: '#33425C' }}>Clients include</div>
         <ClientLogos />
       </div>
     </section>

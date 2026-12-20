@@ -56,11 +56,11 @@ export default function ProvantPbqPage() {
       <Helmet>
         <title>What is a CompTIA PBQ? — Performance-Based Questions explained | Provant Learn</title>
         <meta name="description" content="A practitioner's guide to CompTIA Performance-Based Questions (PBQs): what they are, how they're scored, why they're harder than multiple choice, and how to prepare. Covers Network+, Security+, CySA+ and A+." />
-        <link rel="canonical" href="https://cy-sec.co.uk/what-is-a-comptia-pbq" />
+        <link rel="canonical" href="https://provant.co.uk/what-is-a-comptia-pbq" />
         <meta property="og:title" content="What is a CompTIA PBQ? — Performance-Based Questions explained" />
         <meta property="og:description" content="A practitioner's guide to CompTIA Performance-Based Questions (PBQs): what they are, how they're scored, and how to prepare." />
         <meta property="og:type" content="article" />
-        <meta property="og:url" content="https://cy-sec.co.uk/what-is-a-comptia-pbq" />
+        <meta property="og:url" content="https://provant.co.uk/what-is-a-comptia-pbq" />
         <script type="application/ld+json">
           {JSON.stringify({
             '@context': 'https://schema.org',
@@ -70,11 +70,11 @@ export default function ProvantPbqPage() {
             author: { '@type': 'Person', name: 'Gaz Cocklin' },
             publisher: {
               '@type': 'Organization',
-              name: 'Cy-Sec',
-              logo: { '@type': 'ImageObject', url: 'https://cy-sec.co.uk/logos/cy-sec-logo.svg' },
+              name: 'Provant',
+              logo: { '@type': 'ImageObject', url: 'https://provant.co.uk/provant/provant-logo.svg' },
             },
             datePublished: '2026-05-03',
-            mainEntityOfPage: 'https://cy-sec.co.uk/what-is-a-comptia-pbq',
+            mainEntityOfPage: 'https://provant.co.uk/what-is-a-comptia-pbq',
           })}
         </script>
         <script type="application/ld+json">

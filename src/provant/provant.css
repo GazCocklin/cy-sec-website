@@ -308,3 +308,10 @@
 .exm-outs{position:absolute;left:0;right:0;top:348px;display:flex;flex-direction:column;gap:10px}
 .exm-out{display:flex;align-items:center;gap:13px;background:#FFFFFF;color:#0B1D3A;border-radius:10px;padding:10px 14px;box-shadow:0 18px 30px -16px rgba(1,6,16,.8)}
 @media (prefers-reduced-motion:reduce){.exm-fl,.exm-head{animation:none}}
+
+/* Photographs on About, Training and Contact */
+.ab-photo{height:300px}
+.tr-photo{height:260px}
+.ct-photo{height:220px}
+.ph-still img{transform:none}
+@media (max-width:640px){.ab-photo{height:210px}.tr-photo{height:200px}.ct-photo{height:190px}}

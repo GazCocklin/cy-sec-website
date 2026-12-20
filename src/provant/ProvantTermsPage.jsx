@@ -12,9 +12,9 @@ export default function ProvantTermsPage() {
   return (
     <div className="pv" style={{ background: '#FFFFFF', color: '#0B1D3A', fontFamily: "'Red Hat Text', system-ui, sans-serif", fontSize: '18px', lineHeight: 1.55 }}>
       <Helmet>
-        <title>Terms of service - Cy-Sec</title>
-        <meta name="description" content="Terms of service for Cy-Sec Awareness and Consultancy Ltd, covering FortifyLearn lab purchases, FortifyOne subscriptions, and use of the cy-sec.co.uk website." />
-      <link rel="canonical" href="https://cy-sec.co.uk/terms-of-service" />
+        <title>Terms of service - Provant</title>
+        <meta name="description" content="Terms of service for Cy-Sec Awareness and Consultancy Ltd, covering Provant Learn lab purchases, Provant GRC subscriptions, and use of the provant.co.uk website." />
+      <link rel="canonical" href="https://provant.co.uk/terms-of-service" />
       </Helmet>
 
       <Band id="tf-provanttermspage">
@@ -30,16 +30,16 @@ export default function ProvantTermsPage() {
 
             <section>
               <p className="text-slate-600">
-                These terms form a binding agreement between you and Cy-Sec Awareness and Consultancy Ltd, a company registered in England and Wales (company no. 13176798, registered office Office 1 Izabella House, 24-26 Regent Place, Birmingham, England, B1 3NJ) ("Cy-Sec", "we", "us", "our"). By accessing cy-sec.co.uk or purchasing any of our products or services, you agree to these terms. If you do not agree, do not use the site or buy our services.
+                These terms form a binding agreement between you and Cy-Sec Awareness and Consultancy Ltd, a company registered in England and Wales (company no. 13176798, registered office Office 1 Izabella House, 24-26 Regent Place, Birmingham, England, B1 3NJ) trading as Provant ("Provant", "we", "us", "our"). By accessing provant.co.uk or purchasing any of our products or services, you agree to these terms. If you do not agree, do not use the site or buy our services.
               </p>
             </section>
 
             <section>
               <h2 className="text-2xl font-bold text-slate-900 mb-3">1. What we provide</h2>
-              <p>Cy-Sec operates several connected products and services:</p>
+              <p>Provant operates several connected products and services:</p>
               <ul className="list-disc pl-6 mt-3 space-y-2">
-                <li><strong className="text-slate-900">FortifyLearn</strong> — CompTIA exam preparation platform, sold as one-off lab packs through cy-sec.co.uk/store. Purchases grant perpetual, account-tied access to the labs in the pack you buy.</li>
-                <li><strong className="text-slate-900">FortifyOne</strong> — governance, risk and compliance (GRC) platform, sold on a recurring subscription basis.</li>
+                <li><strong className="text-slate-900">Provant Learn</strong> — CompTIA exam preparation platform, sold as one-off lab packs through provant.co.uk/store. Purchases grant perpetual, account-tied access to the labs in the pack you buy.</li>
+                <li><strong className="text-slate-900">Provant GRC</strong> — governance, risk and compliance (GRC) platform, sold on a recurring subscription basis.</li>
                 <li><strong className="text-slate-900">vCISO and consultancy</strong> — cybersecurity advisory and virtual CISO services delivered under separate statement of work.</li>
                 <li><strong className="text-slate-900">Training services</strong> — instructor-led, self-study and hybrid CompTIA and CertNexus courses.</li>
               </ul>
@@ -52,10 +52,10 @@ export default function ProvantTermsPage() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-slate-900 mb-3">3. FortifyLearn lab packs</h2>
+              <h2 className="text-2xl font-bold text-slate-900 mb-3">3. Provant Learn lab packs</h2>
               <p>Lab packs are one-off digital purchases, not subscriptions. When you buy a pack:</p>
               <ul className="list-disc pl-6 mt-3 space-y-2">
-                <li>Access is delivered immediately to the FortifyLearn account linked to the email address used at checkout.</li>
+                <li>Access is delivered immediately to the Provant Learn account linked to the email address used at checkout.</li>
                 <li>The licence is personal, non-transferable, and granted for your individual exam preparation only. You may not share your account, resell access, or provide pack content to third parties.</li>
                 <li>Access is perpetual in the sense that we do not time-limit it at point of sale. We may retire or replace individual labs as exam objectives change; where a lab is retired we will aim to provide a comparable replacement.</li>
                 <li>Free taster labs are provided "as is" for evaluation purposes and may be withdrawn at any time.</li>
@@ -64,13 +64,13 @@ export default function ProvantTermsPage() {
 
             <section>
               <h2 className="text-2xl font-bold text-slate-900 mb-3">4. Pricing, payment and VAT</h2>
-              <p>Prices are shown in pounds sterling (GBP). Payments are processed by Stripe; we do not store or handle card details directly. Where VAT applies, it is included in the displayed price or shown separately at checkout. Subscription services (FortifyOne, vCISO retainers) renew automatically on the stated cadence until cancelled in accordance with the service's cancellation terms or the applicable statement of work.</p>
+              <p>Prices are shown in pounds sterling (GBP). Payments are processed by Stripe; we do not store or handle card details directly. Where VAT applies, it is included in the displayed price or shown separately at checkout. Subscription services (Provant GRC, vCISO retainers) renew automatically on the stated cadence until cancelled in accordance with the service's cancellation terms or the applicable statement of work.</p>
             </section>
 
             <section>
               <h2 className="text-2xl font-bold text-slate-900 mb-3">5. Consumer rights and refunds</h2>
               <p>If you are a consumer based in the UK or EU, you normally have 14 days from purchase to cancel a distance contract for digital content under the Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013.</p>
-              <p className="mt-3">Because FortifyLearn lab packs are digital content delivered immediately on purchase, by completing checkout and starting any lab in the pack you:</p>
+              <p className="mt-3">Because Provant Learn lab packs are digital content delivered immediately on purchase, by completing checkout and starting any lab in the pack you:</p>
               <ul className="list-disc pl-6 mt-3 space-y-2">
                 <li>expressly consent to immediate performance, and</li>
                 <li>acknowledge that you lose your 14-day right of withdrawal once performance begins.</li>
@@ -82,7 +82,7 @@ export default function ProvantTermsPage() {
               <h2 className="text-2xl font-bold text-slate-900 mb-3">6. Acceptable use</h2>
               <p>You agree not to misuse our services. In particular, you must not:</p>
               <ul className="list-disc pl-6 mt-3 space-y-2">
-                <li>probe, scan or test the security of any system or network without authorisation (this restriction does not apply inside FortifyLearn's authorised lab environments, which are built for exactly this purpose);</li>
+                <li>probe, scan or test the security of any system or network without authorisation (this restriction does not apply inside Provant Learn's authorised lab environments, which are built for exactly this purpose);</li>
                 <li>attempt to breach, bypass or interfere with authentication, rate limits, or any other security control;</li>
                 <li>access non-public areas of our infrastructure, other users' accounts, or our source code;</li>
                 <li>scrape, copy, mirror, republish or create derivative works from our lab content, PBQ questions, or training materials;</li>
@@ -94,18 +94,18 @@ export default function ProvantTermsPage() {
 
             <section>
               <h2 className="text-2xl font-bold text-slate-900 mb-3">7. Intellectual property</h2>
-              <p>All content on cy-sec.co.uk, within FortifyLearn, FortifyOne and our training materials — including labs, PBQ banks, simulations, tools such as Arclight SIEM, NETSCAN PRO, FORTIGUARD Policy Auditor, FL-NETSIM, NETCAP Analyzer, and NETPULSE NMS, written explanations, screenshots, logos and branding — is owned by Cy-Sec or our licensors and protected by UK and international copyright and trademark law. Your purchase grants a licence to use the content for your own learning; it does not transfer any ownership.</p>
-              <p className="mt-3">CompTIA, Network+, Security+, CySA+ and related marks are trademarks of CompTIA, Inc. Cy-Sec is an authorised CompTIA training partner. FortifyLearn's practice labs, questions and simulations are independently developed by Cy-Sec; they are not official CompTIA exam content and are not endorsed or sponsored by CompTIA.</p>
+              <p>All content on provant.co.uk, within Provant Learn, Provant GRC and our training materials — including labs, PBQ banks, simulations, tools such as Arclight SIEM, NETSCAN PRO, FORTIGUARD Policy Auditor, FL-NETSIM, NETCAP Analyzer, and NETPULSE NMS, written explanations, screenshots, logos and branding — is owned by Provant or our licensors and protected by UK and international copyright and trademark law. Your purchase grants a licence to use the content for your own learning; it does not transfer any ownership.</p>
+              <p className="mt-3">CompTIA, Network+, Security+, CySA+ and related marks are trademarks of CompTIA, Inc. Provant is an authorised CompTIA training partner. Provant Learn's practice labs, questions and simulations are independently developed by Provant; they are not official CompTIA exam content and are not endorsed or sponsored by CompTIA.</p>
             </section>
 
             <section>
               <h2 className="text-2xl font-bold text-slate-900 mb-3">8. No exam guarantee</h2>
-              <p>FortifyLearn is designed to help you prepare for CompTIA performance-based questions and exam objectives. We do not guarantee that using FortifyLearn will result in you passing any certification exam. Exam success depends on your own study, practice, and performance on the day.</p>
+              <p>Provant Learn is designed to help you prepare for CompTIA performance-based questions and exam objectives. We do not guarantee that using Provant Learn will result in you passing any certification exam. Exam success depends on your own study, practice, and performance on the day.</p>
             </section>
 
             <section>
               <h2 className="text-2xl font-bold text-slate-900 mb-3">9. Service availability</h2>
-              <p>We aim to keep our services available and working correctly, but we do not promise uninterrupted availability. Planned maintenance, third-party outages, and events outside our reasonable control may cause downtime. Where we offer a formal service level commitment for FortifyOne or vCISO engagements it will be set out in the relevant order or statement of work.</p>
+              <p>We aim to keep our services available and working correctly, but we do not promise uninterrupted availability. Planned maintenance, third-party outages, and events outside our reasonable control may cause downtime. Where we offer a formal service level commitment for Provant GRC or vCISO engagements it will be set out in the relevant order or statement of work.</p>
             </section>
 
             <section>
@@ -119,8 +119,8 @@ export default function ProvantTermsPage() {
               <p className="mt-3">Subject to that, to the fullest extent permitted by law:</p>
               <ul className="list-disc pl-6 mt-3 space-y-2">
                 <li>we are not liable for indirect, special, or consequential loss, or for loss of profit, revenue, data, goodwill, or anticipated savings;</li>
-                <li>our total aggregate liability to you arising out of or in connection with your use of any FortifyLearn product is limited to the amount you paid for that product in the twelve months before the claim arose;</li>
-                <li>for FortifyOne and consultancy engagements, liability is governed by the limits set out in the applicable order or statement of work.</li>
+                <li>our total aggregate liability to you arising out of or in connection with your use of any Provant Learn product is limited to the amount you paid for that product in the twelve months before the claim arose;</li>
+                <li>for Provant GRC and consultancy engagements, liability is governed by the limits set out in the applicable order or statement of work.</li>
               </ul>
             </section>
 

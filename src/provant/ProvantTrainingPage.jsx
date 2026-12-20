@@ -101,9 +101,15 @@ export default function ProvantTrainingPage() {
 
       <section style={{ background: '#F1F5F9' }}>
         <div style={{ ...WRAP, paddingTop: '88px', paddingBottom: '88px' }}>
-          <h2 style={{ ...H2, fontSize: 'clamp(40px, 5.6vw, 76px)', maxWidth: '860px' }}>CompTIA, {format.label.toLowerCase()}.</h2>
-          <p style={{ margin: 0, padding: '22px 0 28px', color: '#33425C', maxWidth: '640px' }}>{format.blurb}</p>
-          {tabs(false)}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '36px 56px', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ flex: '1.2 1 420px', minWidth: 0 }}>
+              <h2 style={{ ...H2, fontSize: 'clamp(40px, 5.6vw, 76px)', maxWidth: '860px' }}>CompTIA, {format.label.toLowerCase()}.</h2>
+              <p style={{ margin: 0, padding: '22px 0 28px', color: '#33425C', maxWidth: '640px' }}>{format.blurb}</p>
+              {tabs(false)}
+            </div>
+            {/* Stock image from Unsplash (free licence), tinted navy: photo-1776512377708-6b4eb702505e by maks_d. */}
+            <div style={{ flex: '1 1 320px', minWidth: 0, maxWidth: '460px' }}><div className="sq"><div className="ph tr-photo"><img src="/provant/photos/training.jpg" alt="" width="1200" height="640" loading="lazy" /></div></div></div>
+          </div>
           <div key={fmt} className="sq-on-load" style={{ borderBottom: '1px solid #C5D0DE', marginTop: '36px' }}>
             {format.comptia.map((c) => <CourseRow key={c.ctaSource} course={c} />)}
           </div>

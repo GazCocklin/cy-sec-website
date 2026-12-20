@@ -18,9 +18,9 @@ const DOES = [
   ['Consultancy', 'A virtual CISO for the ongoing job, and fixed-scope assessments that show where you stand.', '/consultancy'],
   ['Learn', 'Hands-on CompTIA exam preparation, with live labs and timed mock exams.', '/learn'],
   ['Training', 'CompTIA and CertNexus certifications: self-study, instructor-led or hybrid.', '/training'],
-  ['GRC', 'Cyber risk and compliance in one place, with reports a board can read.', '/grc'],
+  ['GRC', 'Where a small business runs its security: assessment, risks, actions and evidence in one place.', '/grc'],
 ];
-const NUMBERS = [[1000, '+', 'people trained'], [10, '+', 'countries'], [6, '', 'compliance frameworks']];
+const NUMBERS = [[1000, '+', 'people trained'], [10, '+', 'countries'], [18, '', 'years in security']];
 
 export default function ProvantAboutPage() {
   useProvantPage();
@@ -56,7 +56,11 @@ export default function ProvantAboutPage() {
 
       <section style={{ background: '#FFFFFF' }}>
         <div style={{ ...WRAP, display: 'flex', flexWrap: 'wrap', gap: '36px 64px', paddingTop: '88px', paddingBottom: '88px' }}>
-          <h2 style={{ ...H2, fontSize: 'clamp(36px, 4.6vw, 60px)', flex: '1 1 340px', minWidth: 0 }}>The experience behind it.</h2>
+          <div style={{ flex: '1 1 340px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '32px' }}>
+            <h2 style={{ ...H2, fontSize: 'clamp(36px, 4.6vw, 60px)' }}>The experience behind it.</h2>
+            {/* Stock image from Unsplash (free licence), tinted navy: photo-1559163499-413811fb2344. No person shown on purpose: a photo of Gaz goes here when he supplies one. */}
+            <div className="sq"><div className="ph ab-photo"><img src="/provant/photos/about.jpg" alt="" width="1200" height="680" loading="lazy" /></div></div>
+          </div>
           <div className="sq" style={{ flex: '1.4 1 420px', minWidth: 0, borderBottom: '1px solid #C5D0DE' }}>
             {FACTS.map(([a, b]) => (
               <div key={a} style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 32px', borderTop: '1px solid #C5D0DE', padding: '18px 0' }}>

@@ -23,4 +23,4 @@ Disallow: /fortify-one/reports
 Disallow: /fortify-one/calendar
 Disallow: /security-suite/
 
-Sitemap: https://cy-sec.co.uk/sitemap.xml
+Sitemap: https://provant.co.uk/sitemap.xml

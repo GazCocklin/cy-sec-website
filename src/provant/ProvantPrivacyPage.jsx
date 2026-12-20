@@ -13,8 +13,8 @@ export default function ProvantPrivacyPage() {
     <div className="pv" style={{ background: '#FFFFFF', color: '#0B1D3A', fontFamily: "'Red Hat Text', system-ui, sans-serif", fontSize: '18px', lineHeight: 1.55 }}>
       <Helmet>
         <title>Privacy policy - Cy-Sec</title>
-        <meta name="description" content="Privacy policy for Cy-Sec Awareness and Consultancy Ltd. How we collect, use, store and protect personal data across cy-sec.co.uk, FortifyLearn and FortifyOne." />
-      <link rel="canonical" href="https://cy-sec.co.uk/privacy-policy" />
+        <meta name="description" content="Privacy policy for Cy-Sec Awareness and Consultancy Ltd. How we collect, use, store and protect personal data across provant.co.uk, Provant Learn and Provant GRC." />
+      <link rel="canonical" href="https://provant.co.uk/privacy-policy" />
       </Helmet>
 
       <Band id="tf-provantprivacypage">
@@ -30,13 +30,13 @@ export default function ProvantPrivacyPage() {
 
             <section>
               <p className="text-slate-600">
-                This policy explains how Cy-Sec Awareness and Consultancy Ltd collects, uses and protects personal data when you visit cy-sec.co.uk, buy our products, or use FortifyLearn, FortifyOne and our other services. We are committed to handling your data lawfully, transparently and in accordance with the UK GDPR and the Data Protection Act 2018.
+                This policy explains how Cy-Sec Awareness and Consultancy Ltd collects, uses and protects personal data when you visit provant.co.uk, buy our products, or use Provant Learn, Provant GRC and our other services. We are committed to handling your data lawfully, transparently and in accordance with the UK GDPR and the Data Protection Act 2018.
               </p>
             </section>
 
             <section>
               <h2 className="text-2xl font-bold text-slate-900 mb-3">1. Who we are</h2>
-              <p>Cy-Sec Awareness and Consultancy Ltd is the data controller for personal data collected through cy-sec.co.uk and our products.</p>
+              <p>Cy-Sec Awareness and Consultancy Ltd is the data controller for personal data collected through provant.co.uk and our products.</p>
               <ul className="list-disc pl-6 mt-3 space-y-1">
                 <li>Registered in England and Wales, company no. 13176798</li>
                 <li>Registered office: Office 1 Izabella House, 24-26 Regent Place, Birmingham, England, B1 3NJ</li>
@@ -52,8 +52,8 @@ export default function ProvantPrivacyPage() {
                 <li><strong className="text-slate-900">Account data</strong> — name, email address, password hash, and the products you have purchased.</li>
                 <li><strong className="text-slate-900">Contact data</strong> — name, email, phone number, company name and job title when you submit a contact form or engage us for consultancy.</li>
                 <li><strong className="text-slate-900">Purchase data</strong> — records of your transactions. Card details are handled by Stripe and never stored on our servers.</li>
-                <li><strong className="text-slate-900">Usage data</strong> — labs attempted, scores, progress and feedback within FortifyLearn, and equivalent platform activity within FortifyOne.</li>
-                <li><strong className="text-slate-900">Assessment data</strong> — where you use FortifyOne, the risk, compliance and vendor data you enter into the platform (note: this is usually personal data about your own organisation rather than yourself).</li>
+                <li><strong className="text-slate-900">Usage data</strong> — labs attempted, scores, progress and feedback within Provant Learn, and equivalent platform activity within Provant GRC.</li>
+                <li><strong className="text-slate-900">Assessment data</strong> — where you use Provant GRC, the risk, compliance and vendor data you enter into the platform (note: this is usually personal data about your own organisation rather than yourself).</li>
                 <li><strong className="text-slate-900">Technical data</strong> — IP address, browser type, device type, operating system, pages visited and timestamps.</li>
                 <li><strong className="text-slate-900">Marketing data</strong> — your preferences in receiving marketing from us.</li>
               </ul>
@@ -113,7 +113,7 @@ export default function ProvantPrivacyPage() {
               <p>We do not sell your personal data. We share it only with the processors and partners needed to run our business:</p>
               <ul className="list-disc pl-6 mt-3 space-y-2">
                 <li><strong className="text-slate-900">Stripe</strong> — payment processing. Stripe receives the data needed to take your payment and is an independent controller for fraud-prevention purposes.</li>
-                <li><strong className="text-slate-900">Supabase</strong> — authentication and database hosting for FortifyLearn, FortifyOne and cy-sec.co.uk.</li>
+                <li><strong className="text-slate-900">Supabase</strong> — authentication and database hosting for Provant Learn, Provant GRC and provant.co.uk.</li>
                 <li><strong className="text-slate-900">Vercel</strong> — website hosting and delivery.</li>
                 <li><strong className="text-slate-900">Google Analytics</strong> — anonymous website usage analytics, loaded only if you accept analytics cookies.</li>
                 <li><strong className="text-slate-900">LinkedIn (Insight Tag)</strong> — measures the effectiveness of LinkedIn advertising campaigns and provides anonymised website demographics. Loaded only if you accept marketing cookies.</li>
@@ -134,7 +134,7 @@ export default function ProvantPrivacyPage() {
               <h2 className="text-2xl font-bold text-slate-900 mb-3">6. How long we keep your data</h2>
               <ul className="list-disc pl-6 mt-3 space-y-2">
                 <li><strong className="text-slate-900">Account and purchase records</strong> — kept for as long as your account is active, and for six years after closure to meet UK tax and accounting obligations.</li>
-                <li><strong className="text-slate-900">FortifyLearn progress data</strong> — kept for as long as your account exists so you can return to your training.</li>
+                <li><strong className="text-slate-900">Provant Learn progress data</strong> — kept for as long as your account exists so you can return to your training.</li>
                 <li><strong className="text-slate-900">Contact form submissions</strong> — kept for up to 24 months unless they become part of an ongoing engagement.</li>
                 <li><strong className="text-slate-900">Marketing data</strong> — kept until you unsubscribe or ask us to delete it.</li>
                 <li><strong className="text-slate-900">Website analytics</strong> — retained by Google Analytics for 14 months by default.</li>

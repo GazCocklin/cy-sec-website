@@ -17,6 +17,7 @@ const CONTACT_FORM_SECRET = 'I0EaNqHxvPPlvuqbWZnpokVefeXReIpfUfDXCIUlQYk';
 // Values are stored with each submission, so they are unchanged; only labels moved to Provant names.
 const INTERESTS = [
   { value: 'vciso', label: 'Virtual CISO' },
+  { value: 'assessment', label: 'Assessment' },
   { value: 'dora', label: 'DORA readiness' },
   { value: 'nis2', label: 'NIS2 readiness' },
   { value: 'training', label: 'Training' },
@@ -41,9 +42,20 @@ function Field({ id, label, required, error, children }) {
   );
 }
 
+function interestFromSource() {
+  const src = new URLSearchParams(window.location.search).get('source') || '';
+  if (src === 'assessment_dora') return 'dora';
+  if (src === 'assessment_nis2') return 'nis2';
+  if (src.startsWith('assessment')) return 'assessment';
+  if (src.startsWith('grc')) return 'fortifyone';
+  if (src.startsWith('vciso')) return 'vciso';
+  return '';
+}
+
 export default function ProvantContactPage() {
   useProvantPage();
-  const [form, setForm] = useState({ name: '', email: '', company: '', phone: '', interest: '', message: '' });
+  // Links such as /contact?source=assessment_caf pre-select the matching interest.
+  const [form, setForm] = useState(() => ({ name: '', email: '', company: '', phone: '', interest: interestFromSource(), message: '' }));
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -97,13 +109,17 @@ export default function ProvantContactPage() {
 
       <section style={{ position: 'relative', zIndex: 2 }}>
         <div style={{ ...WRAP, display: 'flex', flexWrap: 'wrap', gap: '48px 72px', alignItems: 'flex-start', paddingTop: '72px', paddingBottom: '96px' }}>
-          <div className="sq-on-load" style={{ flex: '1 1 280px', minWidth: 0, borderBottom: '1px solid #C5D0DE' }}>
-            {INFO.map(([a, b]) => (
-              <div key={a} style={{ borderTop: '1px solid #C5D0DE', padding: '18px 0' }}>
-                <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '20px' }}>{a}</div>
-                <div style={{ color: '#33425C' }}>{b}</div>
-              </div>
-            ))}
+          <div style={{ flex: '1 1 280px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '28px' }}>
+            <div className="sq-on-load" style={{ borderBottom: '1px solid #C5D0DE' }}>
+              {INFO.map(([a, b]) => (
+                <div key={a} style={{ borderTop: '1px solid #C5D0DE', padding: '18px 0' }}>
+                  <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '20px' }}>{a}</div>
+                  <div style={{ color: '#33425C' }}>{b}</div>
+                </div>
+              ))}
+            </div>
+            {/* Stock image from Unsplash (free licence), tinted navy: photo-1773777166215-ffb246c73e91 by Aphrodites daughter. */}
+            <div className="ph ph-still ct-photo"><img src="/provant/photos/contact.jpg" alt="" width="1000" height="620" loading="lazy" /></div>
           </div>
           <div className="ct-card" style={{ flex: '2 1 480px', minWidth: 0 }}>
             {submitted ? (

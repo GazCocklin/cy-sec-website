@@ -77,6 +77,11 @@ const SecuritySuiteLogin = () => {
         .fo-d1   { animation-delay: .1s; }
         .fo-d2   { animation-delay: .2s; }
         .fo-d3   { animation-delay: .3s; }
+        /* Phones: the two panels do not fit side by side, so show the sign-in card alone. */
+        @media (max-width: 800px) {
+          .fo-left { display: none !important; }
+          .fo-card { width: auto !important; max-width: 380px; flex: 1 1 auto; margin: 24px 16px; box-sizing: border-box; padding: 28px 22px !important; }
+        }
       `}</style>
 
       <div style={{
@@ -87,7 +92,7 @@ const SecuritySuiteLogin = () => {
       }}>
 
         {/* ── LEFT PANEL ── */}
-        <div style={{
+        <div className="fo-left" style={{
           flex: 1,
           display: 'flex',
           flexDirection: 'column',
@@ -150,7 +155,7 @@ src={isGenericLogin ? "/logos/cysec-logo-dark.svg" : "/logos/fortifyone-logo-dar
 
         {/* ── RIGHT PANEL ── */}
         <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div className="fo-fade" style={{
+          <div className="fo-fade fo-card" style={{
             width: 380,
             background: '#ffffff',
             border: '1px solid #e2e8f0',

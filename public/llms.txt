@@ -1,40 +1,33 @@
-# FortifyLearn / Cy-Sec
+# Provant
 
-> Cy-Sec is a UK-based cybersecurity consultancy and training brand, and an authorised training partner of both CompTIA and CertNexus. FortifyLearn is the company's CompTIA prep platform, built around live CLI terminal labs for Performance-Based Questions (PBQs) and a full Exam Engine with Study Mode and timed Exam Mode. Built and maintained by Gaz Cocklin, a Crown Security Architect (CISSP-ISSAP, CISM, CRISC, CGEIT, CCSP). FortifyLearn's practice labs, questions and simulations are independently developed by Cy-Sec; they are not official CompTIA exam content and are not endorsed or sponsored by CompTIA.
+> Provant is a UK cybersecurity firm: security consultancy, CompTIA exam preparation (Provant Learn), certification training, and a GRC platform in development (Provant GRC). Provant is a trading name of Cy-Sec Awareness and Consultancy Ltd, an authorised training partner of CompTIA and CertNexus.
 
-## CompTIA prep platform — FortifyLearn
+## Consultancy
 
-- [FortifyLearn — CompTIA prep platform](/fortifylearn): Two engines, one platform. PBQ Engine for live CLI, SIEM and visual-tool simulations; Exam Engine for MCQ practice and timed mock exams. Free taster labs, one-time purchase, lifetime access. Network+, Security+, CySA+, A+ Core 1 and A+ Core 2.
-- [CompTIA Network+ N10-009 Practice Labs](/comptia-network-plus-labs): 10 hands-on Network+ N10-009 simulation labs across 2 tiers (Foundation Labs £19.99, Advanced Labs £19.99, or Complete Labs £32.99). Cisco IOS-style CLI environments, FL-NETSIM network topology simulator, NETCAP packet analyser, and NETPULSE multi-site NMS. Two free taster labs available without payment.
-- [CompTIA Security+ SY0-701 Practice Labs](/comptia-security-plus-labs): 10 hands-on Security+ SY0-701 simulation labs across 2 tiers. Linux-style CLI, FORTIGUARD firewall policy auditor, MFA enforcement and bastion-host hardening, full PKI rotation after CA compromise. Two free taster labs available.
-- [CompTIA CySA+ CS0-004 Practice Labs](/comptia-cysa-plus-labs): 10 hands-on CySA+ CS0-004 simulation labs across 2 tiers. Arclight SIEM alert triage, NETSCAN PRO vulnerability scanner, web shell investigation, credential harvesting and ransomware staging response, malicious cron persistence removal — built around real SOC analyst workflows.
-- [CompTIA A+ Core 1 220-1201 Practice Labs](/comptia-aplus-core1-labs): CompTIA A+ Core 1 (exam code 220-1201) practice labs covering mobile devices, networking, hardware, virtualisation and cloud, and hardware/network troubleshooting. One free taster lab live now (laptop hardware health triage); full paid packs in development.
-- [CompTIA A+ Core 2 220-1202 Practice Labs](/comptia-aplus-core2-labs): CompTIA A+ Core 2 (exam code 220-1202) practice labs covering operating systems, security, software troubleshooting and operational procedures. One free taster lab live now (suspicious process triage and Defender quarantine); full paid packs in development.
-- [FortifyLearn Store](/store): Browse and buy FortifyLearn products — Foundation Labs (£19.99), Advanced Labs (£19.99), Complete Labs (£32.99 — saves £6.99), Exam Engine (£24.99), and Exam Prep Bundle (£39.99 — saves £24.98). Secure Stripe checkout, lifetime access, no subscription.
+- [Consultancy](/consultancy): Virtual CISO from £995 a month, and fixed-scope assessments scoped on enquiry: security maturity, NCSC CAF, security architecture review, threat modelling and attack paths, DORA readiness and NIS2 readiness. Includes anonymised consultant case studies.
 
-## Cornerstone explainers
+## Provant Learn: CompTIA exam preparation
 
-- [What is a CompTIA PBQ? — Performance-Based Questions explained](/what-is-a-comptia-pbq): A practitioner's guide to CompTIA Performance-Based Questions (PBQs) — what they are, how they're scored, why they're harder than multiple choice, and how to prepare. Covers Network+, Security+, CySA+ and A+. Written by Gaz Cocklin (Crown Security Architect, ex-Firebrand instructor).
+- [Provant Learn](/learn): Hands-on CompTIA exam preparation. Live labs for performance-based questions, an exam engine with timed mocks, and a projected score with the three domains to fix first. Free taster labs, no card needed.
+- [CompTIA Network+ N10-009 practice labs](/comptia-network-plus-labs): Hands-on Network+ simulation labs.
+- [CompTIA Security+ SY0-701 practice labs](/comptia-security-plus-labs): Hands-on Security+ simulation labs.
+- [CompTIA CySA+ CS0-004 practice labs](/comptia-cysa-plus-labs): Hands-on CySA+ simulation labs.
+- [CompTIA A+ Core 1 220-1201 practice labs](/comptia-aplus-core1-labs): Hands-on A+ Core 1 practice labs.
+- [CompTIA A+ Core 2 220-1202 practice labs](/comptia-aplus-core2-labs): Hands-on A+ Core 2 practice labs.
+- [Store](/store): Lab packs, the exam engine and bundles, with current prices.
+- [What is a CompTIA PBQ?](/what-is-a-comptia-pbq): A practitioner's guide to CompTIA performance-based questions: what they are, how they are scored and how to prepare.
 
-## Cy-Sec consultancy and platforms
+## Training
 
-- [Cy-Sec — Cybersecurity Leadership, Compliance & Training](/): vCISO leadership, DORA and NIS2 compliance sprints, CompTIA-aligned training, and the FortifyOne compliance platform. UK-based. One trusted partner for cybersecurity leadership, compliance and learning.
-- [FortifyOne GRC Platform](/fortifyone): ISO 27001, DORA and NIS2 compliance platform with vendor risk management for UK small and mid-sized businesses. Currently in development.
-- [Virtual CISO Service UK](/vciso): Dedicated Virtual CISO (vCISO) service for UK SMBs. ISO 27001, DORA, NIS2 compliance support, FortifyOne platform included. Bronze tier from £995/month, Silver £2,250/month, Gold £4,500/month.
-- [DORA Compliance Sprint](/dora-compliance): Accelerated path to Digital Operational Resilience Act (DORA) compliance for UK financial services firms in scope.
-- [NIS2 Compliance for UK & EU Businesses](/nis2-compliance): NIS2 readiness reviews, gap analysis, and supply chain security for UK and EU firms in scope of the directive.
-- [Pricing Plans](/pricing): Pricing for vCISO services, training, and the FortifyOne platform.
-- [Contact Us](/contact): Contact the Cy-Sec team about vCISO, compliance, training, or FortifyLearn.
+- [Certification training](/training): CompTIA and CertNexus certification courses, delivered self-study, instructor-led or hybrid.
 
-## Training delivery
+## Provant GRC
 
-- [CompTIA Professional Certifications](/training/comptia-certifications): Self-study, instructor-led, and hybrid CompTIA prep — Network+, Security+, A+ Core 1 and A+ Core 2.
-- [CertNexus Professional Certifications](/training/certnexus-certifications): CertNexus certifications including CyberSec First Responder (CFR) and CyberSAFE.
-- [Self-Study CompTIA Modules](/training/self-study): Self-paced CompTIA modules for Network+, Security+ and A+.
-- [Hybrid Courses](/training/hybrid): Hybrid delivery combining self-study and instructor-led training.
-- [Instructor-Led Training](/training/instructor-led): Live instructor-led CompTIA training delivery.
+- [Provant GRC](/grc): Where a UK small business runs its security: assessment, frameworks, risks, actions, policies and evidence in one place, with customer security questionnaires answered from it. In development; early access list open.
 
-## Legal
+## Company
 
-- [Privacy Policy](/privacy-policy): How Cy-Sec collects, uses and protects user data — UK GDPR compliant.
-- [Terms of Service](/terms-of-service): Terms of Service for cy-sec.co.uk and FortifyLearn.
+- [About](/about): Who runs Provant and the experience behind it.
+- [Contact](/contact): Enquiries about consultancy, training, Provant Learn or Provant GRC.
+- [Privacy policy](/privacy-policy): How personal data is collected, used and protected. UK GDPR.
+- [Terms of service](/terms-of-service): Terms for provant.co.uk and Provant Learn.

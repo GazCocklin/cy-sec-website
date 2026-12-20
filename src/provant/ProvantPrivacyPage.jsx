@@ -1,7 +1,7 @@
 // Privacy policy in the Provant layout. The legal text below is unchanged from
 // the legacy src/pages/PrivacyPolicy.jsx (removed from this branch; still on main); only the page frame is new.
 import React from 'react';
-import { Helmet } from 'react-helmet';
+import Seo from './Seo';
 import ProvantFooter from './ProvantFooter';
 import useProvantPage from './useProvantPage';
 import { Band, DISPLAY, WRAP } from './parts';
@@ -11,11 +11,7 @@ export default function ProvantPrivacyPage() {
   useProvantPage();
   return (
     <div className="pv" style={{ background: '#FFFFFF', color: '#0B1D3A', fontFamily: "'Red Hat Text', system-ui, sans-serif", fontSize: '18px', lineHeight: 1.55 }}>
-      <Helmet>
-        <title>Privacy policy - Cy-Sec</title>
-        <meta name="description" content="Privacy policy for Cy-Sec Awareness and Consultancy Ltd. How we collect, use, store and protect personal data across provant.co.uk, Provant Learn and Provant GRC." />
-      <link rel="canonical" href="https://provant.co.uk/privacy-policy" />
-      </Helmet>
+      <Seo title="Privacy policy - Provant" description="Privacy policy for Cy-Sec Awareness and Consultancy Ltd. How we collect, use, store and protect personal data across provant.co.uk, Provant Learn and Provant GRC." path="/privacy-policy" />
 
       <Band id="tf-provantprivacypage">
         <div style={{ ...WRAP, position: 'relative', paddingTop: '56px', paddingBottom: '56px', display: 'flex', flexDirection: 'column', gap: '20px', alignItems: 'flex-start' }}>

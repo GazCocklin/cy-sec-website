@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Helmet } from 'react-helmet';
+import Seo from './Seo';
 import { supabase } from '@/lib/customSupabaseClient';
 import ProvantFooter from './ProvantFooter';
 import useProvantPage from './useProvantPage';
@@ -43,6 +43,7 @@ function Field({ id, label, required, error, children }) {
 }
 
 function interestFromSource() {
+  if (typeof window === 'undefined') return '';
   const src = new URLSearchParams(window.location.search).get('source') || '';
   if (src === 'assessment_dora') return 'dora';
   if (src === 'assessment_nis2') return 'nis2';
@@ -95,10 +96,7 @@ export default function ProvantContactPage() {
 
   return (
     <div className="pv" style={{ background: '#F1F5F9', color: '#0B1D3A', fontFamily: "'Red Hat Text', system-ui, sans-serif", fontSize: '18px', lineHeight: 1.5 }}>
-      <Helmet>
-        <title>Contact Provant</title>
-        <meta name="description" content="Talk to Provant about a virtual CISO, DORA or NIS2 readiness, training, or our platforms." />
-      </Helmet>
+      <Seo title="Contact Provant" description="Talk to Provant about a virtual CISO, DORA or NIS2 readiness, training, or our platforms." path="/contact" />
       <Band id="tf-contact">
         <div className="ct-hero" style={{ ...WRAP, position: 'relative', paddingTop: '56px', display: 'flex', flexDirection: 'column', gap: '24px', alignItems: 'flex-start' }}>
           <div style={{ fontWeight: 700, fontSize: '16px', color: '#35C3DE' }}>Contact</div>

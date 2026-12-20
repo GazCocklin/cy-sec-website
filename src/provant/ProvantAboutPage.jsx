@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { Helmet } from 'react-helmet';
+import Seo from './Seo';
 import { Link } from 'react-router-dom';
 import ProvantFooter from './ProvantFooter';
 import useProvantPage from './useProvantPage';
@@ -29,10 +29,7 @@ export default function ProvantAboutPage() {
   const e = useEase(useSeen(numRef), 1400);
   return (
     <div className="pv" style={{ background: '#F1F5F9', color: '#0B1D3A', fontFamily: "'Red Hat Text', system-ui, sans-serif", fontSize: '18px', lineHeight: 1.5 }}>
-      <Helmet>
-        <title>About Provant</title>
-        <meta name="description" content="Provant is run by a working head of security and virtual CISO: consultancy, certification training and tooling from one UK firm." />
-      </Helmet>
+      <Seo title="About Provant" description="Provant is run by a working head of security and virtual CISO: consultancy, certification training and tooling from one UK firm." path="/about" />
       <Band id="tf-about">
         <div className="ch-grid" style={{ ...WRAP, position: 'relative', paddingTop: '56px', paddingBottom: '56px' }}>
         <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: '28px', alignItems: 'flex-start' }}>

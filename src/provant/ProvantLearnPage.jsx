@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Helmet } from 'react-helmet';
+import Seo from './Seo';
 import { Link } from 'react-router-dom';
 import ProvantNav from './ProvantNav';
 import ProvantFooter from './ProvantFooter';
@@ -87,10 +87,7 @@ export default function ProvantLearnPage() {
 
   return (
     <div className="pv">
-      <Helmet>
-        <title>Provant Learn: hands-on CompTIA exam preparation</title>
-        <meta name="description" content="Train on live labs for performance-based questions, then prove your readiness with full, timed mock exams." />
-      </Helmet>
+      <Seo title="Provant Learn: hands-on CompTIA exam preparation" description="Train on live labs for performance-based questions, then prove your readiness with full, timed mock exams." path="/learn" />
       <div style={{"background": "#F1F5F9", "color": "#0B1D3A", "fontFamily": "'Red Hat Text', system-ui, sans-serif", "fontSize": "18px", "lineHeight": "1.5"}}>
 
 <section id="labs" style={{"background": "#0B1D3A", "color": "#FFFFFF", "position": "relative", "overflow": "hidden"}}>

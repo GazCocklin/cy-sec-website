@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Helmet } from 'react-helmet';
+import Seo from './Seo';
 import { Link } from 'react-router-dom';
 import ProvantNav from './ProvantNav';
 import ProvantFooter from './ProvantFooter';
@@ -17,10 +17,7 @@ export default function ProvantGrcPage() {
 
   return (
     <div className="pv">
-      <Helmet>
-        <title>Provant GRC: run your security and prove it | Provant</title>
-        <meta name="description" content="Provant GRC is where a UK small business runs its security: assessment, frameworks, risks, actions, policies and evidence in one place, with customer questionnaires answered from it." />
-      </Helmet>
+      <Seo title="Provant GRC: run your security and prove it | Provant" description="Provant GRC is where a UK small business runs its security: assessment, frameworks, risks, actions, policies and evidence in one place, with customer questionnaires answered from it." path="/grc" />
       <div style={{"background": "#F1F5F9", "color": "#0B1D3A", "fontFamily": "'Red Hat Text', system-ui, sans-serif", "fontSize": "18px", "lineHeight": "1.5"}}>
 
 <section className="hv" style={{"background": "#0B1D3A", "color": "#FFFFFF", "position": "relative"}}>

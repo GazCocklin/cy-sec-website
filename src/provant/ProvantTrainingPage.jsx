@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Helmet } from 'react-helmet';
+import Seo from './Seo';
 import { Link } from 'react-router-dom';
 import { hybridModules, selfStudyModules, instructorLedModules, certNexusCourses } from './trainingData';
 import ProvantFooter from './ProvantFooter';
@@ -64,10 +64,7 @@ export default function ProvantTrainingPage() {
 
   return (
     <div className="pv" style={{ background: '#F1F5F9', color: '#0B1D3A', fontFamily: "'Red Hat Text', system-ui, sans-serif", fontSize: '18px', lineHeight: 1.5 }}>
-      <Helmet>
-        <title>Certification training: CompTIA and CertNexus | Provant</title>
-        <meta name="description" content="Industry-recognised CompTIA and CertNexus certifications from an authorised partner. Study independently, with an instructor, or a blend of both." />
-      </Helmet>
+      <Seo title="Certification training: CompTIA and CertNexus | Provant" description="Industry-recognised CompTIA and CertNexus certifications from an authorised partner. Study independently, with an instructor, or a blend of both." path="/training" />
       <Band id="tf-training">
         <div style={{ ...WRAP, position: 'relative', display: 'flex', flexWrap: 'wrap', gap: '44px 56px', alignItems: 'center', paddingTop: '56px', paddingBottom: '72px' }}>
           <div style={{ flex: '1 1 480px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '26px', alignItems: 'flex-start' }}>

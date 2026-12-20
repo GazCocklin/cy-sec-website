@@ -1,7 +1,7 @@
 // Terms of service in the Provant layout. The legal text below is unchanged from
 // the legacy src/pages/TermsOfService.jsx (removed from this branch; still on main); only the page frame is new.
 import React from 'react';
-import { Helmet } from 'react-helmet';
+import Seo from './Seo';
 import ProvantFooter from './ProvantFooter';
 import useProvantPage from './useProvantPage';
 import { Band, DISPLAY, WRAP } from './parts';
@@ -11,11 +11,7 @@ export default function ProvantTermsPage() {
   useProvantPage();
   return (
     <div className="pv" style={{ background: '#FFFFFF', color: '#0B1D3A', fontFamily: "'Red Hat Text', system-ui, sans-serif", fontSize: '18px', lineHeight: 1.55 }}>
-      <Helmet>
-        <title>Terms of service - Provant</title>
-        <meta name="description" content="Terms of service for Cy-Sec Awareness and Consultancy Ltd, covering Provant Learn lab purchases, Provant GRC subscriptions, and use of the provant.co.uk website." />
-      <link rel="canonical" href="https://provant.co.uk/terms-of-service" />
-      </Helmet>
+      <Seo title="Terms of service - Provant" description="Terms of service for Cy-Sec Awareness and Consultancy Ltd, covering Provant Learn lab purchases, Provant GRC subscriptions, and use of the provant.co.uk website." path="/terms-of-service" />
 
       <Band id="tf-provanttermspage">
         <div style={{ ...WRAP, position: 'relative', paddingTop: '56px', paddingBottom: '56px', display: 'flex', flexDirection: 'column', gap: '20px', alignItems: 'flex-start' }}>

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Helmet } from 'react-helmet';
+import Seo from './Seo';
 import { Link } from 'react-router-dom';
 import ProvantNav from './ProvantNav';
 import ProvantFooter from './ProvantFooter';
@@ -63,10 +63,7 @@ export default function ProvantConsultancyPage() {
 
   return (
     <div className="pv">
-      <Helmet>
-        <title>Consultancy: virtual CISO and security assessments | Provant</title>
-        <meta name="description" content="A virtual CISO for the ongoing job, and fixed-scope assessments that show where you stand." />
-      </Helmet>
+      <Seo title="Consultancy: virtual CISO and security assessments | Provant" description="A virtual CISO for the ongoing job, and fixed-scope assessments that show where you stand." path="/consultancy" />
       <div style={{"background": "#F1F5F9", "color": "#0B1D3A", "fontFamily": "'Red Hat Text', system-ui, sans-serif", "fontSize": "18px", "lineHeight": "1.5"}}>
 
 <section style={{"background": "#0B1D3A", "color": "#FFFFFF", "position": "relative", "overflow": "hidden"}}>

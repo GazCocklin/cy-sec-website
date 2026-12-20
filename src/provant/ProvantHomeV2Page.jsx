@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Helmet } from 'react-helmet';
+import Seo, { ORG, SITE } from './Seo';
 import { Link } from 'react-router-dom';
 import ProvantFooter from './ProvantFooter';
 import useProvantPage, { prefersStill } from './useProvantPage';
@@ -57,10 +57,7 @@ export default function ProvantHomeV2Page() {
 
   return (
     <div className="pv">
-      <Helmet>
-        <title>Provant | Security you can prove</title>
-        <meta name="description" content="Board-level security leadership, audit readiness and certification training from one UK firm." />
-      </Helmet>
+      <Seo title="Provant | Security you can prove" description="Security consultancy, certification training and a GRC platform from one UK firm. Virtual CISO, assessments, CompTIA exam practice and Provant GRC." path="/" jsonLd={[ORG, { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Provant', publisher: { '@id': ORG['@id'] }, inLanguage: 'en-GB' }]} />
       <div style={{"background": "#F1F5F9", "color": "#0B1D3A", "fontFamily": "'Red Hat Text', system-ui, sans-serif", "fontSize": "18px", "lineHeight": "1.5"}}>
 
 <HeroV2 />

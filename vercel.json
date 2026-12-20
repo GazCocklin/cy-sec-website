@@ -75,6 +75,11 @@
       "permanent": true
     },
     {
+      "source": "/home-v1",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/training/:path+",
       "destination": "/training",
       "permanent": true
@@ -102,8 +107,12 @@
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/admin",
+      "destination": "/_shell.html"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "/_shell.html"
     }
   ],
   "headers": [

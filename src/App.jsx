@@ -11,7 +11,7 @@ import { triggerStripe } from '@/lib/checkout';
 
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import ProvantHomePage from '@/provant/ProvantHomePage';
+import ProvantNotFoundPage from '@/provant/ProvantNotFoundPage';
 import ProvantConsultancyPage from '@/provant/ProvantConsultancyPage';
 import ProvantLearnPage from '@/provant/ProvantLearnPage';
 import ProvantGrcPage from '@/provant/ProvantGrcPage';
@@ -81,10 +81,9 @@ function AppContent() {
   //    keep the legacy Navbar and Footer (isLegacyApp);
   //  - every other public page is not rebuilt yet, so it sits under the Provant
   //    header band and footer until it is (isFramedPage).
-  const PROVANT_PATHS = ['/login', '/', '/home-v1', '/consultancy', '/learn', '/grc', '/store', '/training', '/about', '/contact', '/what-is-a-comptia-pbq', '/privacy-policy', '/terms-of-service',
-    '/comptia-cysa-plus-labs', '/comptia-security-plus-labs', '/comptia-network-plus-labs',
-    '/comptia-aplus-core1-labs', '/comptia-aplus-core2-labs'];
-  const isProvantPage = PROVANT_PATHS.includes(location.pathname);
+  // Everything outside /admin is a Provant page with its own header and footer;
+  // an address the site does not have gets the Provant not-found page.
+  const isProvantPage = !isAdminPage;
   const isLegacyApp = isAdminPage;
   const isFramedPage = !isProvantPage && !isLegacyApp;
 
@@ -102,7 +101,7 @@ function AppContent() {
         <main>
           <Routes>
             <Route path="/" element={<ProvantHomeV2Page />} />
-            <Route path="/home-v1" element={<ProvantHomePage />} />
+            <Route path="/home-v1" element={<Navigate to="/" replace />} />
             <Route path="/home-v2" element={<Navigate to="/" replace />} />
             <Route path="/training" element={<ProvantTrainingPage />} />
             <Route path="/about" element={<ProvantAboutPage />} />
@@ -157,6 +156,7 @@ function AppContent() {
             <Route path="/admin/plan-logic-guide" element={<ProtectedRoute adminOnly={true}><PlanLogicGuide /></ProtectedRoute>} />
             <Route path="/admin/strategic-roadmap" element={<ProtectedRoute adminOnly={true}><StrategicRoadmap /></ProtectedRoute>} />
             <Route path="/admin/linkedin-marketing" element={<ProtectedRoute adminOnly={true}><LinkedinMarketingGenerator /></ProtectedRoute>} />
+            <Route path="*" element={<ProvantNotFoundPage />} />
           </Routes>
         </main>
       </div>
@@ -196,19 +196,27 @@ function BasketLayer() {
   );
 }
 
+// Everything inside the router. The browser wraps it in BrowserRouter below;
+// the build-time renderer (src/entry-prerender.jsx) wraps it in StaticRouter.
+export function AppShell() {
+  return (
+    <CartProvider>
+      <BasketProvider>
+        <AuthProvider>
+          <AuthErrorInterceptor>
+            <AppContent />
+            <BasketLayer />
+          </AuthErrorInterceptor>
+        </AuthProvider>
+      </BasketProvider>
+    </CartProvider>
+  );
+}
+
 function App() {
   return (
     <Router>
-      <CartProvider>
-        <BasketProvider>
-          <AuthProvider>
-            <AuthErrorInterceptor>
-              <AppContent />
-              <BasketLayer />
-            </AuthErrorInterceptor>
-          </AuthProvider>
-        </BasketProvider>
-      </CartProvider>
+      <AppShell />
     </Router>
   );
 }

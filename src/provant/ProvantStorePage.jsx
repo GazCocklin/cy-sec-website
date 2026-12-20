@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Helmet } from 'react-helmet';
+import Seo from './Seo';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useBasket } from '@/hooks/useBasket';
 import { STORE_CERT_TABS, featuredFor, individualFor, formatPrice, CERTS } from '@/lib/catalogue';
@@ -27,10 +27,7 @@ export default function ProvantStorePage() {
 
   return (
     <div className="pv" style={{ background: '#F1F5F9', color: '#0B1D3A', fontFamily: "'Red Hat Text', system-ui, sans-serif", fontSize: '18px', lineHeight: 1.5 }}>
-      <Helmet>
-        <title>Provant Learn store: CompTIA lab packs and exam engines</title>
-        <meta name="description" content="Buy Provant Learn CompTIA lab packs, exam engines and prep bundles. Hands-on performance-based question practice for Network+, Security+, CySA+ and A+. One-off payment, lifetime access." />
-      </Helmet>
+      <Seo title="Provant Learn store: CompTIA lab packs and exam engines" description="Buy Provant Learn CompTIA lab packs, exam engines and prep bundles. Hands-on performance-based question practice for Network+, Security+, CySA+ and A+. One-off payment, lifetime access." path="/store" />
       <Band id="tf-store">
         <div style={{ ...WRAP, position: 'relative', paddingTop: '48px', paddingBottom: '64px', display: 'flex', flexWrap: 'wrap', gap: '36px 56px', alignItems: 'center' }}>
         <div style={{ flex: '1.2 1 460px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '22px', alignItems: 'flex-start' }}>

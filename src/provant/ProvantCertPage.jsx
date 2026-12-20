@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { Helmet } from 'react-helmet';
+import Seo, { ORG, SITE } from './Seo';
 import { Link } from 'react-router-dom';
 import { CERTS, CONTENT, formatPrice, hasExamMode } from '@/lib/catalogue';
 import { CERT_PAGES } from './certData';
@@ -47,6 +47,34 @@ function Pack({ pack, labs, code }) {
   );
 }
 
+// Structured data for what this page sells. Names and prices come from the
+// catalogue, so they cannot drift from what the page shows. Only products the
+// page offers for sale today are listed; anything marked launching soon is left out.
+function productData(cert, page) {
+  const skus = [cert.prepBundle, cert.pack1, cert.pack2, cert.complete, cert.exam].filter((s) => s && s.price > 0 && !s.comingSoon);
+  if (!skus.length) return [];
+  const prices = skus.map((s) => s.price);
+  return [{
+    '@type': 'Product',
+    name: `Provant Learn ${cert.title} ${cert.code} exam practice`,
+    description: page.description,
+    brand: { '@type': 'Brand', name: 'Provant Learn' },
+    category: 'Certification exam preparation',
+    image: `${SITE}${cert.pack1?.thumbnail || '/provant/share.png'}`,
+    url: `${SITE}${cert.landingPage}`,
+    offers: {
+      '@type': 'AggregateOffer',
+      priceCurrency: 'GBP',
+      lowPrice: Math.min(...prices).toFixed(2),
+      highPrice: Math.max(...prices).toFixed(2),
+      offerCount: skus.length,
+      availability: 'https://schema.org/InStock',
+      seller: { '@id': ORG['@id'] },
+      offers: skus.map((s) => ({ '@type': 'Offer', name: `${cert.short} ${s.label}`, price: s.price.toFixed(2), priceCurrency: 'GBP', availability: 'https://schema.org/InStock', url: `${SITE}${cert.landingPage}` })),
+    },
+  }];
+}
+
 export default function ProvantCertPage({ certKey }) {
   useProvantPage();
   useRevealAll();
@@ -73,13 +101,20 @@ export default function ProvantCertPage({ certKey }) {
 
   return (
     <div className="pv" style={{ background: '#F1F5F9', color: '#0B1D3A', fontFamily: "'Red Hat Text', system-ui, sans-serif", fontSize: '18px', lineHeight: 1.5 }}>
-      <Helmet>
-        <title>{page.title}</title>
-        <meta name="description" content={page.description} />
-        <script type="application/ld+json">
-          {JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: page.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) })}
-        </script>
-      </Helmet>
+      <Seo
+        title={page.title}
+        description={page.description}
+        path={cert.landingPage}
+        type="product"
+        jsonLd={[
+          ...productData(cert, page),
+          { '@type': 'BreadcrumbList', itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Provant Learn', item: `${SITE}/learn` },
+            { '@type': 'ListItem', position: 2, name: `${cert.title} labs`, item: `${SITE}${cert.landingPage}` },
+          ] },
+          { '@type': 'FAQPage', mainEntity: page.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+        ]}
+      />
 
       <Band id={`tf-${certKey}`}>
         <div style={{ ...WRAP, position: 'relative', display: 'flex', flexWrap: 'wrap', gap: '44px 56px', alignItems: 'center', paddingTop: '56px', paddingBottom: '72px' }}>

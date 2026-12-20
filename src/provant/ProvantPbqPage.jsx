@@ -6,7 +6,7 @@
 // LLM retrieval (heavy h2/h3, FAQ tail, schema).
 
 import React from 'react';
-import { Helmet } from 'react-helmet';
+import Seo, { ORG, SHARE_IMAGE } from './Seo';
 import { Link } from 'react-router-dom';
 import ProvantFooter from './ProvantFooter';
 import useProvantPage from './useProvantPage';
@@ -53,42 +53,26 @@ export default function ProvantPbqPage() {
   useProvantPage();
   return (
     <div className="pv" style={{ background: '#FFFFFF', color: '#0B1D3A', fontFamily: "'Red Hat Text', system-ui, sans-serif", fontSize: '18px', lineHeight: 1.55 }}>
-      <Helmet>
-        <title>What is a CompTIA PBQ? — Performance-Based Questions explained | Provant Learn</title>
-        <meta name="description" content="A practitioner's guide to CompTIA Performance-Based Questions (PBQs): what they are, how they're scored, why they're harder than multiple choice, and how to prepare. Covers Network+, Security+, CySA+ and A+." />
-        <link rel="canonical" href="https://provant.co.uk/what-is-a-comptia-pbq" />
-        <meta property="og:title" content="What is a CompTIA PBQ? — Performance-Based Questions explained" />
-        <meta property="og:description" content="A practitioner's guide to CompTIA Performance-Based Questions (PBQs): what they are, how they're scored, and how to prepare." />
-        <meta property="og:type" content="article" />
-        <meta property="og:url" content="https://provant.co.uk/what-is-a-comptia-pbq" />
-        <script type="application/ld+json">
-          {JSON.stringify({
-            '@context': 'https://schema.org',
+      <Seo
+        title="What is a CompTIA PBQ? — Performance-Based Questions explained | Provant Learn"
+        description="A practitioner's guide to CompTIA Performance-Based Questions (PBQs): what they are, how they're scored, why they're harder than multiple choice, and how to prepare. Covers Network+, Security+, CySA+ and A+."
+        path="/what-is-a-comptia-pbq"
+        type="article"
+        shareTitle="What is a CompTIA PBQ? — Performance-Based Questions explained"
+        jsonLd={[
+          {
             '@type': 'Article',
             headline: 'What is a CompTIA PBQ? — Performance-Based Questions explained',
             description: "A practitioner's guide to CompTIA Performance-Based Questions (PBQs): what they are, how they're scored, why they're harder than multiple choice, and how to prepare.",
             author: { '@type': 'Person', name: 'Gaz Cocklin' },
-            publisher: {
-              '@type': 'Organization',
-              name: 'Provant',
-              logo: { '@type': 'ImageObject', url: 'https://provant.co.uk/provant/provant-logo.svg' },
-            },
+            publisher: { '@id': ORG['@id'], '@type': 'Organization', name: 'Provant', logo: ORG.logo },
+            image: SHARE_IMAGE,
             datePublished: '2026-05-03',
             mainEntityOfPage: 'https://provant.co.uk/what-is-a-comptia-pbq',
-          })}
-        </script>
-        <script type="application/ld+json">
-          {JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'FAQPage',
-            mainEntity: FAQ.map(item => ({
-              '@type': 'Question',
-              name: item.q,
-              acceptedAnswer: { '@type': 'Answer', text: item.a },
-            })),
-          })}
-        </script>
-      </Helmet>
+          },
+          { '@type': 'FAQPage', mainEntity: FAQ.map(item => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) },
+        ]}
+      />
 
       <Band id="tf-pbq">
         <div style={{ ...WRAP, position: 'relative', paddingTop: '56px', paddingBottom: '64px', display: 'flex', flexWrap: 'wrap', gap: '40px 56px', alignItems: 'center' }}>

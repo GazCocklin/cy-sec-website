@@ -9,6 +9,8 @@ import './provant.css';
 // and the band put over pages that are not rebuilt yet).
 
 export const TICK = 'M224 0 -2 -529H174L305 -205L522.1203703703704 -742.0H698.9981096408318L382 0Z';
+// True while pages are rendered to HTML at build time; counters then show their final figure.
+const SSR = typeof window === 'undefined';
 export const DISPLAY = "'Red Hat Display', system-ui, sans-serif";
 export const WRAP = { maxWidth: '1200px', margin: '0 auto', padding: '0 40px', boxSizing: 'border-box' };
 export const H2 = { margin: 0, fontFamily: DISPLAY, fontWeight: 900, letterSpacing: '-0.025em', lineHeight: 1.02 };
@@ -83,7 +85,7 @@ export function useSeen(ref, threshold = 0.3) {
 
 // Eases 0 to 1 once `run` is true. Used for count-ups and filling bars.
 export function useEase(run, dur = 1200) {
-  const [e, setE] = useState(prefersStill() ? 1 : 0);
+  const [e, setE] = useState(SSR || prefersStill() ? 1 : 0);
   useEffect(() => {
     if (!run) return undefined;
     if (prefersStill()) { setE(1); return undefined; }
@@ -102,7 +104,7 @@ export function useEase(run, dur = 1200) {
 
 // Counts 0 to max, one step every `gap` ms, once `run` is true.
 export function useStepper(run, max, gap = 450, first = 700) {
-  const [n, setN] = useState(prefersStill() ? max : 0);
+  const [n, setN] = useState(SSR || prefersStill() ? max : 0);
   useEffect(() => {
     if (!run) return undefined;
     if (prefersStill()) { setN(max); return undefined; }

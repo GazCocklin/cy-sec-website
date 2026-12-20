@@ -152,7 +152,7 @@
   .hv-b{order:2;margin-top:-34px;margin-right:22px}
   .hv-c{order:3;margin-top:-26px;margin-left:24%}
   .hv-term{font-size:10.5px !important;padding:12px 14px 14px !important;height:150px}
-  .hv-clients{padding-top:140px !important}
+  .hv-clients{padding-top:200px !important}
 }
 /* Layered visuals in the product rows */
 .lv{position:relative;padding-bottom:72px}
@@ -295,3 +295,16 @@
 .gsteps li{border-top:3px solid #0B1D3A;padding-top:14px}
 @media (max-width:900px){.gdoes{grid-template-columns:minmax(0,1fr)}.gsteps{grid-template-columns:repeat(2,minmax(0,1fr))}.gh-b{right:-14px;width:40%}}
 @media (max-width:640px){.gh-stage{margin:40px 0 -80px}.gh-b{display:none}.gh-after{padding-top:112px !important}.gsteps{grid-template-columns:minmax(0,1fr)}}
+
+/* Phone explainer (homepage, 720px and below): a fixed-height stage, full in every scene */
+.exm{background:#0B1D3A;color:#FFFFFF;margin:0 -16px;padding:30px 22px 34px;overflow:hidden}
+.exm-stage{position:relative;height:566px;max-width:420px;margin:0 auto}
+.exm-tick{position:absolute;right:-70px;bottom:-40px;height:300px;width:auto}
+.exm-head{position:relative;font-weight:900;font-size:35px;line-height:1;letter-spacing:-.035em;animation:exmhead .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes exmhead{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.exm-ask{position:absolute;width:50%;box-sizing:border-box;background:#FFFFFF;color:#0B1D3A;border-radius:10px;padding:11px 13px 12px;box-shadow:0 18px 30px -16px rgba(1,6,16,.8)}
+.exm-fl{animation:fl 4.6s ease-in-out infinite alternate}
+.exm-card{position:absolute;left:0;right:0;top:84px;background:#FFFFFF;color:#0B1D3A;border-radius:12px;padding:12px 18px 4px;box-shadow:0 26px 44px -22px rgba(1,6,16,.85)}
+.exm-outs{position:absolute;left:0;right:0;top:348px;display:flex;flex-direction:column;gap:10px}
+.exm-out{display:flex;align-items:center;gap:13px;background:#FFFFFF;color:#0B1D3A;border-radius:10px;padding:10px 14px;box-shadow:0 18px 30px -16px rgba(1,6,16,.8)}
+@media (prefers-reduced-motion:reduce){.exm-fl,.exm-head{animation:none}}

@@ -78,6 +78,41 @@ function Terminal({ run }) {
 
 const DOMAINS = [['3.0 Network Operations', 50], ['4.0 Network Security', 57], ['2.0 Network Implementation', 60]];
 
+// Hero card for Provant GRC: the home screen's headline figure and its wall of 36
+// controls, from the product mock-up (example data; the product is in development).
+const WALL = 'YYPYNYYYYYYPYNYYNYYPYYNUYYPNUUYYYYUU';
+function GrcCard({ run }) {
+  const e = useEase(run, 1900);
+  const shown = Math.round(36 * e);
+  const yes = WALL.slice(0, shown).split('').filter((c) => c === 'Y').length;
+  const cell = (c, i) => {
+    const on = i < shown;
+    const base = { width: '100%', aspectRatio: '1', borderRadius: '4px', boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: on ? 1 : 0, transform: on ? 'none' : 'scale(.5)', transition: 'opacity .25s, transform .35s cubic-bezier(.2,1.4,.4,1)' };
+    if (c === 'Y') return <div key={i} style={{ ...base, background: '#16305A' }}><Tick h={9} color="#35C3DE" /></div>;
+    if (c === 'P') return <div key={i} style={{ ...base, background: '#16305A', border: '1.5px solid #35C3DE' }} />;
+    if (c === 'N') return <div key={i} style={{ ...base, border: '1.5px solid #FFFFFF' }}><div style={{ width: '40%', height: '2px', background: '#FFFFFF' }} /></div>;
+    return <div key={i} style={{ ...base, border: '1.5px dashed #5A6B88' }} />;
+  };
+  return (
+    <div role="img" aria-label="Provant GRC: 22 of 36 controls in place today, shown as a grid of controls by area" style={{ background: '#071225', color: '#FFFFFF', border: '1px solid #2B3D5C', borderRadius: '10px', overflow: 'hidden', boxShadow: '0 34px 70px -24px rgba(1,6,16,.85)' }}>
+      <div aria-hidden="true" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', padding: '12px 18px', borderBottom: '1px solid #2B3D5C', fontSize: '14px' }}>
+        <div style={{ fontWeight: 700 }}>Where you stand</div>
+        <div style={{ color: '#B8C4D6' }}>Provant GRC</div>
+      </div>
+      <div aria-hidden="true" className="hv-grc" style={{ display: 'flex', alignItems: 'center', gap: '20px', padding: '18px 18px 20px' }}>
+        <div style={{ flex: '1 1 0', minWidth: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
+            <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 'clamp(48px, 5vw, 64px)', lineHeight: 0.9, letterSpacing: '-0.04em', fontVariantNumeric: 'tabular-nums' }}>{yes}</div>
+            <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '20px', color: '#B8C4D6', whiteSpace: 'nowrap' }}>of 36</div>
+          </div>
+          <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '16px', lineHeight: 1.2, paddingTop: '8px' }}>controls in place today.</div>
+        </div>
+        <div style={{ flex: 'none', width: '44%', display: 'grid', gridTemplateColumns: 'repeat(6, minmax(0, 1fr))', gap: '5px' }}>{WALL.split('').map(cell)}</div>
+      </div>
+    </div>
+  );
+}
+
 function ScoreCard({ run }) {
   const e = useEase(run, 1700);
   return (
@@ -194,13 +229,13 @@ export function HeroV2() {
             <span className="hv-word" style={{ '--i': 1 }}>you can</span>{' '}
             <span className="hv-word" style={{ '--i': 2, color: '#35C3DE' }}>prove.</span>
           </h1>
-          <p className="hv-fade" style={{ '--i': 3, margin: 0, fontSize: 'clamp(19px, 1.6vw, 22px)', lineHeight: 1.4, color: '#D5DEEB', maxWidth: '500px' }}>Board-level security leadership, audit readiness and certification training from one UK firm.</p>
+          <p className="hv-fade" style={{ '--i': 3, margin: 0, fontSize: 'clamp(19px, 1.6vw, 22px)', lineHeight: 1.4, color: '#D5DEEB', maxWidth: '500px' }}>Security consultancy, certification training and a GRC platform from one UK firm.</p>
           <div className="hv-fade" style={{ '--i': 4, display: 'flex', gap: '12px 28px', flexWrap: 'wrap', alignItems: 'center' }}>
             <a href="#contact" style={{ ...BTN_BRIGHT }}>Book a consultation</a>
             <a href="#advisory" style={{ ...LINK, color: '#FFFFFF' }}>See what we do</a>
           </div>
           <div className="hv-fade hv-stats" style={{ '--i': 5 }}>
-            {[['1,000+', 'people trained'], ['10+', 'countries'], ['6', 'compliance frameworks']].map(([big, small]) => (
+            {[['1,000+', 'people trained'], ['10+', 'countries'], ['18', 'years in security']].map(([big, small]) => (
               <div key={small}>
                 <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: '32px', lineHeight: 1, letterSpacing: '-0.03em' }}>{big}</div>
                 <div style={{ fontSize: '15px', color: '#B8C4D6', marginTop: '6px' }}>{small}</div>
@@ -218,7 +253,7 @@ export function HeroV2() {
             <img src="/screenshots/fl-siem.png" width="1834" height="1182" alt="A Provant Learn lab: a SIEM console with three critical alerts to triage" style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '10px', boxShadow: '0 34px 70px -24px rgba(1,6,16,.85)' }} />
           </div></div>
           <div className="hv-in hv-d" style={{ '--i': 5 }}><div className="hv-l" style={{ '--d': 46 }}><SprintCard run={go} /></div></div>
-          <div className="hv-in hv-b" style={{ '--i': 3 }}><div className="hv-l" style={{ '--d': 32 }}><Terminal run={go} /></div></div>
+          <div className="hv-in hv-b" style={{ '--i': 3 }}><div className="hv-l" style={{ '--d': 32 }}><GrcCard run={go} /></div></div>
           <div className="hv-in hv-c" style={{ '--i': 4 }}><div className="hv-l" style={{ '--d': 54 }}><ScoreCard run={go} /></div></div>
         </div>
       </div>

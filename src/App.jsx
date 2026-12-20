@@ -25,6 +25,7 @@ import ProvantPbqPage from '@/provant/ProvantPbqPage';
 import ProvantFooter from '@/provant/ProvantFooter';
 import { Band } from '@/provant/parts';
 import SecuritySuiteLogin from '@/pages/SecuritySuiteLogin';
+import ProvantLoginPage from '@/provant/ProvantLoginPage';
 import SignUpPage from '@/pages/SignUpPage';
 import LeadMagnetPage from '@/pages/LeadMagnetPage';
 import ProvantPrivacyPage from '@/provant/ProvantPrivacyPage';
@@ -92,11 +93,11 @@ function AppContent() {
   //    keep the legacy Navbar and Footer (isLegacyApp);
   //  - every other public page is not rebuilt yet, so it sits under the Provant
   //    header band and footer until it is (isFramedPage).
-  const PROVANT_PATHS = ['/', '/home-v1', '/consultancy', '/learn', '/grc', '/store', '/training', '/about', '/contact', '/what-is-a-comptia-pbq', '/privacy-policy', '/terms-of-service',
+  const PROVANT_PATHS = ['/login', '/', '/home-v1', '/consultancy', '/learn', '/grc', '/store', '/training', '/about', '/contact', '/what-is-a-comptia-pbq', '/privacy-policy', '/terms-of-service',
     '/comptia-cysa-plus-labs', '/comptia-security-plus-labs', '/comptia-network-plus-labs',
     '/comptia-aplus-core1-labs', '/comptia-aplus-core2-labs'];
   const isProvantPage = PROVANT_PATHS.includes(location.pathname);
-  const isLegacyApp = isAdminPage || location.pathname.startsWith('/fortify-one/') || location.pathname === '/login';
+  const isLegacyApp = isAdminPage || location.pathname.startsWith('/fortify-one/');
   const isFramedPage = !isProvantPage && !isLegacyApp;
 
   // Homepage uses the standard fixed-navbar offset. (Was pt-0 for the old
@@ -124,7 +125,7 @@ function AppContent() {
             <Route path="/training/certnexus-certifications" element={<Navigate to="/training" replace />} />
             <Route path="/fortify-one" element={<Navigate to="/grc" replace />} />
             <Route path="/fortify-one/login" element={<SecuritySuiteLogin />} />
-            <Route path="/login" element={<SecuritySuiteLogin />} />
+            <Route path="/login" element={<ProvantLoginPage />} />
             <Route path="/fortify-one/signup" element={<SignUpPage />} />
             <Route path="/pricing" element={<Navigate to="/store" replace />} />
             <Route path="/contact" element={<ProvantContactPage />} />

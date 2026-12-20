@@ -87,7 +87,7 @@ export default function ProvantContactPage() {
         .catch((emailErr) => { console.warn('Contact email failed to send:', emailErr); });
       setSubmitted(true);
     } catch {
-      setErrors({ _global: 'Something went wrong. Please email us at info@cy-sec.co.uk' });
+      setErrors({ _global: 'Something went wrong and your message was not sent. Please try again in a moment.' });
     } finally {
       setSubmitting(false);
     }

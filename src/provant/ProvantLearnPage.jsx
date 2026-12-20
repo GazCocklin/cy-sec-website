@@ -7,7 +7,7 @@ import useProvantPage, { prefersStill } from './useProvantPage';
 import { LearnStage, ExamTimer, NextUpChip } from './homeV2';
 import { ExamLogo } from './Logos';
 import './provant.css';
-import { formatPrice, lookup, priceOf, savingOf } from '@/lib/catalogue';
+import { CERTS, CONTENT, formatPrice, labsLine, lookup, priceOf, savingOf } from '@/lib/catalogue';
 
 // Markup follows the approved design canvas (Provant brand directions).
 export default function ProvantLearnPage() {
@@ -119,6 +119,15 @@ export default function ProvantLearnPage() {
 </section>
 <section style={{"background": "#FFFFFF"}}><div style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "0 40px", "boxSizing": "border-box", "display": "flex", "flexWrap": "wrap", "gap": "36px 36px", "paddingTop": "72px", "paddingBottom": "72px"}}>
 <div style={{"flex": "1 1 210px", "minWidth": "0", "borderTop": "3px solid #0891B2", "paddingTop": "18px"}}><div style={{"fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "900", "fontSize": "clamp(40px, 4.4vw, 60px)", "lineHeight": "1", "letterSpacing": "-0.035em", "whiteSpace": "nowrap"}}>~30%</div><div style={{"color": "#33425C", "fontSize": "17px", "paddingTop": "10px", "maxWidth": "230px"}}>of your exam is performance-based questions</div></div><div style={{"flex": "1 1 210px", "minWidth": "0", "borderTop": "3px solid #0891B2", "paddingTop": "18px"}}><div style={{"fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "900", "fontSize": "clamp(40px, 4.4vw, 60px)", "lineHeight": "1", "letterSpacing": "-0.035em", "whiteSpace": "nowrap"}}>1,000</div><div style={{"color": "#33425C", "fontSize": "17px", "paddingTop": "10px", "maxWidth": "230px"}}>multiple-choice questions per cert, with reasoning</div></div><div style={{"flex": "1 1 210px", "minWidth": "0", "borderTop": "3px solid #0891B2", "paddingTop": "18px"}}><div style={{"fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "900", "fontSize": "clamp(40px, 4.4vw, 60px)", "lineHeight": "1", "letterSpacing": "-0.035em", "whiteSpace": "nowrap"}}>100&ndash;900</div><div style={{"color": "#33425C", "fontSize": "17px", "paddingTop": "10px", "maxWidth": "230px"}}>scaled mock-exam score</div></div><div style={{"flex": "1 1 210px", "minWidth": "0", "borderTop": "3px solid #0891B2", "paddingTop": "18px"}}><div style={{"fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "900", "fontSize": "clamp(40px, 4.4vw, 60px)", "lineHeight": "1", "letterSpacing": "-0.035em", "whiteSpace": "nowrap"}}>Free</div><div style={{"color": "#33425C", "fontSize": "17px", "paddingTop": "10px", "maxWidth": "230px"}}>taster labs, no card</div></div>
+</div></section>
+<section id="exams" style={{"background": "#FFFFFF"}}><div style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "0 40px", "boxSizing": "border-box", "paddingBottom": "88px"}}>
+<div style={{"display": "flex", "flexWrap": "wrap", "gap": "16px 48px", "alignItems": "flex-end", "justifyContent": "space-between", "paddingBottom": "28px"}}><h2 style={{"margin": "0", "fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "900", "letterSpacing": "-0.025em", "lineHeight": "1.02", "fontSize": "clamp(34px, 4.2vw, 56px)"}}>Which exam are you sitting?</h2>
+<Link to="/what-is-a-comptia-pbq" style={{"fontWeight": "700", "fontSize": "17px", "color": "#0B1D3A", "textDecoration": "underline", "textUnderlineOffset": "6px", "textDecorationThickness": "2px", "padding": "10px 0"}}>New to performance-based questions? Read the guide</Link></div>
+<div className="lx-exams">
+{CERTS.map((c) => (
+<Link key={c.key} to={c.landingPage} className="lx-exam"><ExamLogo cert={c.key} size={52} /><span className="lx-exam-name">{c.title}</span><span className="lx-exam-code">{c.code}</span><span className="lx-exam-labs">{labsLine(c.key)}</span><span className="lx-exam-go">{(CONTENT[c.key]?.sellableLabs || 0) > 0 ? 'See the labs' : "See what's included"}<svg aria-hidden="true" viewBox="0 0 20 12" width="20" height="12"><path d="M0 6h17M12 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" /></svg></span></Link>
+))}
+</div>
 </div></section>
 <section id="engine" style={{"background": "#F1F5F9"}}><div style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "0 40px", "boxSizing": "border-box", "paddingTop": "88px", "paddingBottom": "88px"}}>
 <h2 style={{"margin": "0", "fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "900", "letterSpacing": "-0.025em", "lineHeight": "1.02", "fontSize": "clamp(40px, 5.6vw, 76px)", "maxWidth": "860px"}}>One exam engine. Two ways to use it.</h2>

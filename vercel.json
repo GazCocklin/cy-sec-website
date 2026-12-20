@@ -8,6 +8,96 @@
       "source": "/login",
       "destination": "https://fortifylearn.co.uk",
       "permanent": false
+    },
+    {
+      "source": "/fortify-one/login",
+      "destination": "https://fortifylearn.co.uk",
+      "permanent": false
+    },
+    {
+      "source": "/fortify-one/signup",
+      "destination": "https://fortifylearn.co.uk",
+      "permanent": false
+    },
+    {
+      "source": "/security-suite/login",
+      "destination": "https://fortifylearn.co.uk",
+      "permanent": false
+    },
+    {
+      "source": "/security-suite/signup",
+      "destination": "https://fortifylearn.co.uk",
+      "permanent": false
+    },
+    {
+      "source": "/vciso",
+      "destination": "/consultancy#vciso",
+      "permanent": true
+    },
+    {
+      "source": "/dora-compliance",
+      "destination": "/consultancy#dora",
+      "permanent": true
+    },
+    {
+      "source": "/nis2-compliance",
+      "destination": "/consultancy#nis2",
+      "permanent": true
+    },
+    {
+      "source": "/fortifylearn",
+      "destination": "/learn",
+      "permanent": true
+    },
+    {
+      "source": "/pbq-engine",
+      "destination": "/learn",
+      "permanent": true
+    },
+    {
+      "source": "/fortifyone",
+      "destination": "/grc",
+      "permanent": true
+    },
+    {
+      "source": "/pricing",
+      "destination": "/store",
+      "permanent": true
+    },
+    {
+      "source": "/coming-soon",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home-v2",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/training/:path+",
+      "destination": "/training",
+      "permanent": true
+    },
+    {
+      "source": "/fortify-one",
+      "destination": "/grc",
+      "permanent": true
+    },
+    {
+      "source": "/fortify-one/:path*",
+      "destination": "/grc",
+      "permanent": true
+    },
+    {
+      "source": "/security-suite",
+      "destination": "/grc",
+      "permanent": true
+    },
+    {
+      "source": "/security-suite/:path*",
+      "destination": "/grc",
+      "permanent": true
     }
   ],
   "rewrites": [

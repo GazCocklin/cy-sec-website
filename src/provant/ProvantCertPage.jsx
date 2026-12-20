@@ -199,6 +199,7 @@ export default function ProvantCertPage({ certKey }) {
           <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '28px', letterSpacing: '-0.015em' }}>Studying for a different exam?</div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 28px' }}>
             {CERTS.filter((c) => c.key !== certKey).map((c) => <Link key={c.key} to={c.landingPage} style={{ ...LINK, color: '#0B1D3A' }}>{c.short}</Link>)}
+            <Link to="/what-is-a-comptia-pbq" style={{ ...LINK, color: '#0B1D3A' }}>What is a PBQ?</Link>
           </div>
         </div>
       </section>

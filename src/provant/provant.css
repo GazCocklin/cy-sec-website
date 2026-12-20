@@ -315,6 +315,3 @@
 .ct-photo{height:220px}
 .ph-still img{transform:none}
 @media (max-width:640px){.ab-photo{height:210px}.tr-photo{height:200px}.ct-photo{height:190px}}
-
-/* Sign-in: the form comes first when the columns stack */
-@media (max-width:999px){.lg-card{order:-1;max-width:none !important}}

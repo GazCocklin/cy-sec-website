@@ -120,26 +120,22 @@ function SprintCard({ run }) {
   );
 }
 
-// The hero. Layers drift a little with the pointer and with scroll; each layer's
-// --d sets how far it moves, so nearer layers move more.
-export function HeroV2() {
-  const stage = useRef(null);
-  const [on, setOn] = useState(prefersStill());
+// Sets --mx, --my and --sy on the element from the pointer and scroll position.
+// Children with class hv-l move by their own --d, so nearer layers move more.
+export function useDrift(ref) {
   useEffect(() => {
-    const id = requestAnimationFrame(() => setOn(true));
-    return () => cancelAnimationFrame(id);
-  }, []);
-  useEffect(() => {
-    const el = stage.current;
+    const el = ref.current;
     if (!el || prefersStill()) return undefined;
     let raf = null;
     let mx = 0;
     let my = 0;
     const apply = () => {
       raf = null;
+      const r = el.getBoundingClientRect();
+      const mid = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
       el.style.setProperty('--mx', mx.toFixed(3));
       el.style.setProperty('--my', my.toFixed(3));
-      el.style.setProperty('--sy', Math.min(1.5, window.scrollY / 600).toFixed(3));
+      el.style.setProperty('--sy', Math.max(-1.5, Math.min(1.5, -mid)).toFixed(3));
     };
     const queue = () => { if (!raf) raf = requestAnimationFrame(apply); };
     const move = (ev) => {
@@ -154,7 +150,19 @@ export function HeroV2() {
       window.removeEventListener('scroll', queue);
       if (raf) cancelAnimationFrame(raf);
     };
+  }, [ref]);
+}
+
+// The hero. Layers drift a little with the pointer and with scroll; each layer's
+// --d sets how far it moves, so nearer layers move more.
+export function HeroV2() {
+  const stage = useRef(null);
+  const [on, setOn] = useState(prefersStill());
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setOn(true));
+    return () => cancelAnimationFrame(id);
   }, []);
+  useDrift(stage);
   const [go, setGo] = useState(prefersStill());
   useEffect(() => {
     const timer = setTimeout(() => setGo(true), 1100);
@@ -307,6 +315,66 @@ export function GrcVisual() {
           </div>
           <div style={{ fontSize: '15px', color: '#D5DEEB', marginTop: '10px', opacity: n >= 2 ? 1 : 0, transform: n >= 2 ? 'none' : 'translateY(6px)', transition: 'opacity .4s, transform .4s' }}>From your answer: two-step sign-in is on for every member of staff.</div>
         </div>
+      </div>
+    </div>
+  );
+}
+
+const SHADOW_DARK = '0 34px 70px -24px rgba(1,6,16,.85)';
+
+// Learn hero: the page's own typing terminal (children) in front of two real lab screens.
+export function LearnStage({ children }) {
+  const ref = useRef(null);
+  const [on, setOn] = useState(prefersStill());
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setOn(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
+  useDrift(ref);
+  return (
+    <div ref={ref} className={`ls${on ? ' hv-on' : ''}`}>
+      <div className="hv-in ls-a" style={{ '--i': 1 }}><div className="hv-l" style={{ '--d': 14 }}>
+        <img src="/screenshots/fl-fortiguard.png" width="919" height="595" alt="A Provant Learn lab: a firewall policy auditor listing nine rules and their hit counts" style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '10px', boxShadow: SHADOW_DARK }} />
+      </div></div>
+      <div className="hv-in ls-b" style={{ '--i': 2 }}><div className="hv-l" style={{ '--d': 26, boxShadow: SHADOW_DARK, borderRadius: '10px' }}>{children}</div></div>
+      <div className="hv-in ls-c" style={{ '--i': 3 }}><div className="hv-l" style={{ '--d': 42 }}>
+        <img src="/screenshots/fl-netcap.png" width="914" height="589" alt="A Provant Learn lab: a packet-capture tool tracing traffic that bypasses the firewall" style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '10px', boxShadow: SHADOW_DARK }} />
+      </div></div>
+    </div>
+  );
+}
+
+// A running exam clock, starting from the time shown in the Exam Mode screenshot.
+export function ExamTimer() {
+  const ref = useRef(null);
+  const seen = useSeen(ref, 0.4);
+  const [left, setLeft] = useState(89 * 60 + 35);
+  useEffect(() => {
+    if (!seen || prefersStill()) return undefined;
+    const timer = setInterval(() => setLeft((v) => (v > 0 ? v - 1 : 89 * 60 + 35)), 1000);
+    return () => clearInterval(timer);
+  }, [seen]);
+  const mm = String(Math.floor((left % 3600) / 60)).padStart(2, '0');
+  const ss = String(left % 60).padStart(2, '0');
+  return (
+    <div ref={ref} className={`lv-over lv-chip-tr${seen ? ' lv-show' : ''}`} role="img" aria-label="Exam clock counting down from one hour twenty-nine minutes">
+      <div aria-hidden="true" style={{ background: '#0B1D3A', color: '#FFFFFF', borderRadius: '10px', padding: '12px 18px 14px', boxShadow: '0 30px 60px -22px rgba(11,29,58,.6)' }}>
+        <div style={{ fontSize: '13px', fontWeight: 700, color: '#B8C4D6' }}>Time left</div>
+        <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: '38px', lineHeight: 1.05, letterSpacing: '-0.03em', fontVariantNumeric: 'tabular-nums' }}>{Math.floor(left / 3600)}:{mm}:{ss}</div>
+      </div>
+    </div>
+  );
+}
+
+// What the readiness report sends you to next, taken from the real report's "PBQ Lab" buttons.
+export function NextUpChip() {
+  const ref = useRef(null);
+  const seen = useSeen(ref, 0.6);
+  return (
+    <div ref={ref} className={`lv-over lv-chip-br${seen ? ' lv-show' : ''}`} style={{ transitionDelay: '1.3s' }}>
+      <div style={{ background: '#35C3DE', color: '#0B1D3A', borderRadius: '10px', padding: '14px 18px', boxShadow: SHADOW_DARK, display: 'flex', gap: '12px', alignItems: 'center' }}>
+        <Tick h={18} color="#0B1D3A" />
+        <div><div style={{ fontSize: '13px', fontWeight: 700 }}>Next up</div><div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '17px', lineHeight: 1.2 }}>PBQ lab: 3.0 Network Operations</div></div>
       </div>
     </div>
   );

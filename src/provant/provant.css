@@ -174,3 +174,17 @@
   .lv-consult .lv-over-br{position:relative;right:auto;bottom:auto;width:auto;margin:-128px -12px 0 28px}
   .lv-grc .lv-over-br{position:relative;right:auto;bottom:auto;width:auto;margin:-96px -12px 0 28px}
 }
+
+/* Layering on the Learn page */
+.ls{position:relative;padding:118px 0 70px}
+.ls .hv-in{position:absolute}
+.ls .ls-b{position:relative;width:93%;z-index:2}
+.ls-a{right:-34px;top:0;width:74%}
+.ls-c{right:-26px;bottom:0;width:42%;z-index:3}
+.lv-rel{position:relative}
+.lv-show{opacity:1 !important;transform:none !important}
+.lv-chip-tr{right:-18px;top:-26px}
+.lv-chip-br{right:-18px;bottom:-46px}
+.shot{box-shadow:0 30px 60px -30px rgba(11,29,58,.45)}
+@media (min-width:1000px){.lv-drop{margin-top:56px}}
+@media (max-width:620px){.ls .ls-b{width:100%}.ls-a{right:-16px;width:70%}.ls-c{right:-10px;width:46%}.lv-chip-tr{right:-10px}.lv-chip-br{position:relative;right:auto;bottom:auto;margin:14px 0 0}.ls{padding:84px 0 56px}}

@@ -6,7 +6,7 @@ import useProvantPage, { prefersStill } from './useProvantPage';
 import { HeroV2, ClientsV2, ConsultVisual, LearnVisual, GrcVisual } from './homeV2';
 import './provant.css';
 
-// Homepage trial (/home-v2): the current homepage with a moving, layered hero and
+// The homepage: the first Provant homepage (kept at /home-v1) with a moving, layered hero and
 // layered visuals in the three product rows (see homeV2.jsx). Everything else is
 // the same markup as ProvantHomePage.
 // The phone version of the explainer (className "exm") is hand-built here; it has no canvas design yet.
@@ -60,7 +60,7 @@ export default function ProvantHomeV2Page() {
   return (
     <div className="pv">
       <Helmet>
-        <title>Provant | Security you can prove (homepage trial)</title>
+        <title>Provant | Security you can prove</title>
         <meta name="description" content="Board-level security leadership, audit readiness and certification training from one UK firm." />
       </Helmet>
       <div style={{"background": "#F1F5F9", "color": "#0B1D3A", "fontFamily": "'Red Hat Text', system-ui, sans-serif", "fontSize": "18px", "lineHeight": "1.5"}}>

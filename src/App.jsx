@@ -92,7 +92,7 @@ function AppContent() {
   //    keep the legacy Navbar and Footer (isLegacyApp);
   //  - every other public page is not rebuilt yet, so it sits under the Provant
   //    header band and footer until it is (isFramedPage).
-  const PROVANT_PATHS = ['/', '/home-v2', '/consultancy', '/learn', '/grc', '/store', '/training', '/about', '/contact', '/what-is-a-comptia-pbq', '/privacy-policy', '/terms-of-service',
+  const PROVANT_PATHS = ['/', '/home-v1', '/consultancy', '/learn', '/grc', '/store', '/training', '/about', '/contact', '/what-is-a-comptia-pbq', '/privacy-policy', '/terms-of-service',
     '/comptia-cysa-plus-labs', '/comptia-security-plus-labs', '/comptia-network-plus-labs',
     '/comptia-aplus-core1-labs', '/comptia-aplus-core2-labs'];
   const isProvantPage = PROVANT_PATHS.includes(location.pathname);
@@ -112,8 +112,9 @@ function AppContent() {
       <div className={`flex-grow ${mainPaddingClass}${isFramedPage ? ' pvl' : ''}`}>
         <main>
           <Routes>
-            <Route path="/" element={<ProvantHomePage />} />
-            <Route path="/home-v2" element={<ProvantHomeV2Page />} />
+            <Route path="/" element={<ProvantHomeV2Page />} />
+            <Route path="/home-v1" element={<ProvantHomePage />} />
+            <Route path="/home-v2" element={<Navigate to="/" replace />} />
             <Route path="/training" element={<ProvantTrainingPage />} />
             <Route path="/about" element={<ProvantAboutPage />} />
             <Route path="/training/hybrid" element={<Navigate to="/training" replace />} />

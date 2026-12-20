@@ -53,7 +53,7 @@ function ProgrammeVisual() {
   const dots = [];
   for (let r = 0; r < 4; r += 1) for (let c = 0; c < 5; c += 1) dots.push([286 + c * 22, 58 + r * 28, r * 5 + c]);
   return (
-    <svg viewBox="0 0 400 200" role="img" aria-label="Diagram: three consultants working to one scoring standard across twenty organisations">
+    <svg viewBox="0 0 400 200" role="img" aria-label="Diagram: three consultants working to one scoring standard across a private equity firm's twenty portfolio companies">
       {[56, 100, 144].map((y, i) => (
         <g key={y}>
           <circle className="cv-rise" style={{ '--d': `${i * 0.12}s` }} cx="40" cy={y} r="13" fill="#071225" stroke="#8FA1BD" />
@@ -67,7 +67,7 @@ function ProgrammeVisual() {
       <line className="cv-draw" style={{ '--d': '1s' }} x1="244" y1="100" x2="274" y2="100" stroke="#35C3DE" strokeWidth="2" pathLength="1" />
       {dots.map(([x, y, i]) => <circle key={i} className="cv-fill" style={{ '--d': `${1.2 + i * 0.05}s` }} cx={x} cy={y} r="7" />)}
       <text x="40" y="178" textAnchor="middle" style={TXT}>Consultants</text>
-      <text x="330" y="178" textAnchor="middle" style={TXT}>20 organisations</text>
+      <text x="330" y="178" textAnchor="middle" style={TXT}>20 portfolio companies</text>
     </svg>
   );
 }
@@ -126,10 +126,10 @@ const CASES = [
   },
   {
     sector: 'Private equity', Visual: ProgrammeVisual, photo: 'private-equity',
-    title: 'Twenty organisations, one scoring standard',
-    problem: 'A private equity firm wanted security maturity assessed across twenty organisations in its portfolio. With several consultants delivering, the scores had to be comparable with each other and year on year.',
-    done: 'The programme was scheduled and run to a single scoring standard, so two consultants looking at the same evidence reach the same score.',
-    tags: ['Maturity assessment', 'Private equity', '20 organisations'],
+    title: 'One security standard across a private equity portfolio',
+    problem: 'A private equity firm wanted to know how security compared across the twenty companies in its portfolio. With several consultants assessing them, the scores had to be comparable company to company and year on year.',
+    done: 'Security maturity assessments of all twenty, scheduled and run to a single scoring standard. Two consultants looking at the same evidence reach the same score, so the firm can read its whole portfolio on one scale.',
+    tags: ['Maturity assessment', 'Private equity', '20 portfolio companies'],
   },
   {
     sector: 'Threat modelling', Visual: PathVisual, photo: 'threat-modelling',

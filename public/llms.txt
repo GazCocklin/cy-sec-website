@@ -28,9 +28,9 @@
 
 ## Training delivery
 
-- [CompTIA Professional Certifications](/training/comptia-certifications): Self-study, instructor-led, and hybrid CompTIA prep — Network+, Security+, CySA+, A+ Core 1 and A+ Core 2.
+- [CompTIA Professional Certifications](/training/comptia-certifications): Self-study, instructor-led, and hybrid CompTIA prep — Network+, Security+, A+ Core 1 and A+ Core 2.
 - [CertNexus Professional Certifications](/training/certnexus-certifications): CertNexus certifications including CyberSec First Responder (CFR) and CyberSAFE.
-- [Self-Study CompTIA Modules](/training/self-study): Self-paced CompTIA modules for Network+, Security+, CySA+ and A+.
+- [Self-Study CompTIA Modules](/training/self-study): Self-paced CompTIA modules for Network+, Security+ and A+.
 - [Hybrid Courses](/training/hybrid): Hybrid delivery combining self-study and instructor-led training.
 - [Instructor-Led Training](/training/instructor-led): Live instructor-led CompTIA training delivery.
 

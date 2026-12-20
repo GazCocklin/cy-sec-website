@@ -2,7 +2,7 @@
 // pages (HybridCoursesPage, SelfStudyModulesPage, InstructorLedPage,
 // CertNexusCertificationsPage). Prices are exactly as published there.
 
-export const hybridModules = [
+const hybridModulesAll = [
   { name: "CompTIA Network+ (N10-009)", price: "£1200 exc VAT", features: ["CertMaster Platform Access", "eBook & Study Materials", "Interactive Labs", "Exam Voucher Included", "Weekly Live Instructor Sessions", "Dedicated Tutor Support"], ctaSource: "network_plus_hybrid" },
   { name: "CompTIA Security+ (SY0-701)", price: "£1200 exc VAT", features: ["CertMaster Platform Access", "eBook & Study Materials", "Interactive Labs", "Exam Voucher Included", "Weekly Live Instructor Sessions", "Dedicated Tutor Support"], ctaSource: "security_plus_hybrid" },
   { name: "CompTIA CySA+ (CS0-004)", price: "£1200 exc VAT", features: ["CertMaster Platform Access", "eBook & Study Materials", "Interactive Labs", "Exam Voucher Included", "Weekly Live Instructor Sessions", "Dedicated Tutor Support"], ctaSource: "cysa_plus_hybrid" },
@@ -10,7 +10,7 @@ export const hybridModules = [
   { name: "CompTIA AI Essentials", price: "£600 exc VAT", features: ["CertMaster Platform Access", "eBook & Study Materials", "Interactive Labs", "Weekly Live Instructor Sessions", "Dedicated Tutor Support"], ctaSource: "ai_essentials_hybrid" },
 ];
 
-export const selfStudyModules = [
+const selfStudyModulesAll = [
   { 
     name: "CompTIA Network+ (N10-009)", 
     features: ["Access to CompTIA CertMaster", "Access to CompTIA eBook", "Access to CompTIA Labs", "Exam Voucher Included"], 
@@ -38,7 +38,7 @@ export const selfStudyModules = [
   },
 ];
 
-export const instructorLedModules = [
+const instructorLedModulesAll = [
   { name: "CompTIA Network+ (N10-009)", features: ["5-Day Live Instructor-Led Bootcamp", "Official CompTIA eBook & Materials", "Hands-On Interactive Labs", "Exam Voucher Included", "Post-Course Instructor Support", "Peer Collaboration Opportunities"], ctaSource: "network_plus_instructor_led" },
   { name: "CompTIA Security+ (SY0-701)", features: ["5-Day Live Instructor-Led Bootcamp", "Official CompTIA eBook & Materials", "Hands-On Interactive Labs", "Exam Voucher Included", "Post-Course Instructor Support", "Peer Collaboration Opportunities"], ctaSource: "security_plus_instructor_led" },
   { name: "CompTIA CySA+ (CS0-004)", features: ["5-Day Live Instructor-Led Bootcamp", "Official CompTIA eBook & Materials", "Hands-On Interactive Labs", "Exam Voucher Included", "Post-Course Instructor Support", "Peer Collaboration Opportunities"], ctaSource: "cysa_plus_instructor_led" },
@@ -62,3 +62,14 @@ export const certNexusCourses = [
   { name: "CyberSec First Responder - Advanced (CFR-A)", delivery: "hybrid", features: ["Self-Paced Advanced Learning", "Live Expert-Led Workshops", "Dedicated Mentor Access", "All Self-Study Materials Included"], ctaSource: "cfra_hybrid" },
   { name: "CyberSAFE", delivery: "hybrid", features: ["Flexible Online Modules", "Scheduled Live Q&A Sessions", "Ongoing Security Awareness Support"], ctaSource: "cybersafe_hybrid" },
 ];
+
+// Courses held off the site for now. CySA+ stays out of the training page until
+// CS0-004 courseware exists (Gaz, 20 Dec 2026). The entries above are kept so the
+// course can be restored by removing its name from this list. This does not
+// affect the CySA+ labs product page.
+const HELD = ['CompTIA CySA+ (CS0-004)'];
+const live = (courses) => courses.filter((c) => !HELD.includes(c.name));
+
+export const hybridModules = live(hybridModulesAll);
+export const selfStudyModules = live(selfStudyModulesAll);
+export const instructorLedModules = live(instructorLedModulesAll);

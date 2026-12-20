@@ -7,6 +7,7 @@ import ProvantFooter from './ProvantFooter';
 import useProvantPage from './useProvantPage';
 import { Band, Tick, ProvantBuy, DISPLAY, WRAP, H2, LINK, useSeen, useEase, useStepper } from './parts';
 import { ShotStage, useRevealAll } from './homeV2';
+import { ExamLogo } from './Logos';
 import './provant.css';
 
 // One template for all five certification pages. Products and prices come from
@@ -83,7 +84,7 @@ export default function ProvantCertPage({ certKey }) {
       <Band id={`tf-${certKey}`}>
         <div style={{ ...WRAP, position: 'relative', display: 'flex', flexWrap: 'wrap', gap: '44px 56px', alignItems: 'center', paddingTop: '56px', paddingBottom: '72px' }}>
           <div style={{ flex: '1 1 480px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '26px', alignItems: 'flex-start' }}>
-            <div style={{ fontWeight: 700, fontSize: '16px', color: '#35C3DE' }}>Provant Learn · {cert.title} {cert.code}</div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', fontWeight: 700, fontSize: '16px', color: '#35C3DE' }}><ExamLogo cert={certKey} size={60} />Provant Learn · {cert.title} {cert.code}</div>
             <h1 style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, lineHeight: 0.96, letterSpacing: '-0.04em', fontSize: 'clamp(44px, 5.6vw, 78px)' }}>{cert.short} labs for the questions you can&#39;t guess.</h1>
             <p style={{ margin: 0, fontSize: '20px', lineHeight: 1.45, color: '#D5DEEB', maxWidth: '540px' }}>{page.description}</p>
             <div style={{ display: 'flex', gap: '12px 28px', flexWrap: 'wrap', alignItems: 'center' }}>

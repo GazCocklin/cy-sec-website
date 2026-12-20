@@ -7,6 +7,7 @@ import ProvantFooter from './ProvantFooter';
 import useProvantPage from './useProvantPage';
 import { Band, Tick, ProvantBuy, DISPLAY, WRAP, H2, LINK, BTN_BRIGHT } from './parts';
 import { ShotStage } from './homeV2';
+import { ExamLogo } from './Logos';
 import './provant.css';
 
 // /store in the Provant identity. Same jobs and same logic as the legacy
@@ -53,8 +54,8 @@ export default function ProvantStorePage() {
               const active = t.key === activeCert;
               return (
                 <button key={t.key} type="button" role="tab" aria-selected={active} onClick={() => setActiveCert(t.key)}
-                  style={{ minHeight: '48px', padding: '0 20px', borderRadius: '8px', cursor: 'pointer', fontFamily: DISPLAY, fontWeight: 800, fontSize: '18px', background: active ? '#0B1D3A' : 'transparent', color: active ? '#FFFFFF' : '#0B1D3A', border: '1px solid #0B1D3A' }}>
-                  {t.short}
+                  style={{ minHeight: '52px', padding: '0 18px 0 12px', display: 'inline-flex', alignItems: 'center', gap: '10px', borderRadius: '8px', cursor: 'pointer', fontFamily: DISPLAY, fontWeight: 800, fontSize: '18px', background: active ? '#0B1D3A' : 'transparent', color: active ? '#FFFFFF' : '#0B1D3A', border: '1px solid #0B1D3A' }}>
+                  <ExamLogo cert={t.key} size={30} />{t.short}
                 </button>
               );
             })}

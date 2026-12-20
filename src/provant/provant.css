@@ -237,3 +237,6 @@
 .ct-card{background:#FFFFFF;border-radius:10px;box-shadow:0 34px 70px -30px rgba(11,29,58,.55);padding:36px;box-sizing:border-box}
 @media (min-width:1000px){.ct-hero{padding-bottom:150px !important}.ct-card{margin-top:-190px}}
 @media (max-width:620px){.ct-card{padding:24px 20px}}
+/* Customer logos: grey at rest, own colours on hover */
+.cl img{filter:grayscale(1);opacity:.72;transition:filter .3s,opacity .3s}
+.cl li:hover img{filter:none;opacity:1}

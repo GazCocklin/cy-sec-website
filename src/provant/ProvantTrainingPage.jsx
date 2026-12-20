@@ -6,6 +6,7 @@ import ProvantFooter from './ProvantFooter';
 import useProvantPage from './useProvantPage';
 import { Band, Tick, DISPLAY, WRAP, H2, LINK, BTN_BRIGHT, useSeen, useStepper } from './parts';
 import { LayerStage, BackCard, FrontChip, useRevealAll } from './homeV2';
+import { ExamLogo, PartnerBadges } from './Logos';
 import './provant.css';
 
 // One training page in place of the five legacy ones. The reader picks a
@@ -21,10 +22,13 @@ function CourseRow({ course, dark }) {
   const rule = dark ? '#2B3D5C' : '#C5D0DE';
   const soft = dark ? '#C9D3E2' : '#33425C';
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px 32px', alignItems: 'baseline', borderTop: `1px solid ${rule}`, padding: '22px 0' }}>
-      <div style={{ flex: '1 1 280px', minWidth: 0 }}>
-        <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '24px', lineHeight: 1.15, letterSpacing: '-0.015em' }}>{course.name}</div>
-        {course.price && <div style={{ color: soft, paddingTop: '4px' }}>{course.price.replace('£1200', '£1,200')}</div>}
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px 32px', alignItems: 'center', borderTop: `1px solid ${rule}`, padding: '22px 0' }}>
+      <div style={{ flex: '1 1 280px', minWidth: 0, display: 'flex', alignItems: 'center', gap: '16px' }}>
+        <ExamLogo name={course.name} size={52} />
+        <div style={{ minWidth: 0 }}>
+          <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '24px', lineHeight: 1.15, letterSpacing: '-0.015em' }}>{course.name}</div>
+          {course.price && <div style={{ color: soft, paddingTop: '4px' }}>{course.price.replace('£1200', '£1,200')}</div>}
+        </div>
       </div>
       <div style={{ flex: '1.4 1 320px', minWidth: 0, color: soft, fontSize: '17px' }}>{course.features.join(' · ')}</div>
       <Link to={`/contact?source=${course.ctaSource}`} style={{ ...LINK, color: dark ? '#FFFFFF' : '#0B1D3A', padding: '9px 0' }}>Enquire</Link>
@@ -72,6 +76,7 @@ export default function ProvantTrainingPage() {
             <p style={{ margin: 0, fontSize: '21px', lineHeight: 1.45, color: '#D5DEEB', maxWidth: '540px' }}>Industry-recognised certifications from a CompTIA and CertNexus authorised partner. Study independently, with an instructor, or a blend of both.</p>
             {tabs(true)}
             <Link to={`/contact?source=${format.source}`} style={BTN_BRIGHT}>Enquire about a course</Link>
+            <PartnerBadges h={62} only={[0, 1]} />
           </div>
           <div ref={cardRef} style={{ flex: '1 1 420px', minWidth: 0 }}>
             <LayerStage back={<BackCard label={`CompTIA, ${format.label.toLowerCase()}`} items={format.comptia.slice(0, 3).map((c) => c.name.replace('CompTIA ', '').replace(/ \(.*\)/, ''))} />} front={<FrontChip small="Authorised partner">CompTIA and CertNexus</FrontChip>}>

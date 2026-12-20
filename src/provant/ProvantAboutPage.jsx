@@ -5,6 +5,7 @@ import ProvantFooter from './ProvantFooter';
 import useProvantPage from './useProvantPage';
 import { Band, Tick, DISPLAY, WRAP, H2, LINK, BTN_BRIGHT, useSeen, useEase } from './parts';
 import { AboutStage, useRevealAll } from './homeV2';
+import { ClientLogos } from './Logos';
 import './provant.css';
 
 // About page. Every fact here already appears on the approved homepage.
@@ -19,7 +20,6 @@ const DOES = [
   ['Training', 'CompTIA and CertNexus certifications: self-study, instructor-led or hybrid.', '/training'],
   ['GRC', 'Cyber risk and compliance in one place, with reports a board can read.', '/grc'],
 ];
-const CLIENTS = ['CompTIA', 'BCS', 'Firebrand', 'Masterschool', 'Learning People', 'SudoCyber'];
 const NUMBERS = [[1000, '+', 'people trained'], [10, '+', 'countries'], [6, '', 'compliance frameworks']];
 
 export default function ProvantAboutPage() {
@@ -86,7 +86,7 @@ export default function ProvantAboutPage() {
       <section style={{ background: '#FFFFFF' }}>
         <div style={{ ...WRAP, display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '10px 36px', paddingTop: '36px', paddingBottom: '36px' }}>
           <div style={{ fontSize: '16px', color: '#33425C' }}>Clients include</div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 34px', fontFamily: DISPLAY, fontWeight: 800, fontSize: '22px', letterSpacing: '-0.01em' }}>{CLIENTS.map((c) => <span key={c}>{c}</span>)}</div>
+          <ClientLogos />
         </div>
       </section>
 

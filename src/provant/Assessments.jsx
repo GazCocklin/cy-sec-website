@@ -3,6 +3,9 @@
 // there is no fixed "eight-week sprint" and no fixed price. Every type is scoped
 // on enquiry. The ids "dora" and "nis2" are kept because the old /dora-compliance
 // and /nis2-compliance addresses redirect to them.
+//
+// The band photograph is a stock image from Unsplash (free licence), cropped and
+// tinted navy: photo-1454165804606-c3d57bc86b40 by Scott Graham.
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { DISPLAY, WRAP, H2, LINK, Tick } from './parts';
@@ -51,6 +54,7 @@ export default function Assessments() {
           <h2 style={{ ...H2, fontSize: 'clamp(40px, 5.6vw, 76px)', flex: '1 1 420px', minWidth: 0 }}>Find out where you stand.</h2>
           <p style={{ margin: 0, flex: '1 1 320px', minWidth: 0, maxWidth: '460px', color: '#D5DEEB' }}>Six kinds of assessment. Each is scoped to your organisation before any work starts, and each ends with a prioritised plan.</p>
         </div>
+        <div className="sq"><div className="ph asx-photo"><img src="/provant/photos/assessments.jpg" alt="" width="1800" height="480" loading="lazy" /></div></div>
         <div className="sq asx">
           {TYPES.map((t) => (
             <article key={t.id} id={t.id} className="asx-card">

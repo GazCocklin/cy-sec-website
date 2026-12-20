@@ -267,7 +267,17 @@
 .sq-on .cv-fill{fill:#35C3DE}
 @media (prefers-reduced-motion:reduce){.cv-rise,.cv-pop{opacity:1;transform:none;transition:none}.cv-draw{stroke-dashoffset:0;transition:none}.cv-fill{fill:#35C3DE;transition:none}}
 /* Assessment types */
-.asx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+/* Section photographs: a tinted stock image that settles as it scrolls in, with the content overlapping it */
+.ph{overflow:hidden;background:#0B1D3A;border-radius:10px}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.sq-on .ph img{transform:scale(1)}
+@media (prefers-reduced-motion:reduce){.ph img{transform:none;transition:none}}
+.asx-photo{height:300px}
+.vc-photo{height:290px;margin-right:56px}
+.vc-card{position:relative;margin:-140px 0 0 56px}
+@media (max-width:640px){.asx-photo{height:200px}.vc-photo{height:210px;margin-right:0}.vc-card{margin:-70px 0 0}}
+.asx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch;position:relative;margin-top:-104px;padding:0 20px}
+@media (max-width:640px){.asx{margin-top:-60px;padding:0}}
 .asx-card{background:#071225;border:1px solid #2B3D5C;border-radius:10px;padding:26px 26px 18px;display:flex;flex-direction:column;box-sizing:border-box;scroll-margin-top:24px}
 @media (max-width:1000px){.asx{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.asx{grid-template-columns:minmax(0,1fr)}}

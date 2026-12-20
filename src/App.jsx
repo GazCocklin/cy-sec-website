@@ -24,15 +24,12 @@ import ProvantContactPage from '@/provant/ProvantContactPage';
 import ProvantPbqPage from '@/provant/ProvantPbqPage';
 import ProvantFooter from '@/provant/ProvantFooter';
 import { Band } from '@/provant/parts';
-import SecuritySuiteLogin from '@/pages/SecuritySuiteLogin';
-import SignUpPage from '@/pages/SignUpPage';
 import LeadMagnetPage from '@/pages/LeadMagnetPage';
 import ProvantPrivacyPage from '@/provant/ProvantPrivacyPage';
 import ProvantTermsPage from '@/provant/ProvantTermsPage';
 import PreLaunchChecklist from '@/pages/PreLaunchChecklist';
 import MarketingInsights from '@/pages/MarketingInsights';
 import PlanLogicGuide from '@/pages/PlanLogicGuide';
-import SecurityCalendar from '@/pages/security-suite/SecurityCalendar';
 import LinkedinMarketingGenerator from '@/pages/LinkedinMarketingGenerator';
 import CookieConsentBanner from '@/components/CookieConsentBanner';
 import usePageTracking from '@/hooks/usePageTracking';
@@ -40,15 +37,6 @@ import usePageTracking from '@/hooks/usePageTracking';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import AuthErrorInterceptor from '@/components/AuthErrorInterceptor';
 
-import SecurityDashboard from '@/pages/security-suite/SecurityDashboard';
-import ComplianceAssessments from '@/pages/security-suite/ComplianceAssessments';
-import VendorRiskManagement from '@/pages/security-suite/VendorRiskManagement';
-import VendorDetailsPage from '@/pages/security-suite/VendorDetailsPage';
-import VendorAssessmentWizard from '@/pages/security-suite/VendorAssessmentWizard';
-import VendorAssessmentReport from '@/pages/security-suite/VendorAssessmentReport';
-import SecuritySettings from '@/pages/security-suite/SecuritySettings';
-import SecurityReports from '@/pages/security-suite/SecurityReports';
-import AssessmentReport from '@/pages/security-suite/AssessmentReport';
 import AdminHomePage from '@/pages/AdminHomePage';
 import AdminLogin from '@/pages/AdminLogin';
 
@@ -73,13 +61,7 @@ function AppContent() {
 
   const handleSignOut = useCallback(async () => {
     await signOut();
-    navigate('/fortify-one/login', { 
-      state: { 
-        from: location, 
-        message: 'Your session has expired. Please sign in again.' 
-      },
-      replace: true 
-    });
+    navigate('/', { replace: true });
   }, [signOut, navigate, location]);
 
   useEffect(() => {
@@ -103,7 +85,7 @@ function AppContent() {
     '/comptia-cysa-plus-labs', '/comptia-security-plus-labs', '/comptia-network-plus-labs',
     '/comptia-aplus-core1-labs', '/comptia-aplus-core2-labs'];
   const isProvantPage = PROVANT_PATHS.includes(location.pathname);
-  const isLegacyApp = isAdminPage || location.pathname.startsWith('/fortify-one/');
+  const isLegacyApp = isAdminPage;
   const isFramedPage = !isProvantPage && !isLegacyApp;
 
   // Homepage uses the standard fixed-navbar offset. (Was pt-0 for the old
@@ -130,10 +112,15 @@ function AppContent() {
             <Route path="/training/comptia-certifications" element={<Navigate to="/training" replace />} />
             <Route path="/training/certnexus-certifications" element={<Navigate to="/training" replace />} />
             <Route path="/fortify-one" element={<Navigate to="/grc" replace />} />
-            <Route path="/fortify-one/login" element={<SecuritySuiteLogin />} />
+            {/* The old FortifyOne screens are retired (20 Dec 2026): most of the tables they read no longer exist. */}
+            <Route path="/fortify-one/login" element={<ToLearnSignIn />} />
+            <Route path="/fortify-one/signup" element={<ToLearnSignIn />} />
+            <Route path="/security-suite/login" element={<ToLearnSignIn />} />
+            <Route path="/security-suite/signup" element={<ToLearnSignIn />} />
+            <Route path="/fortify-one/*" element={<Navigate to="/grc" replace />} />
+            <Route path="/security-suite/*" element={<Navigate to="/grc" replace />} />
             {/* One sign-in, in Provant Learn. vercel.json redirects /login at the edge; this covers in-app navigation. */}
             <Route path="/login" element={<ToLearnSignIn />} />
-            <Route path="/fortify-one/signup" element={<SignUpPage />} />
             <Route path="/pricing" element={<Navigate to="/store" replace />} />
             <Route path="/contact" element={<ProvantContactPage />} />
             <Route path="/consultancy" element={<ProvantConsultancyPage />} />
@@ -157,27 +144,7 @@ function AppContent() {
             <Route path="/privacy-policy" element={<ProvantPrivacyPage />} />
             <Route path="/terms-of-service" element={<ProvantTermsPage />} />
             
-            <Route path="/fortify-one/dashboard" element={<ProtectedRoute><SecurityDashboard /></ProtectedRoute>} />
-            <Route path="/fortify-one/compliance" element={<ProtectedRoute><ComplianceAssessments /></ProtectedRoute>} />
-            <Route path="/fortify-one/vendor-risk" element={<ProtectedRoute><VendorRiskManagement /></ProtectedRoute>} />
-            <Route path="/fortify-one/vendor-risk/:vendorId" element={<ProtectedRoute><VendorDetailsPage /></ProtectedRoute>} />
-            <Route path="/fortify-one/vendor-assessment/:questionnaireId" element={<ProtectedRoute><VendorAssessmentWizard /></ProtectedRoute>} />
-            <Route path="/fortify-one/vendor-assessment-report/:questionnaireId" element={<ProtectedRoute><VendorAssessmentReport /></ProtectedRoute>} />
-            <Route path="/fortify-one/settings" element={<ProtectedRoute><SecuritySettings /></ProtectedRoute>} />
-            <Route path="/fortify-one/reports" element={<ProtectedRoute><SecurityReports /></ProtectedRoute>} />
-            <Route path="/fortify-one/assessment-report/:id" element={<ProtectedRoute><AssessmentReport /></ProtectedRoute>} />
-            <Route path="/fortify-one/calendar" element={<ProtectedRoute><SecurityCalendar /></ProtectedRoute>} />
 
-            {/* Legacy /security-suite/* redirects → /fortify-one/* */}
-            <Route path="/security-suite" element={<Navigate to="/grc" replace />} />
-            <Route path="/security-suite/login" element={<Navigate to="/fortify-one/login" replace />} />
-            <Route path="/security-suite/signup" element={<Navigate to="/fortify-one/signup" replace />} />
-            <Route path="/security-suite/dashboard" element={<Navigate to="/fortify-one/dashboard" replace />} />
-            <Route path="/security-suite/compliance" element={<Navigate to="/fortify-one/compliance" replace />} />
-            <Route path="/security-suite/vendor-risk" element={<Navigate to="/fortify-one/vendor-risk" replace />} />
-            <Route path="/security-suite/settings" element={<Navigate to="/fortify-one/settings" replace />} />
-            <Route path="/security-suite/reports" element={<Navigate to="/fortify-one/reports" replace />} />
-            <Route path="/security-suite/calendar" element={<Navigate to="/fortify-one/calendar" replace />} />
 
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/admin" element={<ProtectedRoute adminOnly={true}><AdminHomePage /></ProtectedRoute>} />

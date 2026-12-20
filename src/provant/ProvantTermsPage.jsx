@@ -48,7 +48,7 @@ export default function ProvantTermsPage() {
 
             <section>
               <h2 className="text-2xl font-bold text-slate-900 mb-3">2. Eligibility and accounts</h2>
-              <p>You must be at least 18 years old, or the age of majority in your jurisdiction, to buy our services. You are responsible for the accuracy of the information you provide, for keeping your account credentials secure, and for all activity under your account. Notify us immediately at info@cy-sec.co.uk if you suspect unauthorised access.</p>
+              <p>You must be at least 18 years old, or the age of majority in your jurisdiction, to buy our services. You are responsible for the accuracy of the information you provide, for keeping your account credentials secure, and for all activity under your account. Notify us immediately at support@provant.co.uk if you suspect unauthorised access.</p>
             </section>
 
             <section>
@@ -75,7 +75,7 @@ export default function ProvantTermsPage() {
                 <li>expressly consent to immediate performance, and</li>
                 <li>acknowledge that you lose your 14-day right of withdrawal once performance begins.</li>
               </ul>
-              <p className="mt-3">If you have purchased a pack but not yet accessed any lab in it, contact info@cy-sec.co.uk within 14 days and we will refund the purchase. Nothing in these terms affects your statutory rights under the Consumer Rights Act 2015 where the digital content supplied is faulty, not as described, or not fit for purpose.</p>
+              <p className="mt-3">If you have purchased a pack but not yet accessed any lab in it, contact support@provant.co.uk within 14 days and we will refund the purchase. Nothing in these terms affects your statutory rights under the Consumer Rights Act 2015 where the digital content supplied is faulty, not as described, or not fit for purpose.</p>
             </section>
 
             <section>
@@ -146,7 +146,7 @@ export default function ProvantTermsPage() {
 
             <section>
               <h2 className="text-2xl font-bold text-slate-900 mb-3">16. Contact us</h2>
-              <p>Questions about these terms? Email us at <a href="mailto:info@cy-sec.co.uk" className="text-[#0891B2] hover:underline font-medium">info@cy-sec.co.uk</a>.</p>
+              <p>Questions about these terms? Email us at <a href="mailto:support@provant.co.uk" className="text-[#0891B2] hover:underline font-medium">support@provant.co.uk</a>.</p>
             </section>
       </article>
 

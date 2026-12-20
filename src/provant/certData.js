@@ -44,11 +44,11 @@ const secplus = (() => {
     },
     {
       q: 'What if a lab breaks or I have a question?',
-      a: 'Email the Provant Learn Support Team at fortifylearn@cy-sec.co.uk. Lab issues are usually fixed within a working day. We can also help with general platform and study questions.',
+      a: 'Email the Provant Learn Support Team at support@provant.co.uk. Lab issues are usually fixed within a working day. We can also help with general platform and study questions.',
     },
     {
       q: 'Can I get a refund?',
-      a: "If you've bought a pack but haven't accessed any lab yet, email info@cy-sec.co.uk within 14 days and we'll issue a full refund. Once you've started any lab, the pack counts as performance-begun digital content under UK consumer law and the 14-day right of withdrawal lapses — but your statutory rights under the Consumer Rights Act 2015 still apply if a lab is faulty or not as described. Full terms in our Terms of Service.",
+      a: "If you've bought a pack but haven't accessed any lab yet, email support@provant.co.uk within 14 days and we'll issue a full refund. Once you've started any lab, the pack counts as performance-begun digital content under UK consumer law and the 14-day right of withdrawal lapses — but your statutory rights under the Consumer Rights Act 2015 still apply if a lab is faulty or not as described. Full terms in our Terms of Service.",
     },
     {
       q: 'How does Provant Learn fit alongside other Security+ prep tools?',
@@ -104,11 +104,11 @@ const netplus = (() => {
     },
     {
       q: 'What if a lab breaks or I have a question?',
-      a: 'Email the Provant Learn Support Team at fortifylearn@cy-sec.co.uk. Lab issues are usually fixed within a working day. We can also help with general platform and study questions.',
+      a: 'Email the Provant Learn Support Team at support@provant.co.uk. Lab issues are usually fixed within a working day. We can also help with general platform and study questions.',
     },
     {
       q: 'Can I get a refund?',
-      a: "If you've bought a pack but haven't accessed any lab yet, email info@cy-sec.co.uk within 14 days and we'll issue a full refund. Once you've started any lab, the pack counts as performance-begun digital content under UK consumer law and the 14-day right of withdrawal lapses — but your statutory rights under the Consumer Rights Act 2015 still apply if a lab is faulty or not as described. Full terms in our Terms of Service.",
+      a: "If you've bought a pack but haven't accessed any lab yet, email support@provant.co.uk within 14 days and we'll issue a full refund. Once you've started any lab, the pack counts as performance-begun digital content under UK consumer law and the 14-day right of withdrawal lapses — but your statutory rights under the Consumer Rights Act 2015 still apply if a lab is faulty or not as described. Full terms in our Terms of Service.",
     },
     {
       q: 'How does Provant Learn fit alongside other Network+ prep tools?',
@@ -166,11 +166,11 @@ const cysa = (() => {
     },
     {
       q: 'What if a lab breaks or I have a question?',
-      a: 'Email the Provant Learn Support Team at fortifylearn@cy-sec.co.uk. Lab issues are usually fixed within a working day. We can also help with general platform and study questions.',
+      a: 'Email the Provant Learn Support Team at support@provant.co.uk. Lab issues are usually fixed within a working day. We can also help with general platform and study questions.',
     },
     {
       q: 'Can I get a refund?',
-      a: "If you've bought a pack but haven't accessed any lab yet, email info@cy-sec.co.uk within 14 days and we'll issue a full refund. Once you've started any lab, the pack counts as performance-begun digital content under UK consumer law and the 14-day right of withdrawal lapses — but your statutory rights under the Consumer Rights Act 2015 still apply if a lab is faulty or not as described. Full terms in our Terms of Service.",
+      a: "If you've bought a pack but haven't accessed any lab yet, email support@provant.co.uk within 14 days and we'll issue a full refund. Once you've started any lab, the pack counts as performance-begun digital content under UK consumer law and the 14-day right of withdrawal lapses — but your statutory rights under the Consumer Rights Act 2015 still apply if a lab is faulty or not as described. Full terms in our Terms of Service.",
     },
   ];
   return {
@@ -224,11 +224,11 @@ const aplus_core1 = (() => {
     },
     {
       q: 'What if a lab breaks or I have a question?',
-      a: 'Email the Provant Learn Support Team at fortifylearn@cy-sec.co.uk. Lab issues are usually fixed within a working day. We can also help with general platform and study questions.',
+      a: 'Email the Provant Learn Support Team at support@provant.co.uk. Lab issues are usually fixed within a working day. We can also help with general platform and study questions.',
     },
     {
       q: 'Can I get a refund?',
-      a: "If you've bought a pack but haven't accessed any lab yet, email info@cy-sec.co.uk within 14 days and we'll issue a full refund. Once you've started any lab, the pack counts as performance-begun digital content under UK consumer law and the 14-day right of withdrawal lapses — but your statutory rights under the Consumer Rights Act 2015 still apply if a lab is faulty or not as described. Full terms in our Terms of Service.",
+      a: "If you've bought a pack but haven't accessed any lab yet, email support@provant.co.uk within 14 days and we'll issue a full refund. Once you've started any lab, the pack counts as performance-begun digital content under UK consumer law and the 14-day right of withdrawal lapses — but your statutory rights under the Consumer Rights Act 2015 still apply if a lab is faulty or not as described. Full terms in our Terms of Service.",
     },
   ];
   return {
@@ -282,11 +282,11 @@ const aplus_core2 = (() => {
     },
     {
       q: 'What if a lab breaks or I have a question?',
-      a: 'Email the Provant Learn Support Team at fortifylearn@cy-sec.co.uk. Lab issues are usually fixed within a working day. We can also help with general platform and study questions.',
+      a: 'Email the Provant Learn Support Team at support@provant.co.uk. Lab issues are usually fixed within a working day. We can also help with general platform and study questions.',
     },
     {
       q: 'Can I get a refund?',
-      a: "If you've bought a pack but haven't accessed any lab yet, email info@cy-sec.co.uk within 14 days and we'll issue a full refund. Once you've started any lab, the pack counts as performance-begun digital content under UK consumer law and the 14-day right of withdrawal lapses — but your statutory rights under the Consumer Rights Act 2015 still apply if a lab is faulty or not as described. Full terms in our Terms of Service.",
+      a: "If you've bought a pack but haven't accessed any lab yet, email support@provant.co.uk within 14 days and we'll issue a full refund. Once you've started any lab, the pack counts as performance-begun digital content under UK consumer law and the 14-day right of withdrawal lapses — but your statutory rights under the Consumer Rights Act 2015 still apply if a lab is faulty or not as described. Full terms in our Terms of Service.",
     },
   ];
   return {

@@ -13,7 +13,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import ProvantNav from './ProvantNav';
 import { prefersStill } from './useProvantPage';
 import { TICK, DISPLAY, WRAP, BTN_BRIGHT, LINK, Tick, useSeen, useEase, useStepper } from './parts';
-import { ClientLogos, PartnerBadges } from './Logos';
+import { ClientLogos } from './Logos';
 import './provant.css';
 
 const MONO = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
@@ -207,7 +207,7 @@ export function HeroV2() {
               </div>
             ))}
           </div>
-          <div className="hv-fade" style={{ '--i': 6, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 22px' }}><PartnerBadges h={58} only={[0, 1]} /><div style={{ fontSize: '15px', color: '#B8C4D6' }}>Authorised CompTIA and CertNexus partner.</div></div>
+          <div className="hv-fade" style={{ '--i': 6, fontSize: '15px', color: '#B8C4D6' }}>Authorised CompTIA and CertNexus partner.</div>
         </div>
 
         <div className="hv-stage" ref={stage}>
@@ -231,7 +231,7 @@ export function ClientsV2() {
     <section style={{ background: '#FFFFFF' }}>
       <div className="hv-clients" style={{ ...WRAP }}>
         <div style={{ fontSize: '16px', color: '#33425C' }}>Clients include</div>
-        <ClientLogos style={{ flex: '1 1 100%' }} />
+        <ClientLogos />
       </div>
     </section>
   );

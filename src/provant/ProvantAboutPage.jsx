@@ -86,7 +86,7 @@ export default function ProvantAboutPage() {
       <section style={{ background: '#FFFFFF' }}>
         <div style={{ ...WRAP, display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '10px 36px', paddingTop: '36px', paddingBottom: '36px' }}>
           <div style={{ fontSize: '16px', color: '#33425C' }}>Clients include</div>
-          <ClientLogos />
+          <ClientLogos style={{ flex: '1 1 100%' }} />
         </div>
       </section>
 

@@ -76,7 +76,7 @@ export default function ProvantTrainingPage() {
             <p style={{ margin: 0, fontSize: '21px', lineHeight: 1.45, color: '#D5DEEB', maxWidth: '540px' }}>Industry-recognised certifications from a CompTIA and CertNexus authorised partner. Study independently, with an instructor, or a blend of both.</p>
             {tabs(true)}
             <Link to={`/contact?source=${format.source}`} style={BTN_BRIGHT}>Enquire about a course</Link>
-            <PartnerBadges h={62} only={[0, 1]} />
+            <PartnerBadges h={56} only={[0, 1]} />
           </div>
           <div ref={cardRef} style={{ flex: '1 1 420px', minWidth: 0 }}>
             <LayerStage back={<BackCard label={`CompTIA, ${format.label.toLowerCase()}`} items={format.comptia.slice(0, 3).map((c) => c.name.replace('CompTIA ', '').replace(/ \(.*\)/, ''))} />} front={<FrontChip small="Authorised partner">CompTIA and CertNexus</FrontChip>}>

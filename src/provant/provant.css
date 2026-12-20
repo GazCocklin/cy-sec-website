@@ -136,8 +136,8 @@
 .hv-on .hv-word,.hv-on .hv-fade{opacity:1;transform:none}
 .hv-caret{display:inline-block;width:8px;height:15px;background:#35C3DE;vertical-align:-2px;margin-left:1px;animation:hvblink 1s steps(1) infinite}
 @keyframes hvblink{50%{opacity:0}}
-.hv-clients{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 36px;padding-top:36px !important;padding-bottom:36px !important;min-height:170px;box-sizing:border-box}
-@media (min-width:1001px){.hv-clients{padding-right:56% !important}}
+.hv-clients{display:flex;flex-direction:column;gap:18px;padding-top:36px !important;padding-bottom:56px !important;box-sizing:border-box}
+@media (min-width:1001px){.hv-clients{gap:72px}}
 @media (max-width:1000px){
   .hv-grid{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:32px !important}
   .hv-stage{height:min(118vw,740px);margin-bottom:-170px;align-self:auto}
@@ -237,6 +237,10 @@
 .ct-card{background:#FFFFFF;border-radius:10px;box-shadow:0 34px 70px -30px rgba(11,29,58,.55);padding:36px;box-sizing:border-box}
 @media (min-width:1000px){.ct-hero{padding-bottom:150px !important}.ct-card{margin-top:-190px}}
 @media (max-width:620px){.ct-card{padding:24px 20px}}
-/* Customer logos: grey at rest, own colours on hover */
-.cl img{filter:grayscale(1);opacity:.72;transition:filter .3s,opacity .3s}
+/* Customer logos: one ruled bar of equal cells; grey at rest, own colours on hover */
+.cl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid #C5D0DE;border-left:1px solid #C5D0DE;width:100%;box-sizing:border-box}
+.cl li{height:108px;display:flex;align-items:center;justify-content:center;padding:0 20px;border-right:1px solid #C5D0DE;border-bottom:1px solid #C5D0DE;box-sizing:border-box}
+.cl img{display:block;width:auto;height:auto;max-width:100%;filter:grayscale(1);opacity:.75;transition:filter .3s,opacity .3s}
 .cl li:hover img{filter:none;opacity:1}
+@media (max-width:900px){.cl{grid-template-columns:repeat(3,minmax(0,1fr))}.cl li{height:96px}}
+@media (max-width:480px){.cl{grid-template-columns:repeat(2,minmax(0,1fr))}.cl li{height:88px;padding:0 14px}}

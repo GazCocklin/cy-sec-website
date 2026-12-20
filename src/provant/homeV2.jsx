@@ -379,3 +379,121 @@ export function NextUpChip() {
     </div>
   );
 }
+
+// Adds class sq-on to every .sq block on the page the first time it scrolls into
+// view; provant.css staggers the block's children in. Call once per page.
+export function useRevealAll() {
+  useEffect(() => {
+    const blocks = Array.from(document.querySelectorAll('.sq'));
+    if (!blocks.length) return undefined;
+    if (prefersStill() || !('IntersectionObserver' in window)) {
+      blocks.forEach((b) => b.classList.add('sq-on'));
+      return undefined;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add('sq-on'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.2 });
+    blocks.forEach((b) => io.observe(b));
+    return () => io.disconnect();
+  }, []);
+}
+
+function useArrive() {
+  const [on, setOn] = useState(prefersStill());
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setOn(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
+  return on;
+}
+
+const PHASES = [['Weeks 1 to 2', 'Discovery and scoping'], ['Weeks 3 to 5', 'Gap assessment'], ['Weeks 6 to 7', 'Remediation strategy'], ['Week 8 onward', 'Implementation support']];
+
+// Consultancy hero: the sprint's four phases stepping through, the NIS2 reporting
+// clock running, and one deliverable. All wording is from the page below it.
+export function ConsultStage() {
+  const ref = useRef(null);
+  const on = useArrive();
+  useDrift(ref);
+  const [phase, setPhase] = useState(prefersStill() ? 2 : 0);
+  const [left, setLeft] = useState(24 * 3600 - 48);
+  useEffect(() => {
+    if (prefersStill()) return undefined;
+    const a = setInterval(() => setPhase((v) => (v + 1) % (PHASES.length + 1)), 1700);
+    const b = setInterval(() => setLeft((v) => (v > 0 ? v - 1 : 24 * 3600)), 1000);
+    return () => { clearInterval(a); clearInterval(b); };
+  }, []);
+  const hh = String(Math.floor(left / 3600)).padStart(2, '0');
+  const mm = String(Math.floor((left % 3600) / 60)).padStart(2, '0');
+  const ss = String(left % 60).padStart(2, '0');
+  return (
+    <div ref={ref} className={`cs${on ? ' hv-on' : ''}`}>
+      <div className="hv-in cs-a" style={{ '--i': 1 }}><div className="hv-l" style={{ '--d': 20 }}>
+        <div role="img" aria-label="DORA compliance sprint: eight weeks in four phases, from discovery and scoping to implementation support" style={{ background: '#FFFFFF', color: '#0B1D3A', borderRadius: '10px', padding: '20px 22px 8px', boxShadow: SHADOW_DARK }}>
+          <div aria-hidden="true">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px', paddingBottom: '12px' }}>
+              <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '18px' }}>DORA sprint</div>
+              <div style={{ fontSize: '14px', color: '#33425C' }}>8 weeks</div>
+            </div>
+            {PHASES.map(([when, what], i) => (
+              <div key={what} style={{ display: 'flex', alignItems: 'center', gap: '14px', borderTop: '1px solid #DCE4EE', padding: '11px 0' }}>
+                <div style={{ flex: 'none', width: '10px', height: '10px', background: i <= phase ? '#0891B2' : '#DCE4EE', transition: 'background .35s' }} />
+                <div style={{ flex: '1 1 0', minWidth: 0 }}>
+                  <div style={{ fontSize: '13px', color: '#33425C' }}>{when}</div>
+                  <div style={{ fontWeight: 700, fontSize: '16px', lineHeight: 1.25 }}>{what}</div>
+                </div>
+                <Tick h={14} style={{ flex: 'none', clipPath: i < phase ? 'inset(0 0 0 0)' : 'inset(0 100% 0 0)', transition: 'clip-path .4s cubic-bezier(.2,.7,.2,1)' }} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div></div>
+      <div className="hv-in cs-b" style={{ '--i': 2 }}><div className="hv-l" style={{ '--d': 38 }}>
+        <div role="img" aria-label="NIS2 reporting clock: early warning within 24 hours, incident notification within 72 hours, final report within one month" style={{ background: '#071225', color: '#FFFFFF', border: '1px solid #2B3D5C', borderRadius: '10px', padding: '18px 22px 20px', boxShadow: SHADOW_DARK }}>
+          <div aria-hidden="true">
+            <div style={{ fontSize: '13px', fontWeight: 700, color: '#B8C4D6' }}>NIS2 early warning due in</div>
+            <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: '46px', lineHeight: 1.05, letterSpacing: '-0.03em', fontVariantNumeric: 'tabular-nums' }}>{hh}:{mm}:{ss}</div>
+            <div style={{ height: '6px', background: '#16305A', marginTop: '10px' }}><div style={{ height: '6px', background: '#35C3DE', width: `${(left / (24 * 3600)) * 100}%` }} /></div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', fontSize: '14px', color: '#B8C4D6', paddingTop: '12px' }}><span>Incident notification</span><span>72 hours</span></div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', fontSize: '14px', color: '#B8C4D6', paddingTop: '4px' }}><span>Final report</span><span>One month</span></div>
+          </div>
+        </div>
+      </div></div>
+      <div className="hv-in cs-c" style={{ '--i': 3 }}><div className="hv-l" style={{ '--d': 54 }}>
+        <div style={{ background: '#35C3DE', color: '#0B1D3A', borderRadius: '10px', padding: '14px 18px', boxShadow: SHADOW_DARK, display: 'flex', gap: '12px', alignItems: 'center' }}>
+          <Tick h={18} color="#0B1D3A" style={{ flex: 'none' }} />
+          <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '16px', lineHeight: 1.25 }}>Written, prioritised remediation roadmap</div>
+        </div>
+      </div></div>
+    </div>
+  );
+}
+
+// GRC hero: the page's questionnaire card (children) with the frameworks one answer
+// is counted against behind it and the first fix in front. Wording is from the page.
+export function GrcStage({ children }) {
+  const ref = useRef(null);
+  const on = useArrive();
+  useDrift(ref);
+  return (
+    <div ref={ref} className={`gs${on ? ' hv-on' : ''}`}>
+      <div className="hv-in gs-a" style={{ '--i': 1 }}><div className="hv-l" style={{ '--d': 14 }}>
+        <div style={{ background: '#16305A', color: '#FFFFFF', borderRadius: '10px', padding: '14px 18px 120px', boxShadow: SHADOW_DARK }}>
+          <div style={{ fontSize: '13px', fontWeight: 700, color: '#B8C4D6' }}>One answer, counted against</div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 16px', fontWeight: 700, fontSize: '14px', paddingTop: '4px' }}>
+            {['ISO 27001:2022', 'NIST CSF 2.0', 'Cyber Essentials'].map((f) => <span key={f} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', whiteSpace: 'nowrap' }}><Tick h={11} color="#35C3DE" />{f}</span>)}
+          </div>
+        </div>
+      </div></div>
+      <div className="hv-in gs-b" style={{ '--i': 2 }}><div className="hv-l" style={{ '--d': 26, boxShadow: SHADOW_DARK, borderRadius: '10px' }}>{children}</div></div>
+      <div className="hv-in gs-c" style={{ '--i': 4 }}><div className="hv-l" style={{ '--d': 44 }}>
+        <div style={{ background: '#35C3DE', color: '#0B1D3A', borderRadius: '10px', padding: '16px 20px', boxShadow: SHADOW_DARK, display: 'flex', gap: '14px', alignItems: 'baseline' }}>
+          <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: '30px', lineHeight: 1 }}>1</div>
+          <div><div style={{ fontSize: '13px', fontWeight: 700 }}>Fix first</div><div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '17px', lineHeight: 1.2 }}>Turn on two-step sign-in for the shared mailboxes</div><div style={{ fontSize: '14px', paddingTop: '3px' }}>Changes 6 answers from No to Yes</div></div>
+        </div>
+      </div></div>
+    </div>
+  );
+}

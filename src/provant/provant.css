@@ -188,3 +188,30 @@
 .shot{box-shadow:0 30px 60px -30px rgba(11,29,58,.45)}
 @media (min-width:1000px){.lv-drop{margin-top:56px}}
 @media (max-width:620px){.ls .ls-b{width:100%}.ls-a{right:-16px;width:70%}.ls-c{right:-10px;width:46%}.lv-chip-tr{right:-10px}.lv-chip-br{position:relative;right:auto;bottom:auto;margin:14px 0 0}.ls{padding:84px 0 56px}}
+
+/* Staggered reveal for lists and rows (class added by useRevealAll) */
+.sq > *{opacity:0;transform:translateY(20px);transition:opacity .55s,transform .75s cubic-bezier(.2,.8,.2,1)}
+.sq.sq-on > *{opacity:1;transform:none}
+.sq > *:nth-child(2){transition-delay:.11s}.sq > *:nth-child(3){transition-delay:.22s}.sq > *:nth-child(4){transition-delay:.33s}.sq > *:nth-child(5){transition-delay:.44s}.sq > *:nth-child(6){transition-delay:.55s}.sq > *:nth-child(7){transition-delay:.66s}
+/* Consultancy hero stage */
+.ch-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:44px}
+.cs{position:relative;height:600px}
+.cs .hv-in{position:absolute}
+.cs-a{left:0;top:0;width:74%}
+.cs-b{right:-4%;top:57%;width:64%}
+.cs-c{left:2%;bottom:0;width:60%}
+@media (min-width:1100px){.ch-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:center}}
+@media (max-width:1099px){
+  .cs{height:auto;max-width:520px}
+  .cs .hv-in{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto}
+  .cs-b{margin:-16px -8px 0 16%}
+  .cs-c{margin:-14px 20% 0 0}
+}
+/* GRC hero stage */
+.gs{position:relative;padding:64px 0 84px}
+.gs .hv-in{position:absolute}
+.gs .gs-b{position:relative;width:93%;z-index:2}
+.gs-a{right:-30px;top:0;width:88%}
+.gs-c{right:-26px;bottom:0;width:62%;z-index:3}
+@media (max-width:620px){.gs .gs-b{width:100%}.gs-a{right:-12px;width:86%}.gs-c{right:-10px;width:84%}.gs{padding:70px 0 96px}}
+@media (prefers-reduced-motion:reduce){.sq > *{opacity:1;transform:none;transition:none}}

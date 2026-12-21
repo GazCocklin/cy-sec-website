@@ -15,6 +15,8 @@ const TIERS = [
   {
     name: 'Advisory',
     typ: 'Typically half a day a month',
+    days: 0.5,
+    cover: ['adv', 'adv', 'adv', 'adv', 'no', 'adv'],
     line: 'A senior security adviser on call. You keep running the programme; we keep it honest.',
     items: [
       'A monthly working session with a named adviser',
@@ -25,6 +27,8 @@ const TIERS = [
   {
     name: 'Lead',
     typ: 'Typically two days a month',
+    days: 2,
+    cover: ['own', 'own', 'own', 'own', 'adv', 'own'],
     line: 'Your security programme, owned. One person accountable for where it is going.',
     items: [
       'Security roadmap and risk register, owned and kept current',
@@ -36,6 +40,8 @@ const TIERS = [
   {
     name: 'Embedded',
     typ: 'Typically three to four days a month',
+    days: 3.5,
+    cover: ['own', 'own', 'own', 'own', 'own', 'own'],
     line: 'Part of your leadership team, in the room when the decisions are made.',
     items: [
       'Everything in Lead',
@@ -86,8 +92,12 @@ export default function ProvantConsultancyPage() {
   }, []);
   const labels = ['Security strategy and roadmap', 'Risk assessment and management', 'Compliance and governance', 'Incident response planning', 'Security team leadership', 'Board-level reporting'];
   const gbp = (v, e) => Math.round(v * e).toLocaleString('en-GB');
-  const rows = labels.map((label, i) => ({ label, on: i < st.n, color: i < st.n ? '#FFFFFF' : '#8FA1BD' }));
-  const done = st.n;
+  // Level shown in the coverage card (index into TIERS). Rows reveal one by one on first view (st.n), then follow the chosen level.
+  const [lvl, setLvl] = useState(1);
+  const cover = TIERS[lvl].cover;
+  const rows = labels.map((label, i) => ({ label, state: i < st.n ? cover[i] : 'wait' }));
+  const owned = cover.filter((c) => c === 'own').length;
+  const summary = owned ? `Owns ${owned} of 6` : `Advises on ${cover.filter((c) => c === 'adv').length} of 6`;
   const bar = `${100 * st.e2}%`;
   const price = gbp(2500, st.e2);
   const c1 = st.c >= 1 ? '12%' : '0%';
@@ -127,19 +137,26 @@ export default function ProvantConsultancyPage() {
 <div id="own" style={{"flex": "1 1 400px", "minWidth": "0"}}>
 {/* Stock image from Unsplash (free licence), cropped and tinted navy: photo-1567176019727-21d0a58f24e9 by Jud Mackrill. */}
 <div className="sq"><div className="ph vc-photo"><img src="/provant/photos/vciso.jpg" alt="" width="1200" height="640" loading="lazy" /></div></div>
-<div role="img" className="vc-card" aria-label="The six areas a Provant virtual CISO covers, each ticked off in turn" style={{"background": "#0B1D3A", "color": "#FFFFFF", "overflow": "hidden", "borderRadius": "10px", "boxShadow": "0 34px 70px -28px rgba(11,29,58,.6)"}}>
-<div style={{"display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "12px", "padding": "18px 26px", "fontSize": "15px"}}><div style={{"fontWeight": "700"}}>What a vCISO covers</div><div style={{"color": "#B8C4D6", "fontVariantNumeric": "tabular-nums"}}>{done} of 6</div></div>
-<div aria-hidden="true" style={{"padding": "0 26px 12px"}}>
-{rows.map((r, i) => (<React.Fragment key={i}><div style={{"display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "16px", "minHeight": "56px", "borderTop": "1px solid #2B3D5C"}}><div style={{"fontWeight": "500", "fontSize": "18px", "color": r.color, "transition": "color .3s"}}>{r.label}</div><div style={{"flex": "none", "width": "26px", "height": "26px", "display": "flex", "alignItems": "center", "justifyContent": "center"}}>{r.on && (<><svg className="tk" viewBox="-2 -742 701 742" style={{"height": "22px", "width": "auto", "display": "block"}}><path fill="#35C3DE" d="M224 0 -2 -529H174L305 -205L522.1203703703704 -742.0H698.9981096408318L382 0Z"></path></svg></>)}</div></div></React.Fragment>))}
+<div className="vc-card" style={{"background": "#0B1D3A", "color": "#FFFFFF", "overflow": "hidden", "borderRadius": "10px", "boxShadow": "0 34px 70px -28px rgba(11,29,58,.6)"}}>
+<div style={{"display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "12px", "padding": "18px 26px 14px", "fontSize": "15px"}}><div style={{"fontWeight": "700"}}>What a vCISO covers</div><div aria-live="polite" style={{"color": "#B8C4D6", "fontVariantNumeric": "tabular-nums"}}>{summary}</div></div>
+<div className="vl-seg" role="group" aria-label="Choose a level to see what it covers">
+{TIERS.map((t, i) => (<button key={t.name} type="button" aria-pressed={lvl === i} className={lvl === i ? 'on' : ''} onClick={() => setLvl(i)}>{t.name}</button>))}
 </div>
+<ul className="vl-rows">
+{rows.map((r) => (<li key={r.label} className={`vl-${r.state}`}><span className="vl-lab">{r.label}</span><span className="vl-st">{r.state === 'own' ? (<><svg aria-hidden="true" className="tk" viewBox="-2 -742 701 742"><path fill="#35C3DE" d="M224 0 -2 -529H174L305 -205L522.1203703703704 -742.0H698.9981096408318L382 0Z"></path></svg><span className="vl-sr">Owned</span></>) : r.state === 'adv' ? 'Advises' : r.state === 'no' ? 'Not included' : ''}</span></li>))}
+</ul>
 </div>
 </div>
 </div>
 <div id="tiers" className="sq vt-grid">
-{TIERS.map((t) => (
-<div key={t.name} className="vt">
+{TIERS.map((t, i) => (
+<div key={t.name} className={`vt${lvl === i ? ' vt-on' : ''}`} onMouseEnter={() => setLvl(i)} onClick={() => setLvl(i)}>
 <div className="vt-typ">{t.typ}</div>
 <h3 className="vt-name">{t.name}</h3>
+<div className="vt-month" role="img" aria-label={`${t.typ}, out of about twenty working days`}>
+<div className="vt-cells">{Array.from({ length: 20 }, (_, d) => (<span key={d} className={d + 1 <= t.days ? 'f' : d < t.days ? 'h' : ''} style={{"--d": `${d * 90}ms`}}></span>))}</div>
+<div className="vt-cap">of about 20 working days</div>
+</div>
 <p className="vt-line">{t.line}</p>
 <ul className="vt-list">
 {t.items.map((it) => (<li key={it}><svg aria-hidden="true" viewBox="-2 -742 701 742"><path fill="#0891B2" d="M224 0 -2 -529H174L305 -205L522.1203703703704 -742.0H698.9981096408318L382 0Z"></path></svg><span>{it}</span></li>))}

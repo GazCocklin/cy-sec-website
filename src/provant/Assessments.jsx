@@ -4,11 +4,15 @@
 // on enquiry. The ids "dora" and "nis2" are kept because the old /dora-compliance
 // and /nis2-compliance addresses redirect to them.
 //
+// 21 Dec 2026: Gaz found the two-row grid too tall, so the six cards sit in one
+// row the reader moves (see Row.jsx), the same as the case studies.
+//
 // The band photograph is a stock image from Unsplash (free licence), cropped and
 // tinted navy: photo-1454165804606-c3d57bc86b40 by Scott Graham.
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { DISPLAY, WRAP, H2, LINK, Tick } from './parts';
+import { useRow, RowControls } from './Row';
 import './provant.css';
 
 const TYPES = [
@@ -45,31 +49,35 @@ const TYPES = [
 ];
 
 export default function Assessments() {
+  const row = useRow('.asx-card');
   return (
     <section id="assessments" style={{ background: '#0B1D3A', color: '#FFFFFF', position: 'relative', overflow: 'hidden' }}>
       <Tick h={420} color="#16305A" style={{ position: 'absolute', right: '-60px', top: '-40px' }} />
-      <div style={{ ...WRAP, position: 'relative', paddingTop: '88px', paddingBottom: '96px' }}>
+      <div style={{ ...WRAP, position: 'relative', paddingTop: '72px' }}>
         <div style={{ color: '#35C3DE', fontWeight: 700, fontSize: '16px', paddingBottom: '14px' }}>Assessments · fixed scope</div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px 64px', alignItems: 'flex-end', justifyContent: 'space-between', paddingBottom: '44px' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px 64px', alignItems: 'flex-end', justifyContent: 'space-between', paddingBottom: '32px' }}>
           <h2 style={{ ...H2, fontSize: 'clamp(40px, 5.6vw, 76px)', flex: '1 1 420px', minWidth: 0 }}>Find out where you stand.</h2>
-          <p style={{ margin: 0, flex: '1 1 320px', minWidth: 0, maxWidth: '460px', color: '#D5DEEB' }}>Six kinds of assessment. Each is scoped to your organisation before any work starts, and each ends with a prioritised plan.</p>
+          <div style={{ flex: '1 1 320px', minWidth: 0, maxWidth: '460px' }}>
+            <p style={{ margin: 0, color: '#D5DEEB' }}>Six kinds of assessment. Each is scoped to your organisation before any work starts, and each ends with a prioritised plan.</p>
+            <RowControls row={row} total={TYPES.length} noun="assessment" dark />
+          </div>
         </div>
         <div className="sq"><div className="ph asx-photo"><img src="/provant/photos/assessments.jpg" alt="" width="1800" height="480" loading="lazy" /></div></div>
-        <div className="sq asx">
-          {TYPES.map((t) => (
-            <article key={t.id} id={t.id} className="asx-card">
-              <h3 style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 800, fontSize: '25px', lineHeight: 1.14, letterSpacing: '-0.02em' }}>{t.name}</h3>
-              <p style={{ margin: '12px 0 18px', color: '#D5DEEB', fontSize: '17px' }}>{t.line}</p>
-              <ul style={{ listStyle: 'none', margin: 0, padding: 0, borderBottom: '1px solid #2B3D5C', flex: '1 1 auto' }}>
-                {t.gets.map((g) => <li key={g} style={{ display: 'flex', gap: '12px', alignItems: 'flex-start', borderTop: '1px solid #2B3D5C', padding: '11px 0', fontSize: '16px' }}><Tick h={13} color="#35C3DE" style={{ marginTop: '6px', flex: 'none' }} /><span>{g}</span></li>)}
-              </ul>
-              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px 16px', paddingTop: '16px' }}>
-                <div style={{ color: '#B8C4D6', fontSize: '15px' }}>Scoped on enquiry</div>
-                <Link to={`/contact?source=assessment_${t.id}`} style={{ ...LINK, color: '#FFFFFF', padding: '9px 0' }}>Ask about this</Link>
-              </div>
-            </article>
-          ))}
-        </div>
+      </div>
+      <div ref={row.ref} className="crow asx-row" tabIndex={0} role="region" aria-label="Assessments. Use the arrow keys to move along the row.">
+        {TYPES.map((t, i) => (
+          <article key={t.id} id={t.id} className="asx-card" aria-label={`${i + 1} of ${TYPES.length}: ${t.name}`}>
+            <h3 style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 800, fontSize: '25px', lineHeight: 1.14, letterSpacing: '-0.02em' }}>{t.name}</h3>
+            <p style={{ margin: '12px 0 18px', color: '#D5DEEB', fontSize: '17px' }}>{t.line}</p>
+            <ul style={{ listStyle: 'none', margin: 0, padding: 0, borderBottom: '1px solid #2B3D5C', flex: '1 1 auto' }}>
+              {t.gets.map((g) => <li key={g} style={{ display: 'flex', gap: '12px', alignItems: 'flex-start', borderTop: '1px solid #2B3D5C', padding: '11px 0', fontSize: '16px' }}><Tick h={13} color="#35C3DE" style={{ marginTop: '6px', flex: 'none' }} /><span>{g}</span></li>)}
+            </ul>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px 16px', paddingTop: '16px' }}>
+              <div style={{ color: '#B8C4D6', fontSize: '15px' }}>Scoped on enquiry</div>
+              <Link to={`/contact?source=assessment_${t.id}`} style={{ ...LINK, color: '#FFFFFF', padding: '9px 0' }}>Ask about this</Link>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

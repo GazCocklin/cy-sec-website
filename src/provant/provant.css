@@ -512,3 +512,14 @@
 .pb-tf-l::before{-webkit-mask-image:linear-gradient(to right,#000 0%,transparent 46%);mask-image:linear-gradient(to right,#000 0%,transparent 46%)}
 @media (max-width:640px){.hv-board{padding-bottom:56px !important}}
 @media (prefers-reduced-motion:reduce){.crow{scroll-behavior:auto}}
+
+/* Row controls on a navy section */
+.crow-ctl.dk button{border-color:#FFFFFF;color:#FFFFFF}
+.crow-ctl.dk button:hover:not(:disabled){background:#FFFFFF;color:#0B1D3A}
+.crow-ctl.dk button:disabled{border-color:#2B3D5C;color:#5F7396}
+.crow-ctl.dk span{color:#C9D3E2}.crow-ctl.dk b{color:#FFFFFF}
+/* Assessments: six cards in one row, overlapping the photo band above them */
+.asx-photo{height:230px}
+.asx-row{position:relative;margin-top:-96px;gap:20px;padding-top:0;padding-bottom:72px;scroll-padding-left:calc(var(--pad) + 20px);padding-left:calc(var(--pad) + 20px)}
+.asx-row > .asx-card{flex:0 0 min(372px,82vw);scroll-snap-align:start;scroll-margin-top:120px}
+@media (max-width:640px){.asx-photo{height:170px}.asx-row{margin-top:-56px;padding-left:16px;scroll-padding-left:16px;padding-bottom:56px}}

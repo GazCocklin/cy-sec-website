@@ -29,7 +29,8 @@
 //   food-manufacturing.jpg photo-1645026362029-fa8a3a9dba21 Sina Reinartz
 //   life-sciences.jpg    photo-1766297247072-93fd815afef3  Chidera Faustina Okeke
 //   aviation.jpg         photo-1684778014130-92eac779d4a1  Niklas Jonasson
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect } from 'react';
+import { useRow, RowControls } from './Row';
 import { DISPLAY, WRAP, H2, Tick, TICK } from './parts';
 import './provant.css';
 
@@ -255,43 +256,23 @@ const LABEL = { fontSize: '13px', fontWeight: 700, color: '#0E7490', paddingBott
 // own (each card takes time to read). Every card is in the page from the start, so
 // nothing depends on the row being moved for the text to exist.
 export default function CaseStudies() {
-  const row = useRef(null);
-  const [at, setAt] = useState(0);
-  const [end, setEnd] = useState(false);
+  const row = useRow('.case');
 
+  // A card's photo settles and its diagram draws when the card comes on screen.
   useEffect(() => {
-    const el = row.current;
+    const el = row.ref.current;
     if (!el) return undefined;
     const cards = Array.from(el.querySelectorAll('.case'));
-    // A card's photo settles and its diagram draws when the card comes on screen.
     const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let io = null;
-    if (still || !('IntersectionObserver' in window)) cards.forEach((c) => c.classList.add('case-on'));
-    else {
-      io = new IntersectionObserver((entries) => entries.forEach((en) => {
-        if (en.isIntersecting) { en.target.classList.add('case-on'); io.unobserve(en.target); }
-      // No share-of-the-card threshold: a card taller than the screen would never reach it.
-      // The right-hand inset keeps the card that is only peeking in from drawing early.
-      }), { threshold: 0, rootMargin: '0px -22% 0px 0px' });
-      cards.forEach((c) => io.observe(c));
-    }
-    const onScroll = () => {
-      const left = el.scrollLeft + parseFloat(getComputedStyle(el).scrollPaddingLeft || 0);
-      let best = 0;
-      cards.forEach((c, i) => { if (Math.abs(c.offsetLeft - left) < Math.abs(cards[best].offsetLeft - left)) best = i; });
-      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
-      setAt(atEnd ? cards.length - 1 : best); setEnd(atEnd);
-    };
-    el.addEventListener('scroll', onScroll, { passive: true });
-    return () => { el.removeEventListener('scroll', onScroll); if (io) io.disconnect(); };
+    if (still || !('IntersectionObserver' in window)) { cards.forEach((c) => c.classList.add('case-on')); return undefined; }
+    // No share-of-the-card threshold: a card taller than the screen would never reach it.
+    // The right-hand inset keeps the card that is only peeking in from drawing early.
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add('case-on'); io.unobserve(en.target); }
+    }), { threshold: 0, rootMargin: '0px -22% 0px 0px' });
+    cards.forEach((c) => io.observe(c));
+    return () => io.disconnect();
   }, []);
-
-  const step = (dir) => {
-    const el = row.current;
-    const card = el && el.querySelector('.case');
-    if (!card) return;
-    el.scrollBy({ left: dir * (card.offsetWidth + 28), behavior: 'smooth' });
-  };
 
   return (
     <section id="case-studies" className="pb pb-tf" style={{ background: '#F1F5F9' }}>
@@ -300,15 +281,11 @@ export default function CaseStudies() {
           <h2 style={{ ...H2, fontSize: 'clamp(40px, 5.6vw, 76px)', flex: '1 1 420px', minWidth: 0 }}>Consultant case studies.</h2>
           <div style={{ flex: '1 1 320px', minWidth: 0, maxWidth: '460px' }}>
             <p style={{ margin: 0, color: '#33425C' }}>Work our consultants have led for other organisations. Names and identifying detail are withheld. The photographs are stock images and the diagrams are illustrative.</p>
-            <div className="crow-ctl">
-              <button type="button" onClick={() => step(-1)} disabled={at === 0} aria-label="Previous case study"><svg aria-hidden="true" viewBox="0 0 20 12" width="20" height="12"><path d="M20 6H3M8 1 3 6l5 5" fill="none" stroke="currentColor" strokeWidth="2" /></svg></button>
-              <button type="button" onClick={() => step(1)} disabled={end} aria-label="Next case study"><svg aria-hidden="true" viewBox="0 0 20 12" width="20" height="12"><path d="M0 6h17M12 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" /></svg></button>
-              <span aria-live="polite"><b>{at + 1}</b> of {CASES.length}</span>
-            </div>
+            <RowControls row={row} total={CASES.length} noun="case study" />
           </div>
         </div>
       </div>
-      <div ref={row} className="crow" tabIndex={0} role="region" aria-label="Case studies. Use the arrow keys to move along the row.">
+      <div ref={row.ref} className="crow" tabIndex={0} role="region" aria-label="Case studies. Use the arrow keys to move along the row.">
         {CASES.map((c, i) => (
           <article key={c.title} className="case" aria-label={`${i + 1} of ${CASES.length}: ${c.title}`}>
             <div className="case-photo"><img src={`/provant/cases/${c.photo}.jpg`} alt="" width="1280" height="480" loading="lazy" decoding="async" /></div>

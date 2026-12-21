@@ -44,7 +44,7 @@ const LogoRow = ({ ariaHidden = false }) =>
 
 export default function PartnerProofStrip() {
   return (
-    <section className="bg-slate-50 border-y border-slate-200 px-8 pt-16 pb-[72px]">
+    <section className="bg-slate-50 border-y border-slate-200 px-5 sm:px-8 pt-12 sm:pt-16 pb-14 sm:pb-[72px]">
       <div className="max-w-[1180px] mx-auto">
         <div className="text-center">
           <p
@@ -54,8 +54,8 @@ export default function PartnerProofStrip() {
             Trusted across the industry
           </p>
           <h2
-            className="mt-3 font-extrabold whitespace-nowrap"
-            style={{ fontSize: 38, letterSpacing: '-0.02em', color: '#0B1D3A' }}
+            className="mt-3 font-extrabold text-[26px] leading-tight sm:text-[38px]"
+            style={{ letterSpacing: '-0.02em', color: '#0B1D3A' }}
           >
             Companies already choosing{' '}
             <span
@@ -70,7 +70,7 @@ export default function PartnerProofStrip() {
               Cy-Sec
             </span>
           </h2>
-          <p className="mt-4 text-slate-600" style={{ fontSize: 17 }}>
+          <p className="mt-4 text-slate-600 text-[15px] sm:text-[17px]">
             Awarding bodies, training providers and security teams partner with
             us to deliver certified training and compliance-grade assurance.
           </p>

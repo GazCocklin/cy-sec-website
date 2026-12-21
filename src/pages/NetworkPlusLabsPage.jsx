@@ -34,9 +34,17 @@ const TOOL_STYLE = {
   'NETPULSE NMS':  'bg-emerald-50 text-emerald-700',
 };
 
+// Opens the FortifyLearn sign-up form directly (LoginPage reads ?signup=1).
+const FREE_LAB_URL = 'https://fortifylearn.co.uk/login?signup=1';
+
 function LabRow({ lab }) {
+  // Free taster rows link out to the FortifyLearn sign-up form; paid rows stay plain.
+  const Row = lab.free ? 'a' : 'div';
+  const rowProps = lab.free
+    ? { href: FREE_LAB_URL, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${lab.title} — free taster lab, opens FortifyLearn sign-up` }
+    : {};
   return (
-    <div className="flex items-center gap-3 p-4 bg-[#F4F7FA] border border-[rgba(8,145,178,0.12)] rounded-xl hover:border-[rgba(8,145,178,0.3)] transition-colors">
+    <Row {...rowProps} className="flex items-center gap-3 p-4 bg-[#F4F7FA] border border-[rgba(8,145,178,0.12)] rounded-xl hover:border-[rgba(8,145,178,0.3)] transition-colors">
       <div className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold text-white flex-shrink-0"
         style={{ background: lab.free ? '#0891B2' : 'linear-gradient(135deg,#0B1D3A,#0891B2)' }}>
         {lab.num}
@@ -45,6 +53,7 @@ function LabRow({ lab }) {
         <div className="flex items-center gap-2 flex-wrap">
           <p className="text-sm font-semibold text-[#0B1D3A] leading-snug">{lab.title}</p>
           {lab.free && <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#e0f2f9] text-[#0891B2]">FREE TASTER</span>}
+          {lab.free && <span className="text-[11px] font-semibold text-[#0891B2]">Try it free →</span>}
         </div>
         <div className="flex gap-2 flex-wrap mt-1.5">
           <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[rgba(14,95,138,0.1)] text-[#0E5F8A]">N10-009 · {lab.obj}</span>
@@ -53,7 +62,7 @@ function LabRow({ lab }) {
         </div>
       </div>
       <span className={`text-xs font-semibold px-2 py-1 rounded-full flex-shrink-0 ${DIFF_STYLE[lab.diff]}`}>{lab.diff}</span>
-    </div>
+    </Row>
   );
 }
 
@@ -178,6 +187,10 @@ export default function NetworkPlusLabsPage() {
             <div className="flex gap-3 flex-wrap mb-6">
               <BuyButton productKey="netplus_pack" className="px-6 py-3 rounded-xl text-sm">{`Network+ Foundation Labs — ${formatPrice(priceOf("netplus_pack"))}`}</BuyButton>
               <BuyButton productKey="netplus_complete" variant="outline" className="px-6 py-3 rounded-xl text-sm">{`Complete (10 labs) — ${formatPrice(priceOf("netplus_complete"))}`}</BuyButton>
+              <a href={FREE_LAB_URL} target="_blank" rel="noopener noreferrer"
+                className="px-6 py-3 rounded-xl text-sm font-semibold text-white border border-white/30 hover:bg-white/10 transition-colors">
+                Try a free lab
+              </a>
             </div>
             <div className="flex gap-4 flex-wrap">
               {['10 labs across 2 tiers', 'Free taster labs', 'Cisco IOS-style + visual tools', 'Lifetime access'].map(t => (

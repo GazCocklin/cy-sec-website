@@ -7,16 +7,17 @@ import useProvantPage, { prefersStill } from './useProvantPage';
 import { ConsultStage, useRevealAll } from './homeV2';
 import Assessments from './Assessments';
 import CaseStudies from './CaseStudies';
+import RetainerStart from './RetainerStart';
 import './provant.css';
 
 // Virtual CISO levels. No prices on the page: retainers are scoped and priced on enquiry.
 // Two levels by Gaz's decision of 21-Dec-2026 (a half-day advisory level was dropped). Wording is a draft for Gaz to edit.
-// cover and detail follow the order of `labels` in the component; cal marks days in a four-week working month (0 = first Monday).
+// cover and detail follow the order of `labels` in the component; cal marks days in a four-week working month (0 = first Monday); days are scattered on purpose so no fixed weekday is implied.
 const TIERS = [
   {
     name: 'Lead',
     typ: 'Typically two days a month',
-    cal: { on: [2, 12], maybe: [] },
+    cal: { on: [3, 11], maybe: [] },
     cover: ['own', 'own', 'own', 'own', 'adv', 'own'],
     detail: ['Roadmap owned and kept current', 'Risk register owned', 'Policies written and maintained', 'Plan in place and rehearsed', 'Advises your team', 'A quarterly report to your board'],
     line: 'Your security programme, owned. One person accountable for where it is going.',
@@ -30,7 +31,7 @@ const TIERS = [
   {
     name: 'Embedded',
     typ: 'Typically three to four days a month',
-    cal: { on: [2, 7, 12], maybe: [17] },
+    cal: { on: [1, 8, 12], maybe: [19] },
     cover: ['own', 'own', 'own', 'own', 'own', 'own'],
     detail: ['Roadmap owned and kept current', 'Risk register owned', 'Runs certification and regulatory programmes', 'Plan in place and rehearsed', 'Leads your team and suppliers', 'Attends your board and risk committee'],
     line: 'Part of your leadership team, in the room when the decisions are made.',
@@ -41,15 +42,6 @@ const TIERS = [
       'Runs certification and regulatory programmes: ISO 27001, Cyber Essentials Plus, DORA, NIS2',
     ],
   },
-];
-
-// How a retainer starts: shown as a timeline under the levels.
-const START = [
-  { k: 'a', label: 'Assessment', short: 'Assessment' },
-  { k: 'm', label: 'Month 1', short: '1' },
-  { k: 'm', label: 'Month 2', short: '2' },
-  { k: 'm', label: 'Month 3', short: '3' },
-  { k: 'o', label: 'Ongoing', short: 'Ongoing' },
 ];
 
 // Markup follows the approved design canvas (Provant brand directions).
@@ -167,15 +159,7 @@ export default function ProvantConsultancyPage() {
 </div>
 <div className="vs sq">
 <div className="vs-head"><div className="vs-kick">How a retainer starts</div><h3 className="vs-h">Scoped to you. Priced on enquiry.</h3></div>
-<div className="vs-track" role="img" aria-label="An assessment first, then a retainer that runs for at least three months and continues from there">
-{START.map((x, i) => (<span key={x.label} className={`vs-seg vs-${x.k}`} style={{"--d": `${i * 220}ms`}}><i></i><b className="lg">{x.label}</b><b className="sm">{x.short}</b></span>))}
-</div>
-<div className="vs-min" aria-hidden="true"><span></span><span className="vs-brace"><em>Minimum term</em></span><span></span></div>
-<ol className="vs-steps">
-<li><div className="vs-n">01</div><div className="vs-t">Assessment first</div><p>We measure where you stand, so the work begins from a baseline and not a guess. <a href="#assessments">See assessments</a></p></li>
-<li><div className="vs-n">02</div><div className="vs-t">Scoped to you</div><p>The level and the days are set to your organisation, and so is the price.</p></li>
-<li><div className="vs-n">03</div><div className="vs-t">Three months minimum</div><p>Long enough for the plan to show progress before anyone decides what comes next.</p></li>
-</ol>
+<RetainerStart />
 <div><Link to="/contact?source=vciso" className="vs-cta">Tell us what you need</Link></div>
 </div>
 </div></section>

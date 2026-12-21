@@ -185,9 +185,25 @@ function AppContent() {
 // Stripe when a session already exists; otherwise the extracted CheckoutModal
 // collects sign-in / sign-up first, exactly as the old StorePage did.
 function BasketLayer() {
-  const { items, closeDrawer } = useBasket();
+  const { items, openDrawer, closeDrawer } = useBasket();
   const { session } = useAuth();
   const [authOpen, setAuthOpen] = React.useState(false);
+
+  // A new buyer returning from the sign-up confirmation email arrives on
+  // ?basket=open (see BASKET_RETURN_PATH in CheckoutModal). Reopen the basket
+  // once, then drop the flag so a refresh or a shared link does not reopen it.
+  // The hash is kept as it is: Supabase may still be reading its tokens from it.
+  const location = useLocation();
+  const navigate = useNavigate();
+  const wantsBasket = new URLSearchParams(location.search).get('basket') === 'open';
+  React.useEffect(() => {
+    if (!wantsBasket) return;
+    if (items.length) openDrawer();
+    const next = new URLSearchParams(location.search);
+    next.delete('basket');
+    navigate({ pathname: location.pathname, search: next.toString(), hash: location.hash }, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [wantsBasket]);
 
   const handleCheckout = React.useCallback(async () => {
     if (!items.length) return;

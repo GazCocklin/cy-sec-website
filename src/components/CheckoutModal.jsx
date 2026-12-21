@@ -8,6 +8,10 @@ import { X, Loader2, LogIn, Eye, EyeOff } from 'lucide-react';
 import { basketTotal } from '@/lib/catalogue';
 import { triggerStripe } from '@/lib/checkout';
 
+// Where the sign-up confirmation email returns a new buyer. BasketLayer in
+// App.jsx reads ?basket=open and reopens the basket drawer.
+export const BASKET_RETURN_PATH = '/store?basket=open';
+
 export default function CheckoutModal({ basket, onClose }) {
   const [tab,       setTab]      = useState('signin');
   const [email,     setEmail]    = useState('');
@@ -38,7 +42,14 @@ export default function CheckoutModal({ basket, onClose }) {
     if (password !== confirm) { setError('Passwords do not match.'); return; }
     if (password.length < 8)  { setError('Password must be at least 8 characters.'); return; }
     setLoading(true); setError('');
-    const { data, error } = await supabase.auth.signUp({ email, password });
+    // Send the confirmation link back to the store with the basket open, so a new
+    // buyer lands at checkout instead of wherever the project's default Site URL
+    // points. The address must be on the Supabase allowed redirect list, or
+    // Supabase ignores it and falls back to the Site URL.
+    const { data, error } = await supabase.auth.signUp({
+      email, password,
+      options: { emailRedirectTo: `${window.location.origin}${BASKET_RETURN_PATH}` },
+    });
     if (error) { setError(error.message); setLoading(false); return; }
     if (data.session) {
       setStage('launching');
@@ -68,9 +79,9 @@ export default function CheckoutModal({ basket, onClose }) {
         <p className="font-bold text-slate-900 text-lg mb-2">Check your email</p>
         <p className="text-slate-500 text-sm leading-relaxed mb-6">
           We've sent a confirmation link to <strong>{email}</strong>.<br />
-          After confirming, return to this page and sign in to complete your purchase.
+          Click the link in that email to confirm, then complete your purchase from your basket.
         </p>
-        <p className="text-xs text-slate-400">Your basket will be waiting here.</p>
+        <p className="text-xs text-slate-400">Your basket will be waiting for you.</p>
         <button onClick={onClose} className="mt-6 text-sm font-semibold" style={{ color: '#0891B2' }}>Back to store</button>
       </div>
     </ModalShell>

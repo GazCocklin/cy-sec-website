@@ -391,3 +391,15 @@
   .cases > .case:last-child:nth-child(odd) .case-vis{grid-column:1;grid-row:2;margin-bottom:24px}
   .cases > .case:last-child:nth-child(odd) .case-body{grid-column:2;grid-row:1 / -1}
 }
+
+/* Virtual CISO levels (Consultancy): three ruled columns, no prices */
+.vt-grid{display:flex;flex-wrap:wrap;gap:40px 48px;padding-top:72px}
+.vt{flex:1 1 280px;min-width:0;border-top:3px solid #0891B2;padding-top:20px;display:flex;flex-direction:column;gap:12px}
+.vt-typ{color:#0E7490;font-weight:700;font-size:15px}
+.vt-name{margin:0;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:900;font-size:clamp(40px,4.4vw,60px);line-height:1;letter-spacing:-.035em}
+.vt-line{margin:0;color:#33425C;font-size:17px;max-width:340px}
+.vt-list{list-style:none;margin:8px 0 0;padding:0}
+.vt-list li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #D5DEEB;font-size:16px;line-height:1.4;color:#0B1D3A}
+.vt-list svg{flex:none;height:13px;width:auto;margin-top:5px}
+.vt-note{margin:48px 0 0;max-width:760px;color:#33425C;font-size:17px}
+.vt-note a{color:#0B1D3A;font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}

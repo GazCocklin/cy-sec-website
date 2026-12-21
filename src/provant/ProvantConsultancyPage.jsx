@@ -9,15 +9,52 @@ import Assessments from './Assessments';
 import CaseStudies from './CaseStudies';
 import './provant.css';
 
+// Virtual CISO levels. No prices on the page: retainers are scoped and priced on enquiry.
+// Draft wording (21-Dec-2026) for Gaz to edit.
+const TIERS = [
+  {
+    name: 'Advisory',
+    typ: 'Typically half a day a month',
+    line: 'A senior security adviser on call. You keep running the programme; we keep it honest.',
+    items: [
+      'A monthly working session with a named adviser',
+      'Customer questionnaires and board questions reviewed',
+      'A second opinion on decisions as they come up',
+    ],
+  },
+  {
+    name: 'Lead',
+    typ: 'Typically two days a month',
+    line: 'Your security programme, owned. One person accountable for where it is going.',
+    items: [
+      'Security roadmap and risk register, owned and kept current',
+      'Policies written and maintained',
+      'Incident response plan in place and rehearsed',
+      'A quarterly report to your board',
+    ],
+  },
+  {
+    name: 'Embedded',
+    typ: 'Typically three to four days a month',
+    line: 'Part of your leadership team, in the room when the decisions are made.',
+    items: [
+      'Everything in Lead',
+      'Attends your board and risk committee',
+      'Leads your security team and suppliers',
+      'Runs certification and regulatory programmes: ISO 27001, Cyber Essentials Plus, DORA, NIS2',
+    ],
+  },
+];
+
 // Markup follows the approved design canvas (Provant brand directions).
 export default function ProvantConsultancyPage() {
   useProvantPage();
   useRevealAll();
-  // n: vCISO ticks shown; e1: tier prices; e2: DORA bar and NIS2 price; c: reporting-clock bars.
-  const [st, setSt] = useState({ n: 6, e1: 1, e2: 1, c: 3 });
+  // n: vCISO ticks shown; e2: DORA bar and NIS2 price; c: reporting-clock bars.
+  const [st, setSt] = useState({ n: 6, e2: 1, c: 3 });
   useEffect(() => {
     if (prefersStill() || !('IntersectionObserver' in window)) return undefined;
-    setSt({ n: 0, e1: 0, e2: 0, c: 0 });
+    setSt({ n: 0, e2: 0, c: 0 });
     const timers = [];
     const rafs = {};
     const seen = {};
@@ -41,20 +78,16 @@ export default function ProvantConsultancyPage() {
         if (!en.isIntersecting || seen[id]) return;
         seen[id] = true;
         if (id === 'own') stepper('n', 6, 300, 480);
-        if (id === 'tiers') ease('e1', 1200);
         if (id === 'ready') { ease('e2', 1500); stepper('c', 3, 500, 600); }
       });
     }, { threshold: 0.25 });
-    ['own', 'tiers', 'ready'].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+    ['own', 'ready'].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
     return () => { timers.forEach(clearTimeout); Object.values(rafs).forEach(cancelAnimationFrame); io.disconnect(); };
   }, []);
   const labels = ['Security strategy and roadmap', 'Risk assessment and management', 'Compliance and governance', 'Incident response planning', 'Security team leadership', 'Board-level reporting'];
   const gbp = (v, e) => Math.round(v * e).toLocaleString('en-GB');
   const rows = labels.map((label, i) => ({ label, on: i < st.n, color: i < st.n ? '#FFFFFF' : '#8FA1BD' }));
   const done = st.n;
-  const p1 = gbp(995, st.e1);
-  const p2 = gbp(2250, st.e1);
-  const p3 = gbp(4500, st.e1);
   const bar = `${100 * st.e2}%`;
   const price = gbp(2500, st.e2);
   const c1 = st.c >= 1 ? '12%' : '0%';
@@ -75,7 +108,7 @@ export default function ProvantConsultancyPage() {
 <h1 style={{"margin": "0", "fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "900", "lineHeight": "0.94", "letterSpacing": "-0.045em", "fontSize": "clamp(46px, 5.7vw, 82px)", "maxWidth": "780px"}}>Someone to run security. Proof that it works.</h1>
 <p style={{"margin": "0", "fontSize": "clamp(19px, 1.7vw, 23px)", "lineHeight": "1.4", "color": "#D5DEEB", "maxWidth": "560px"}}>A virtual CISO for the ongoing job, and fixed-scope assessments that show where you stand.</p>
 <div style={{"width": "100%", "maxWidth": "820px", "borderBottom": "1px solid #2B3D5C"}}>
-<a href="#vciso" style={{"display": "flex", "flexWrap": "wrap", "alignItems": "baseline", "gap": "4px 20px", "borderTop": "1px solid #2B3D5C", "padding": "18px 0", "color": "#FFFFFF", "textDecoration": "none"}}><span style={{"flex": "0 0 96px", "color": "#35C3DE", "fontWeight": "700", "fontSize": "15px"}}>Ongoing</span><span style={{"flex": "1 1 200px", "minWidth": "0", "fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "800", "fontSize": "clamp(24px, 2.3vw, 30px)", "lineHeight": "1.1", "letterSpacing": "-0.02em"}}>Virtual CISO</span><span style={{"color": "#D5DEEB", "fontSize": "18px"}}>from &pound;995 a month</span></a>
+<a href="#vciso" style={{"display": "flex", "flexWrap": "wrap", "alignItems": "baseline", "gap": "4px 20px", "borderTop": "1px solid #2B3D5C", "padding": "18px 0", "color": "#FFFFFF", "textDecoration": "none"}}><span style={{"flex": "0 0 96px", "color": "#35C3DE", "fontWeight": "700", "fontSize": "15px"}}>Ongoing</span><span style={{"flex": "1 1 200px", "minWidth": "0", "fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "800", "fontSize": "clamp(24px, 2.3vw, 30px)", "lineHeight": "1.1", "letterSpacing": "-0.02em"}}>Virtual CISO</span><span style={{"color": "#D5DEEB", "fontSize": "18px"}}>three levels of involvement</span></a>
 <a href="#assessments" style={{"display": "flex", "flexWrap": "wrap", "alignItems": "baseline", "gap": "4px 20px", "borderTop": "1px solid #2B3D5C", "padding": "18px 0", "color": "#FFFFFF", "textDecoration": "none"}}><span style={{"flex": "0 0 96px", "color": "#35C3DE", "fontWeight": "700", "fontSize": "15px"}}>Fixed scope</span><span style={{"flex": "1 1 200px", "minWidth": "0", "fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "800", "fontSize": "clamp(24px, 2.3vw, 30px)", "lineHeight": "1.1", "letterSpacing": "-0.02em"}}>Assessments</span><span style={{"color": "#D5DEEB", "fontSize": "18px"}}>scoped to you</span></a>
 </div>
 </div>
@@ -94,19 +127,27 @@ export default function ProvantConsultancyPage() {
 <div id="own" style={{"flex": "1 1 400px", "minWidth": "0"}}>
 {/* Stock image from Unsplash (free licence), cropped and tinted navy: photo-1567176019727-21d0a58f24e9 by Jud Mackrill. */}
 <div className="sq"><div className="ph vc-photo"><img src="/provant/photos/vciso.jpg" alt="" width="1200" height="640" loading="lazy" /></div></div>
-<div role="img" className="vc-card" aria-label="The six things a Provant virtual CISO owns, each ticked off in turn" style={{"background": "#0B1D3A", "color": "#FFFFFF", "overflow": "hidden", "borderRadius": "10px", "boxShadow": "0 34px 70px -28px rgba(11,29,58,.6)"}}>
-<div style={{"display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "12px", "padding": "18px 26px", "fontSize": "15px"}}><div style={{"fontWeight": "700"}}>What your vCISO owns</div><div style={{"color": "#B8C4D6", "fontVariantNumeric": "tabular-nums"}}>{done} of 6</div></div>
+<div role="img" className="vc-card" aria-label="The six areas a Provant virtual CISO covers, each ticked off in turn" style={{"background": "#0B1D3A", "color": "#FFFFFF", "overflow": "hidden", "borderRadius": "10px", "boxShadow": "0 34px 70px -28px rgba(11,29,58,.6)"}}>
+<div style={{"display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "12px", "padding": "18px 26px", "fontSize": "15px"}}><div style={{"fontWeight": "700"}}>What a vCISO covers</div><div style={{"color": "#B8C4D6", "fontVariantNumeric": "tabular-nums"}}>{done} of 6</div></div>
 <div aria-hidden="true" style={{"padding": "0 26px 12px"}}>
 {rows.map((r, i) => (<React.Fragment key={i}><div style={{"display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "16px", "minHeight": "56px", "borderTop": "1px solid #2B3D5C"}}><div style={{"fontWeight": "500", "fontSize": "18px", "color": r.color, "transition": "color .3s"}}>{r.label}</div><div style={{"flex": "none", "width": "26px", "height": "26px", "display": "flex", "alignItems": "center", "justifyContent": "center"}}>{r.on && (<><svg className="tk" viewBox="-2 -742 701 742" style={{"height": "22px", "width": "auto", "display": "block"}}><path fill="#35C3DE" d="M224 0 -2 -529H174L305 -205L522.1203703703704 -742.0H698.9981096408318L382 0Z"></path></svg></>)}</div></div></React.Fragment>))}
 </div>
 </div>
 </div>
 </div>
-<div id="tiers" className="sq" style={{"display": "flex", "flexWrap": "wrap", "gap": "36px 48px", "paddingTop": "64px"}}>
-<div style={{"flex": "1 1 260px", "minWidth": "0", "borderTop": "3px solid #0891B2", "paddingTop": "18px", "display": "flex", "flexDirection": "column", "gap": "8px"}}><div style={{"fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "800", "fontSize": "20px"}}>Bronze</div><div style={{"display": "flex", "alignItems": "baseline", "gap": "10px", "flexWrap": "wrap"}}><div style={{"fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "900", "fontSize": "clamp(44px, 4.6vw, 64px)", "lineHeight": "1", "letterSpacing": "-0.035em", "fontVariantNumeric": "tabular-nums", "minWidth": "4.6ch"}}>&pound;{p1}</div><div style={{"color": "#33425C", "fontSize": "16px"}}>a month</div></div><div style={{"color": "#33425C", "fontSize": "15px", "maxWidth": "300px"}}>[BRONZE: DAYS A MONTH AND WHAT IS COVERED]</div></div>
-<div style={{"flex": "1 1 260px", "minWidth": "0", "borderTop": "3px solid #0891B2", "paddingTop": "18px", "display": "flex", "flexDirection": "column", "gap": "8px"}}><div style={{"fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "800", "fontSize": "20px"}}>Silver</div><div style={{"display": "flex", "alignItems": "baseline", "gap": "10px", "flexWrap": "wrap"}}><div style={{"fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "900", "fontSize": "clamp(44px, 4.6vw, 64px)", "lineHeight": "1", "letterSpacing": "-0.035em", "fontVariantNumeric": "tabular-nums", "minWidth": "4.6ch"}}>&pound;{p2}</div><div style={{"color": "#33425C", "fontSize": "16px"}}>a month</div></div><div style={{"color": "#33425C", "fontSize": "15px", "maxWidth": "300px"}}>[SILVER: DAYS A MONTH AND WHAT IS COVERED]</div></div>
-<div style={{"flex": "1 1 260px", "minWidth": "0", "borderTop": "3px solid #0891B2", "paddingTop": "18px", "display": "flex", "flexDirection": "column", "gap": "8px"}}><div style={{"fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "800", "fontSize": "20px"}}>Gold</div><div style={{"display": "flex", "alignItems": "baseline", "gap": "10px", "flexWrap": "wrap"}}><div style={{"fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "900", "fontSize": "clamp(44px, 4.6vw, 64px)", "lineHeight": "1", "letterSpacing": "-0.035em", "fontVariantNumeric": "tabular-nums", "minWidth": "4.6ch"}}>&pound;{p3}</div><div style={{"color": "#33425C", "fontSize": "16px"}}>a month</div></div><div style={{"color": "#33425C", "fontSize": "15px", "maxWidth": "300px"}}>[GOLD: DAYS A MONTH AND WHAT IS COVERED]</div></div>
+<div id="tiers" className="sq vt-grid">
+{TIERS.map((t) => (
+<div key={t.name} className="vt">
+<div className="vt-typ">{t.typ}</div>
+<h3 className="vt-name">{t.name}</h3>
+<p className="vt-line">{t.line}</p>
+<ul className="vt-list">
+{t.items.map((it) => (<li key={it}><svg aria-hidden="true" viewBox="-2 -742 701 742"><path fill="#0891B2" d="M224 0 -2 -529H174L305 -205L522.1203703703704 -742.0H698.9981096408318L382 0Z"></path></svg><span>{it}</span></li>))}
+</ul>
 </div>
+))}
+</div>
+<p className="vt-note">Every retainer is scoped to your organisation and priced on enquiry. We start with an <a href="#assessments">assessment</a>, so the work begins from a measured baseline, and retainers run for a minimum of three months. <Link to="/contact?source=vciso">Tell us what you need</Link>.</p>
 </div></section>
 
 <Assessments />

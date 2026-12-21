@@ -3,12 +3,14 @@
 // design for these yet.
 //
 // What is real and what is drawn:
-// - The SIEM, packet-capture and readiness images are real Provant Learn screens
+// - The packet-capture and readiness images are real Provant Learn screens
 //   (public/screenshots, public/provant).
+// - The homepage hero holds no screenshots: its four cards (board report, assessment
+//   baseline, GRC controls, readiness score) are drawn here with example data.
 // - The terminal is drawn here, typing the commands and output shown in the real
 //   Linux lab screenshot (public/screenshots/fl-linux-cli.png).
 // - The score and domain figures are the ones in the readiness screenshot.
-// - The sprint, vCISO and questionnaire cards are illustrations of the services.
+// - The vCISO and questionnaire cards are illustrations of the services.
 import React, { useEffect, useRef, useState } from 'react';
 import ProvantNav from './ProvantNav';
 import { prefersStill } from './useProvantPage';
@@ -137,19 +139,78 @@ function ScoreCard({ run }) {
   );
 }
 
-function SprintCard({ run }) {
-  const n = useStepper(run, 3, 520, 1500);
+// Hero card for the consultancy line: what an assessment hands back. Four of the six
+// areas, each with where the organisation is now and the target. Example figures.
+const BASE = [['Govern', 46, 78], ['Protect', 54, 86], ['Detect', 34, 72], ['Respond', 42, 80]];
+function BaselineCard({ run }) {
+  const e = useEase(run, 1500);
   return (
-    <div role="img" aria-label="An assessment in progress, at step 3 of 4" style={{ background: '#FFFFFF', color: '#0B1D3A', borderRadius: '10px', padding: '16px 18px 18px', boxShadow: '0 28px 60px -22px rgba(1,6,16,.85)' }}>
+    <div role="img" aria-label="An assessment baseline: where you stand now against target in four areas. Example figures." style={{ background: '#FFFFFF', color: '#0B1D3A', borderRadius: '10px', padding: '14px 16px 14px', boxShadow: '0 28px 60px -22px rgba(1,6,16,.85)' }}>
       <div aria-hidden="true">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '10px', paddingBottom: '10px' }}>
           <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '16px', whiteSpace: 'nowrap' }}>Assessment</div>
-          <div style={{ fontSize: '13px', color: '#33425C', whiteSpace: 'nowrap' }}>Step 3 of 4</div>
+          <div style={{ fontSize: '12px', color: '#33425C', whiteSpace: 'nowrap' }}>Now and target</div>
         </div>
-        <div style={{ display: 'flex', gap: '4px', marginTop: '12px' }}>
-          {[1, 1, 1, 1].map((w, i) => (
-            <div key={i} style={{ flex: `${w} 1 0`, height: '8px', background: i < n ? '#0891B2' : '#DCE4EE', transition: 'background .35s' }} />
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          {BASE.map(([name, now, target]) => (
+            <div key={name} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <div style={{ flex: '0 0 54px', fontSize: '12px', color: '#33425C' }}>{name}</div>
+              <div style={{ flex: '1 1 0', position: 'relative', height: '7px', borderRadius: '4px', background: '#E8EDF3' }}>
+                <div style={{ height: '7px', borderRadius: '4px', width: `${now * e}%`, background: '#0891B2' }} />
+                <div style={{ position: 'absolute', top: '-4px', left: `${target}%`, width: '2px', height: '15px', background: '#0B1D3A', opacity: e > 0.9 ? 1 : 0, transition: 'opacity .3s' }} />
+              </div>
+            </div>
           ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Hero centrepiece: a report to the board, the thing a client ends up holding. The trend
+// ends on the same 22 of 36 the GRC card shows. Example data, drawn here; not a product screen.
+const TREND = [['Q4', 14], ['Q1', 17], ['Q2', 19], ['Q3', 22]];
+const BOARD = [['High risks open', '3', 'down from 7'], ['Audit actions closed', '18', 'of 21'], ['Team certified', '4', 'of 5']];
+function BoardCard({ run }) {
+  const e = useEase(run, 2000);
+  const px = (i) => 26 + i * 90;
+  const py = (v) => 132 - ((v - 10) / 16) * 108;
+  const line = TREND.map(([, v], i) => `${i ? 'L' : 'M'}${px(i)} ${py(v)}`).join(' ');
+  return (
+    <div role="img" aria-label="A security report to the board: controls in place rising over four quarters to 22 of 36, high risks open down from 7 to 3, 18 of 21 audit actions closed, 4 of 5 of the team certified. Example data." style={{ background: '#FFFFFF', color: '#0B1D3A', borderRadius: '10px', overflow: 'hidden', boxShadow: '0 34px 70px -24px rgba(1,6,16,.85)' }}>
+      <div aria-hidden="true">
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: '12px', padding: '14px 22px', borderBottom: '1px solid #DCE4EE' }}>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', minWidth: 0 }}><Tick h={14} color="#0891B2" /><div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '17px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Report to the board</div></div>
+          <div style={{ fontSize: '13px', color: '#5B6B84', whiteSpace: 'nowrap' }}>Example</div>
+        </div>
+        <div className="hv-board" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 26px', padding: '18px 22px 96px' }}>
+          <div style={{ flex: '1.5 1 190px', minWidth: 0 }}>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
+              <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 'clamp(40px, 4.2vw, 54px)', lineHeight: 0.95, letterSpacing: '-0.04em', fontVariantNumeric: 'tabular-nums' }}>{Math.round(14 + 8 * e)}</div>
+              <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '17px', color: '#33425C' }}>of 36 controls in place</div>
+            </div>
+            <svg viewBox="0 0 320 162" style={{ display: 'block', width: '100%', height: 'auto', marginTop: '6px', overflow: 'visible' }}>
+              {[24, 78, 132].map((y) => (<path key={y} d={`M0 ${y}H320`} stroke="#E8EDF3" strokeWidth="1" />))}
+              <path d={line} fill="none" stroke="#0891B2" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" pathLength="1" strokeDasharray="1" strokeDashoffset={1 - e} />
+              {TREND.map(([q, v], i) => (
+                <g key={q}>
+                  <circle cx={px(i)} cy={py(v)} r="5.5" fill="#FFFFFF" stroke="#0891B2" strokeWidth="3" opacity={e >= i / 3 - 0.02 ? 1 : 0} />
+                  <text x={px(i)} y="156" textAnchor="middle" fontSize="12" fill="#5B6B84" fontFamily="'Red Hat Text', system-ui, sans-serif">{q}</text>
+                </g>
+              ))}
+            </svg>
+          </div>
+          <div style={{ flex: '1 1 124px', minWidth: 0 }}>
+            {BOARD.map(([name, big, small], i) => (
+              <div key={name} style={{ borderTop: i ? '1px solid #DCE4EE' : 0, padding: i ? '10px 0' : '0 0 10px', opacity: e > 0.3 + i * 0.2 ? 1 : 0, transform: e > 0.3 + i * 0.2 ? 'none' : 'translateY(8px)', transition: 'opacity .4s, transform .5s cubic-bezier(.2,.8,.2,1)' }}>
+                <div style={{ fontSize: '13px', fontWeight: 600, color: '#33425C' }}>{name}</div>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '7px' }}>
+                  <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: '30px', lineHeight: 1.05, letterSpacing: '-0.03em' }}>{big}</div>
+                  <div style={{ fontSize: '14px', color: '#33425C' }}>{small}</div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>
@@ -249,10 +310,8 @@ export function HeroV2() {
           <div className="hv-in hv-tickwrap" style={{ '--i': 1 }}><div className="hv-l" style={{ '--d': 10 }}>
             <svg aria-hidden="true" viewBox="-2 -742 701 742" style={{ display: 'block', width: '100%', height: 'auto' }}><path fill="#35C3DE" d={TICK} /></svg>
           </div></div>
-          <div className="hv-in hv-a" style={{ '--i': 2 }}><div className="hv-l" style={{ '--d': 18 }}>
-            <img src="/screenshots/fl-siem.png" width="1834" height="1182" alt="A Provant Learn lab: a SIEM console with three critical alerts to triage" style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '10px', boxShadow: '0 34px 70px -24px rgba(1,6,16,.85)' }} />
-          </div></div>
-          <div className="hv-in hv-d" style={{ '--i': 5 }}><div className="hv-l" style={{ '--d': 46 }}><SprintCard run={go} /></div></div>
+          <div className="hv-in hv-a" style={{ '--i': 2 }}><div className="hv-l" style={{ '--d': 18 }}><BoardCard run={go} /></div></div>
+          <div className="hv-in hv-d" style={{ '--i': 5 }}><div className="hv-l" style={{ '--d': 46 }}><BaselineCard run={go} /></div></div>
           <div className="hv-in hv-b" style={{ '--i': 3 }}><div className="hv-l" style={{ '--d': 32 }}><GrcCard run={go} /></div></div>
           <div className="hv-in hv-c" style={{ '--i': 4 }}><div className="hv-l" style={{ '--d': 54 }}><ScoreCard run={go} /></div></div>
         </div>

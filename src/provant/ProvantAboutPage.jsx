@@ -69,7 +69,7 @@ export default function ProvantAboutPage() {
         </div>
       </section>
 
-      <section style={{ background: '#F1F5F9' }}>
+      <section className="pb pb-tf" style={{ background: '#F1F5F9' }}>
         <div style={{ ...WRAP, paddingTop: '88px', paddingBottom: '88px' }}>
           <h2 style={{ ...H2, fontSize: 'clamp(40px, 5.6vw, 76px)', maxWidth: '900px', paddingBottom: '36px' }}>One firm for the advice, the training and the tooling.</h2>
           <div className="sq" style={{ borderBottom: '1px solid #C5D0DE' }}>

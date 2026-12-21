@@ -131,7 +131,7 @@ export function GrcRisks() {
 
 export function GrcRecords() {
   return (
-    <section id="records" style={{ background: '#F1F5F9' }}>
+    <section className="pb pb-tf" id="records" style={{ background: '#F1F5F9' }}>
       <div style={{ ...WRAP, paddingTop: '96px', paddingBottom: '96px' }}>
         <div style={{ ...KICK, color: '#0E7490' }}>Policies, evidence, suppliers</div>
         <div style={HEAD}>
@@ -177,7 +177,7 @@ export function GrcQuestionnaires() {
 
 export function GrcEarly() {
   return (
-    <section id="early" style={{ background: '#F1F5F9' }}>
+    <section className="pb pb-tf" id="early" style={{ background: '#F1F5F9' }}>
       <div style={{ ...WRAP, display: 'flex', flexWrap: 'wrap', gap: '28px 56px', alignItems: 'center', justifyContent: 'space-between', paddingTop: '88px', paddingBottom: '88px' }}>
         <div style={{ flex: '1 1 520px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '18px' }}>
           <h2 style={{ ...H2, fontSize: 'clamp(36px, 4.6vw, 60px)' }}>Be one of the first to use it.</h2>

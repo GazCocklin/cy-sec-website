@@ -505,11 +505,10 @@
 
 /* Page bands: light sections alternate white and mist so they read as separate blocks. Mist bands can carry a faint
    tick field that fades out across the band (pb-tf from the right, pb-tf-l from the left), as the navy sections do. */
-.pb{position:relative}
+.pb{position:relative;isolation:isolate}
 .pb-white{background:#FFFFFF}
 .pb-mist{background:#F1F5F9}
-.pb > *{position:relative}
-.pb-tf::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52'%3E%3Cpath transform='translate(16 38) scale(.03)' fill='%23DFE7F0' d='M224 0 -2 -529H174L305 -205L522.12 -742H699L382 0Z'/%3E%3C/svg%3E");background-size:52px 52px;-webkit-mask-image:linear-gradient(to left,#000 0%,transparent 58%);mask-image:linear-gradient(to left,#000 0%,transparent 58%)}
-.pb-tf-l::before{-webkit-mask-image:linear-gradient(to right,#000 0%,transparent 58%);mask-image:linear-gradient(to right,#000 0%,transparent 58%)}
+.pb-tf::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52'%3E%3Cpath transform='translate(16 38) scale(.03)' fill='%23DFE7F0' d='M224 0 -2 -529H174L305 -205L522.12 -742H699L382 0Z'/%3E%3C/svg%3E");background-size:52px 52px;-webkit-mask-image:linear-gradient(to left,#000 0%,transparent 46%);mask-image:linear-gradient(to left,#000 0%,transparent 46%)}
+.pb-tf-l::before{-webkit-mask-image:linear-gradient(to right,#000 0%,transparent 46%);mask-image:linear-gradient(to right,#000 0%,transparent 46%)}
 @media (max-width:640px){.hv-board{padding-bottom:56px !important}}
 @media (prefers-reduced-motion:reduce){.crow{scroll-behavior:auto}}

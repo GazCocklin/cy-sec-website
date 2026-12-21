@@ -96,7 +96,7 @@ export default function ProvantTrainingPage() {
         </div>
       </Band>
 
-      <section style={{ background: '#F1F5F9' }}>
+      <section className="pb pb-tf" style={{ background: '#F1F5F9' }}>
         <div style={{ ...WRAP, paddingTop: '88px', paddingBottom: '88px' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '36px 56px', alignItems: 'center', justifyContent: 'space-between' }}>
             <div style={{ flex: '1.2 1 420px', minWidth: 0 }}>

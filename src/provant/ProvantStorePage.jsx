@@ -60,7 +60,7 @@ export default function ProvantStorePage() {
         </div>
       </section>
 
-      <section style={{ background: '#F1F5F9' }}>
+      <section className="pb pb-tf" style={{ background: '#F1F5F9' }}>
         <div style={{ ...WRAP, display: 'flex', flexWrap: 'wrap', gap: '48px 64px', alignItems: 'stretch', paddingTop: '64px', paddingBottom: '88px' }}>
           {featured && (
             <div key={activeCert} className="pop" style={{ flex: '1 1 400px', minWidth: 0, background: '#0B1D3A', color: '#FFFFFF', borderRadius: '10px', boxShadow: '0 34px 70px -28px rgba(11,29,58,.6)', padding: '44px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '16px', alignItems: 'flex-start', position: 'relative', overflow: 'hidden' }}>

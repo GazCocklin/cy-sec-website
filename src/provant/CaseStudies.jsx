@@ -294,7 +294,7 @@ export default function CaseStudies() {
   };
 
   return (
-    <section id="case-studies" style={{ background: '#F1F5F9' }}>
+    <section id="case-studies" className="pb pb-tf" style={{ background: '#F1F5F9' }}>
       <div style={{ ...WRAP, paddingTop: '68px', paddingBottom: '28px' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px 64px', alignItems: 'flex-end', justifyContent: 'space-between' }}>
           <h2 style={{ ...H2, fontSize: 'clamp(40px, 5.6vw, 76px)', flex: '1 1 420px', minWidth: 0 }}>Consultant case studies.</h2>

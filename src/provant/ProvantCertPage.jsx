@@ -165,7 +165,7 @@ export default function ProvantCertPage({ certKey }) {
         </div>
       </section>
 
-      <section id="labs" style={{ background: '#F1F5F9' }}>
+      <section className="pb pb-tf" id="labs" style={{ background: '#F1F5F9' }}>
         <div style={{ ...WRAP, paddingTop: '88px', paddingBottom: '88px' }}>
           <h2 style={{ ...H2, fontSize: 'clamp(40px, 5.6vw, 76px)', maxWidth: '860px' }}>Two packs, from easy to expert.</h2>
           <p style={{ margin: 0, padding: '22px 0 52px', color: '#33425C', maxWidth: '640px' }}>Each lab puts you in front of a live system with a brief, a problem and a scoring checklist, mapped to {cert.code} objectives.</p>
@@ -229,7 +229,7 @@ export default function ProvantCertPage({ certKey }) {
         </div>
       </section>
 
-      <section style={{ background: '#F1F5F9' }}>
+      <section className="pb pb-tf" style={{ background: '#F1F5F9' }}>
         <div style={{ ...WRAP, display: 'flex', flexWrap: 'wrap', gap: '20px 48px', alignItems: 'center', justifyContent: 'space-between', paddingTop: '64px', paddingBottom: '64px' }}>
           <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '28px', letterSpacing: '-0.015em' }}>Studying for a different exam?</div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 28px' }}>

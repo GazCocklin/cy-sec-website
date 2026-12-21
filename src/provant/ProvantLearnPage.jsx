@@ -126,7 +126,7 @@ export default function ProvantLearnPage() {
 ))}
 </div>
 </div></section>
-<section id="engine" style={{"background": "#F1F5F9"}}><div style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "0 40px", "boxSizing": "border-box", "paddingTop": "88px", "paddingBottom": "88px"}}>
+<section className="pb pb-tf" id="engine" style={{"background": "#F1F5F9"}}><div style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "0 40px", "boxSizing": "border-box", "paddingTop": "88px", "paddingBottom": "88px"}}>
 <h2 style={{"margin": "0", "fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "900", "letterSpacing": "-0.025em", "lineHeight": "1.02", "fontSize": "clamp(40px, 5.6vw, 76px)", "maxWidth": "860px"}}>One exam engine. Two ways to use it.</h2>
 <p style={{"margin": "0", "padding": "22px 0 52px", "color": "#33425C", "maxWidth": "640px"}}>Practise at your own pace in Study Mode, then prove your readiness in Exam Mode. One purchase covers both.</p>
 <div style={{"display": "flex", "flexWrap": "wrap", "gap": "48px 56px", "alignItems": "flex-start"}}>
@@ -165,7 +165,7 @@ export default function ProvantLearnPage() {
 </div>
 <NextUpChip /></div>
 </div></section>
-<section id="pricing" style={{"background": "#F1F5F9"}}><div style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "0 40px", "boxSizing": "border-box", "paddingTop": "88px", "paddingBottom": "96px"}}>
+<section className="pb pb-tf" id="pricing" style={{"background": "#F1F5F9"}}><div style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "0 40px", "boxSizing": "border-box", "paddingTop": "88px", "paddingBottom": "96px"}}>
 <h2 style={{"margin": "0", "fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "900", "letterSpacing": "-0.025em", "lineHeight": "1.02", "fontSize": "clamp(40px, 5.6vw, 76px)", "paddingBottom": "44px"}}>Security+ pricing</h2>
 <div style={{"display": "flex", "flexWrap": "wrap", "gap": "40px 56px", "alignItems": "stretch"}}>
 <div style={{"flex": "1.3 1 420px", "minWidth": "0", "borderBottom": "1px solid #C5D0DE"}}>

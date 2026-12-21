@@ -118,7 +118,7 @@ export default function ProvantConsultancyPage() {
 </div>
 </section>
 
-<section id="vciso" style={{"background": "#F1F5F9"}}><div style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "0 40px", "boxSizing": "border-box", "paddingTop": "88px", "paddingBottom": "88px"}}>
+<section className="pb pb-tf" id="vciso" style={{"background": "#F1F5F9"}}><div style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "0 40px", "boxSizing": "border-box", "paddingTop": "88px", "paddingBottom": "88px"}}>
 <div style={{"display": "flex", "flexWrap": "wrap", "gap": "44px 64px", "alignItems": "center"}}>
 <div style={{"flex": "1 1 400px", "minWidth": "0", "display": "flex", "flexDirection": "column", "gap": "20px", "alignItems": "flex-start"}}>
 <div style={{"color": "#0E7490", "fontWeight": "700", "fontSize": "16px"}}>Ongoing leadership</div>
@@ -178,7 +178,7 @@ export default function ProvantConsultancyPage() {
 </div>
 </div></section>
 
-<section id="about" style={{"background": "#F1F5F9"}}><div style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "0 40px", "boxSizing": "border-box", "display": "flex", "flexWrap": "wrap", "gap": "28px 64px", "alignItems": "center", "paddingTop": "80px", "paddingBottom": "80px"}}>
+<section className="pb pb-tf" id="about" style={{"background": "#F1F5F9"}}><div style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "0 40px", "boxSizing": "border-box", "display": "flex", "flexWrap": "wrap", "gap": "28px 64px", "alignItems": "center", "paddingTop": "80px", "paddingBottom": "80px"}}>
 <h2 style={{"margin": "0", "fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "900", "letterSpacing": "-0.025em", "lineHeight": "1.02", "fontSize": "clamp(34px, 4.2vw, 54px)", "flex": "1 1 380px", "minWidth": "0"}}>Led by someone who still does the job.</h2>
 <p style={{"margin": "0", "color": "#33425C", "flex": "1 1 380px", "minWidth": "0", "maxWidth": "520px"}}>The work is done by a working head of security with 18 years in the field, from RAF systems architecture and MOD and NATO roles to commercial consulting. CISSP-ISSAP, CISM, CRISC, CGEIT, CCSP and AAISM.</p>
 </div></section>

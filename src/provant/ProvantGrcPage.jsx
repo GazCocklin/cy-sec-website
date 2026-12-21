@@ -29,7 +29,7 @@ export default function ProvantGrcPage() {
 <GrcHero />
 </section>
 <GrcDoes />
-<section id="frameworks" style={{"background": "#F1F5F9"}}><div style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "0 40px", "boxSizing": "border-box", "paddingTop": "96px", "paddingBottom": "96px"}}>
+<section className="pb pb-tf" id="frameworks" style={{"background": "#F1F5F9"}}><div style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "0 40px", "boxSizing": "border-box", "paddingTop": "96px", "paddingBottom": "96px"}}>
 <h2 style={{"margin": "0", "fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "900", "letterSpacing": "-0.025em", "lineHeight": "1.02", "fontSize": "clamp(40px, 5.6vw, 76px)", "maxWidth": "860px"}}>Asked once. Counted everywhere.</h2>
 <p style={{"margin": "0", "padding": "22px 0 52px", "color": "#33425C", "maxWidth": "640px"}}>One library of 30 to 40 questions, in our own words, sits under every framework your customers name. A new framework is a mapping switched on, not a new set of questions.</p>
 <div style={{"display": "flex", "flexWrap": "wrap", "gap": "28px 0", "alignItems": "center"}}>

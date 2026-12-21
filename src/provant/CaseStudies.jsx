@@ -6,6 +6,13 @@
 // that identifies the organisation, and no results or figures unless he supplies
 // them. A defence-sector entry was left out on purpose pending clearance.
 //
+// 21 Dec 2026: Gaz supplied the NIS2 (food manufacturing), biopharmaceutical and
+// aviation entries. Sector only, no dates (he said the dates in his notes were
+// wrong; all three were completed in 2026). For the last two his notes describe a
+// completed discovery or assessment and a 12-month retainer that was PROPOSED, so
+// the copy describes the completed work and the plan it produced. Do not say a
+// retainer is running unless Gaz confirms it.
+//
 // The diagrams show the method of each piece of work, not its findings. They hold
 // no client data, and the section says they are illustrative. Do not turn them
 // into charts with numbers unless Gaz supplies real figures.
@@ -18,6 +25,9 @@
 //   government.jpg       photo-1594025598468-f2ac06104cb6  Darryl Low
 //   private-equity.jpg   photo-1431540015161-0bf868a2d407  Benjamin Child
 //   threat-modelling.jpg photo-1544197150-b99a580bb7a8     Jordan Harrison
+//   food-manufacturing.jpg photo-1645026362029-fa8a3a9dba21 Sina Reinartz
+//   life-sciences.jpg    photo-1766297247072-93fd815afef3  Chidera Faustina Okeke
+//   aviation.jpg         photo-1684778014130-92eac779d4a1  Niklas Jonasson
 import React from 'react';
 import { DISPLAY, WRAP, H2, Tick, TICK } from './parts';
 import './provant.css';
@@ -109,6 +119,81 @@ function CafVisual() {
   );
 }
 
+// 5. NIS2: three obligation areas reviewed, one gap analysis, a roadmap in priority order.
+function Nis2Visual() {
+  const areas = ['Governance', 'Risk management', 'Incident reporting'];
+  return (
+    <svg viewBox="0 0 400 200" role="img" aria-label="Diagram: NIS2 obligations on governance, risk management and incident reporting feed one gap analysis, which becomes a remediation roadmap in priority order">
+      {areas.map((a, i) => (
+        <g key={a}>
+          <g className="cv-rise" style={{ '--d': `${i * 0.14}s` }}>
+            <rect x="14" y={34 + i * 48} width="136" height="34" rx="8" fill="#071225" stroke="#2B3D5C" />
+            <text x="82" y={55 + i * 48} textAnchor="middle" style={{ ...HEAD, fontSize: 12 }}>{a}</text>
+          </g>
+          <line className="cv-draw" style={{ '--d': `${0.45 + i * 0.12}s` }} x1="150" y1={51 + i * 48} x2="204" y2="99" stroke="#8FA1BD" strokeWidth="1.5" pathLength="1" />
+        </g>
+      ))}
+      <g className="cv-rise" style={{ '--d': '.8s' }}>
+        <circle cx="222" cy="99" r="20" fill="#071225" stroke="#35C3DE" strokeWidth="2" />
+        <text x="222" y="103" textAnchor="middle" style={{ ...HEAD, fontSize: 11 }}>Gaps</text>
+      </g>
+      <line className="cv-draw" style={{ '--d': '1s' }} x1="242" y1="99" x2="270" y2="99" stroke="#35C3DE" strokeWidth="2" pathLength="1" />
+      {[112, 84, 56].map((w, i) => (
+        <g key={w}>
+          <rect className="cv-fill" style={{ '--d': `${1.15 + i * 0.16}s` }} x="272" y={60 + i * 30} width={w} height="18" rx="4" />
+          <text x="282" y={73 + i * 30} style={{ ...HEAD, fontSize: 11, fill: '#071225' }}>{i + 1}</text>
+        </g>
+      ))}
+      <text x="272" y="44" style={TXT}>Roadmap, by priority</text>
+    </svg>
+  );
+}
+
+// 6. Discovery: three open questions settled into one twelve-month plan.
+function PlanVisual() {
+  const inputs = [[70, 'Maturity', 'assessment'], [200, 'ISO 27001', 'certify or align'], [330, 'Operating', 'model']];
+  return (
+    <svg viewBox="0 0 400 200" role="img" aria-label="Diagram: a maturity assessment, the ISO 27001 direction and the operating model settled into one twelve-month security plan">
+      {inputs.map(([x, a, b], i) => (
+        <g key={a}>
+          <g className="cv-rise" style={{ '--d': `${i * 0.14}s` }}>
+            <rect x={x - 56} y="20" width="112" height="44" rx="8" fill="#071225" stroke="#2B3D5C" />
+            <text x={x} y="39" textAnchor="middle" style={{ ...HEAD, fontSize: 12 }}>{a}</text>
+            <text x={x} y="55" textAnchor="middle" style={{ ...TXT, fontSize: 11 }}>{b}</text>
+          </g>
+          <line className="cv-draw" style={{ '--d': `${0.45 + i * 0.12}s` }} x1={x} y1="64" x2="200" y2="118" stroke="#8FA1BD" strokeWidth="1.5" pathLength="1" />
+        </g>
+      ))}
+      {Array.from({ length: 12 }).map((_, i) => <rect key={i} className="cv-fill" style={{ '--d': `${0.9 + i * 0.07}s` }} x={32 + i * 28.4} y="124" width="24" height="22" rx="4" />)}
+      <text x="32" y="170" style={TXT}>Month 1</text>
+      <text x="368" y="170" textAnchor="end" style={TXT}>Month 12</text>
+      <text x="200" y="186" textAnchor="middle" style={{ ...HEAD, fontSize: 12 }}>One agreed security plan</text>
+    </svg>
+  );
+}
+
+// 7. NIST CSF 2.0: Govern in the middle, the other five functions around it.
+function CsfVisual() {
+  const fns = ['Identify', 'Protect', 'Detect', 'Respond', 'Recover'];
+  const pos = fns.map((_, i) => { const a = (-90 + i * 72) * Math.PI / 180; return [200 + 138 * Math.cos(a), 102 + 70 * Math.sin(a)]; });
+  return (
+    <svg viewBox="0 0 400 200" role="img" aria-label="Diagram: the six functions of NIST CSF 2.0, with Govern at the centre and Identify, Protect, Detect, Respond and Recover around it">
+      <ellipse className="cv-draw" style={{ '--d': '.2s', '--t': '1.4s' }} cx="200" cy="102" rx="138" ry="70" fill="none" stroke="#2B3D5C" strokeWidth="1.5" pathLength="1" />
+      {pos.map(([x, y], i) => <line key={i} className="cv-draw" style={{ '--d': `${0.5 + i * 0.1}s` }} x1="200" y1="102" x2={x} y2={y} stroke="#8FA1BD" strokeWidth="1" strokeDasharray="3 4" pathLength="1" />)}
+      {pos.map(([x, y], i) => (
+        <g key={fns[i]} className="cv-rise" style={{ '--d': `${0.6 + i * 0.12}s` }}>
+          <rect x={x - 38} y={y - 13} width="76" height="26" rx="13" fill="#071225" stroke="#8FA1BD" />
+          <text x={x} y={y + 4} textAnchor="middle" style={{ ...HEAD, fontSize: 12 }}>{fns[i]}</text>
+        </g>
+      ))}
+      <g className="cv-pop" style={{ '--d': '.3s' }}>
+        <circle cx="200" cy="102" r="30" fill="#35C3DE" />
+        <text x="200" y="106" textAnchor="middle" style={{ ...HEAD, fontSize: 12, fill: '#071225' }}>Govern</text>
+      </g>
+    </svg>
+  );
+}
+
 const CASES = [
   {
     sector: 'Professional sport', Visual: ArchVisual, photo: 'sport',
@@ -125,11 +210,32 @@ const CASES = [
     tags: ['NCSC CAF', 'Public sector'],
   },
   {
+    sector: 'Food manufacturing', Visual: Nis2Visual, photo: 'food-manufacturing',
+    title: 'NIS2 readiness for a multi-site food manufacturer',
+    problem: 'A food manufacturing group with sites in the UK and the EU needed to know how far it was from meeting NIS2.',
+    done: 'A readiness assessment against the NIS2 obligations on governance, risk management and incident reporting, led by one of our consultants. It built on an earlier technical controls assessment and written responses from senior stakeholders, and produced a gap analysis and a prioritised remediation roadmap.',
+    tags: ['NIS2', 'Gap analysis', 'UK and EU'],
+  },
+  {
     sector: 'Private equity', Visual: ProgrammeVisual, photo: 'private-equity',
     title: 'One security standard across a private equity portfolio',
     problem: 'A private equity firm wanted to know how security compared across the twenty companies in its portfolio. With several consultants assessing them, the scores had to be comparable company to company and year on year.',
     done: 'Security maturity assessments of all twenty, scheduled and run to a single scoring standard. Two consultants looking at the same evidence reach the same score, so the firm can read its whole portfolio on one scale.',
     tags: ['Maturity assessment', 'Private equity', '20 portfolio companies'],
+  },
+  {
+    sector: 'Biopharmaceutical', Visual: PlanVisual, photo: 'life-sciences',
+    title: 'A maturity assessment turned into an agreed 12-month plan',
+    problem: 'A biopharmaceutical company had an independent maturity assessment and needed to decide what to do with it: which priorities were right, whether to certify to ISO 27001 or align with it, and who would own what.',
+    done: 'A discovery phase led by a virtual CISO with a GRC advisor in support. It validated the priorities and settled the ISO 27001 direction, the operating model and responsibilities in one 12-month security plan.',
+    tags: ['Virtual CISO', 'ISO 27001', 'Life sciences'],
+  },
+  {
+    sector: 'Aviation advisory', Visual: CsfVisual, photo: 'aviation',
+    title: 'From a NIST CSF 2.0 assessment to a governance programme',
+    problem: 'An aviation consultancy and advisory firm needed its security assessed against NIST CSF 2.0, and a plan for what came next.',
+    done: 'A NIST CSF 2.0 assessment led by one of our consultants, followed by a 12-month governance programme under a named security lead: the improvement plan, risk appetite, policy, supplier assurance, incident response planning, leadership reporting and Cyber Essentials Plus readiness.',
+    tags: ['Virtual CISO', 'NIST CSF 2.0', 'Cyber Essentials Plus'],
   },
   {
     sector: 'Threat modelling', Visual: PathVisual, photo: 'threat-modelling',

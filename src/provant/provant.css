@@ -383,3 +383,11 @@
   .si-card{padding:28px 22px}
 }
 @media (prefers-reduced-motion:reduce){.si-big,.si-pitch > *,.si-mark,.si-out,.si-card{animation:none}}
+
+/* Case studies: with an odd number of cards the last one runs full width, photo and diagram beside the text */
+@media (min-width:821px){
+  .cases > .case:last-child:nth-child(odd){grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:210px auto 1fr;background:#FFFFFF}
+  .cases > .case:last-child:nth-child(odd) .case-photo{grid-column:1;grid-row:1}
+  .cases > .case:last-child:nth-child(odd) .case-vis{grid-column:1;grid-row:2;margin-bottom:24px}
+  .cases > .case:last-child:nth-child(odd) .case-body{grid-column:2;grid-row:1 / -1}
+}

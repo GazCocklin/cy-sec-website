@@ -29,7 +29,7 @@
 //   food-manufacturing.jpg photo-1645026362029-fa8a3a9dba21 Sina Reinartz
 //   life-sciences.jpg    photo-1766297247072-93fd815afef3  Chidera Faustina Okeke
 //   aviation.jpg         photo-1684778014130-92eac779d4a1  Niklas Jonasson
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { DISPLAY, WRAP, H2, Tick, TICK } from './parts';
 import './provant.css';
 
@@ -195,34 +195,15 @@ function CsfVisual() {
   );
 }
 
+// Order: the three with a delivered programme or scale first, because only the
+// first two or three are on screen before the reader moves the row (Gaz, 21 Dec 2026).
 const CASES = [
   {
-    sector: 'Professional sport', Visual: ArchVisual, photo: 'sport',
-    title: 'Security architecture review of a data-sharing platform',
-    problem: 'A professional sports club was sharing internal data through a cloud-hosted platform and wanted an independent view of how well it was protected.',
-    done: 'A security architecture review of the platform, carried out by one of our consultants.',
-    tags: ['Architecture review', 'Cloud platform'],
-  },
-  {
-    sector: "Arm's-length government body", Visual: CafVisual, photo: 'government',
-    title: 'Assessment against the NCSC Cyber Assessment Framework',
-    problem: "An arm's-length government body needed its security assessed against the NCSC Cyber Assessment Framework.",
-    done: "A CAF assessment across the framework's four objectives and fourteen principles, led by one of our consultants.",
-    tags: ['NCSC CAF', 'Public sector'],
-  },
-  {
-    sector: 'Food manufacturing', Visual: Nis2Visual, photo: 'food-manufacturing',
-    title: 'NIS2 readiness for a multi-site food manufacturer',
-    problem: 'A food manufacturing group with sites in the UK and the EU needed to know how far it was from meeting NIS2.',
-    done: 'A readiness assessment against the NIS2 obligations on governance, risk management and incident reporting, led by one of our consultants. It built on an earlier technical controls assessment and written responses from senior stakeholders, and produced a gap analysis and a prioritised remediation roadmap.',
-    tags: ['NIS2', 'Gap analysis', 'UK and EU'],
-  },
-  {
-    sector: 'Private equity', Visual: ProgrammeVisual, photo: 'private-equity',
-    title: 'One security standard across a private equity portfolio',
-    problem: 'A private equity firm wanted to know how security compared across the twenty companies in its portfolio. With several consultants assessing them, the scores had to be comparable company to company and year on year.',
-    done: 'Security maturity assessments of all twenty, scheduled and run to a single scoring standard. Two consultants looking at the same evidence reach the same score, so the firm can read its whole portfolio on one scale.',
-    tags: ['Maturity assessment', 'Private equity', '20 portfolio companies'],
+    sector: 'Aviation advisory', Visual: CsfVisual, photo: 'aviation',
+    title: 'From a NIST CSF 2.0 assessment to a governance programme',
+    problem: 'An aviation consultancy and advisory firm needed its security assessed against NIST CSF 2.0, and someone to lead what came next.',
+    done: 'A NIST CSF 2.0 assessment led by one of our consultants, who then served for 12 months as the firm\'s virtual CISO and named security lead. The retainer delivered the improvement plan, risk appetite, policy, supplier assurance, incident response planning, leadership reporting and Cyber Essentials Plus readiness.',
+    tags: ['Virtual CISO', 'NIST CSF 2.0', 'Cyber Essentials Plus'],
   },
   {
     sector: 'Biopharmaceutical', Visual: PlanVisual, photo: 'life-sciences',
@@ -232,11 +213,32 @@ const CASES = [
     tags: ['Virtual CISO', 'ISO 27001', 'Life sciences'],
   },
   {
-    sector: 'Aviation advisory', Visual: CsfVisual, photo: 'aviation',
-    title: 'From a NIST CSF 2.0 assessment to a governance programme',
-    problem: 'An aviation consultancy and advisory firm needed its security assessed against NIST CSF 2.0, and someone to lead what came next.',
-    done: 'A NIST CSF 2.0 assessment led by one of our consultants, who then served for 12 months as the firm\'s virtual CISO and named security lead. The retainer delivered the improvement plan, risk appetite, policy, supplier assurance, incident response planning, leadership reporting and Cyber Essentials Plus readiness.',
-    tags: ['Virtual CISO', 'NIST CSF 2.0', 'Cyber Essentials Plus'],
+    sector: 'Private equity', Visual: ProgrammeVisual, photo: 'private-equity',
+    title: 'One security standard across a private equity portfolio',
+    problem: 'A private equity firm wanted to know how security compared across the twenty companies in its portfolio. With several consultants assessing them, the scores had to be comparable company to company and year on year.',
+    done: 'Security maturity assessments of all twenty, scheduled and run to a single scoring standard. Two consultants looking at the same evidence reach the same score, so the firm can read its whole portfolio on one scale.',
+    tags: ['Maturity assessment', 'Private equity', '20 portfolio companies'],
+  },
+  {
+    sector: 'Food manufacturing', Visual: Nis2Visual, photo: 'food-manufacturing',
+    title: 'NIS2 readiness for a multi-site food manufacturer',
+    problem: 'A food manufacturing group with sites in the UK and the EU needed to know how far it was from meeting NIS2.',
+    done: 'A readiness assessment against the NIS2 obligations on governance, risk management and incident reporting, led by one of our consultants. It built on an earlier technical controls assessment and written responses from senior stakeholders, and produced a gap analysis and a prioritised remediation roadmap.',
+    tags: ['NIS2', 'Gap analysis', 'UK and EU'],
+  },
+  {
+    sector: "Arm's-length government body", Visual: CafVisual, photo: 'government',
+    title: 'Assessment against the NCSC Cyber Assessment Framework',
+    problem: "An arm's-length government body needed its security assessed against the NCSC Cyber Assessment Framework.",
+    done: "A CAF assessment across the framework's four objectives and fourteen principles, led by one of our consultants.",
+    tags: ['NCSC CAF', 'Public sector'],
+  },
+  {
+    sector: 'Professional sport', Visual: ArchVisual, photo: 'sport',
+    title: 'Security architecture review of a data-sharing platform',
+    problem: 'A professional sports club was sharing internal data through a cloud-hosted platform and wanted an independent view of how well it was protected.',
+    done: 'A security architecture review of the platform, carried out by one of our consultants.',
+    tags: ['Architecture review', 'Cloud platform'],
   },
   {
     sector: 'Threat modelling', Visual: PathVisual, photo: 'threat-modelling',
@@ -249,42 +251,88 @@ const CASES = [
 
 const LABEL = { fontSize: '13px', fontWeight: 700, color: '#0E7490', paddingBottom: '4px' };
 
+// One row the reader moves: swipe, arrow buttons or keyboard. It never moves on its
+// own (each card takes time to read). Every card is in the page from the start, so
+// nothing depends on the row being moved for the text to exist.
 export default function CaseStudies() {
+  const row = useRef(null);
+  const [at, setAt] = useState(0);
+  const [end, setEnd] = useState(false);
+
+  useEffect(() => {
+    const el = row.current;
+    if (!el) return undefined;
+    const cards = Array.from(el.querySelectorAll('.case'));
+    // A card's photo settles and its diagram draws when the card comes on screen.
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let io = null;
+    if (still || !('IntersectionObserver' in window)) cards.forEach((c) => c.classList.add('case-on'));
+    else {
+      io = new IntersectionObserver((entries) => entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add('case-on'); io.unobserve(en.target); }
+      // No share-of-the-card threshold: a card taller than the screen would never reach it.
+      // The right-hand inset keeps the card that is only peeking in from drawing early.
+      }), { threshold: 0, rootMargin: '0px -22% 0px 0px' });
+      cards.forEach((c) => io.observe(c));
+    }
+    const onScroll = () => {
+      const left = el.scrollLeft + parseFloat(getComputedStyle(el).scrollPaddingLeft || 0);
+      let best = 0;
+      cards.forEach((c, i) => { if (Math.abs(c.offsetLeft - left) < Math.abs(cards[best].offsetLeft - left)) best = i; });
+      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+      setAt(atEnd ? cards.length - 1 : best); setEnd(atEnd);
+    };
+    el.addEventListener('scroll', onScroll, { passive: true });
+    return () => { el.removeEventListener('scroll', onScroll); if (io) io.disconnect(); };
+  }, []);
+
+  const step = (dir) => {
+    const el = row.current;
+    const card = el && el.querySelector('.case');
+    if (!card) return;
+    el.scrollBy({ left: dir * (card.offsetWidth + 28), behavior: 'smooth' });
+  };
+
   return (
     <section id="case-studies" style={{ background: '#F1F5F9' }}>
-      <div style={{ ...WRAP, paddingTop: '88px', paddingBottom: '96px' }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px 64px', alignItems: 'flex-end', justifyContent: 'space-between', paddingBottom: '44px' }}>
+      <div style={{ ...WRAP, paddingTop: '68px', paddingBottom: '28px' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px 64px', alignItems: 'flex-end', justifyContent: 'space-between' }}>
           <h2 style={{ ...H2, fontSize: 'clamp(40px, 5.6vw, 76px)', flex: '1 1 420px', minWidth: 0 }}>Consultant case studies.</h2>
-          <p style={{ margin: 0, flex: '1 1 320px', minWidth: 0, maxWidth: '460px', color: '#33425C' }}>Work our consultants have led for other organisations. Names and identifying detail are withheld. The photographs are stock images and the diagrams are illustrative.</p>
+          <div style={{ flex: '1 1 320px', minWidth: 0, maxWidth: '460px' }}>
+            <p style={{ margin: 0, color: '#33425C' }}>Work our consultants have led for other organisations. Names and identifying detail are withheld. The photographs are stock images and the diagrams are illustrative.</p>
+            <div className="crow-ctl">
+              <button type="button" onClick={() => step(-1)} disabled={at === 0} aria-label="Previous case study"><svg aria-hidden="true" viewBox="0 0 20 12" width="20" height="12"><path d="M20 6H3M8 1 3 6l5 5" fill="none" stroke="currentColor" strokeWidth="2" /></svg></button>
+              <button type="button" onClick={() => step(1)} disabled={end} aria-label="Next case study"><svg aria-hidden="true" viewBox="0 0 20 12" width="20" height="12"><path d="M0 6h17M12 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" /></svg></button>
+              <span aria-live="polite"><b>{at + 1}</b> of {CASES.length}</span>
+            </div>
+          </div>
         </div>
-        <div className="sq cases">
-          {CASES.map((c, i) => (
-            <article key={c.title} className="case">
-              <div className="case-photo"><img src={`/provant/cases/${c.photo}.jpg`} alt="" width="1280" height="480" loading="lazy" decoding="async" /></div>
-              <div className="case-vis"><c.Visual /></div>
-              <div className="case-body">
-                <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '12px' }}>
-                  <div style={{ fontWeight: 700, fontSize: '15px', color: '#0E7490' }}>{c.sector}</div>
-                  <div aria-hidden="true" style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: '15px', color: '#8FA1BD', fontVariantNumeric: 'tabular-nums' }}>0{i + 1}</div>
-                </div>
-                <h3 style={{ margin: '12px 0 20px', fontFamily: DISPLAY, fontWeight: 800, fontSize: '26px', lineHeight: 1.14, letterSpacing: '-0.02em' }}>{c.title}</h3>
-                <div className="case-cols">
-                  <div style={{ borderTop: '1px solid #C5D0DE', padding: '14px 0' }}>
-                    <div style={LABEL}>The problem</div>
-                    <div style={{ color: '#33425C', fontSize: '17px' }}>{c.problem}</div>
-                  </div>
-                  <div style={{ borderTop: '1px solid #C5D0DE', padding: '14px 0' }}>
-                    <div style={LABEL}>What was done</div>
-                    <div style={{ color: '#33425C', fontSize: '17px' }}>{c.done}</div>
-                  </div>
-                </div>
-                <ul style={{ listStyle: 'none', margin: 'auto 0 0', padding: '8px 0 0', display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                  {c.tags.map((t) => <li key={t} style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', background: '#0B1D3A', color: '#FFFFFF', borderRadius: '6px', padding: '5px 10px', fontSize: '14px', fontWeight: 700 }}><Tick h={10} color="#35C3DE" />{t}</li>)}
-                </ul>
+      </div>
+      <div ref={row} className="crow" tabIndex={0} role="region" aria-label="Case studies. Use the arrow keys to move along the row.">
+        {CASES.map((c, i) => (
+          <article key={c.title} className="case" aria-label={`${i + 1} of ${CASES.length}: ${c.title}`}>
+            <div className="case-photo"><img src={`/provant/cases/${c.photo}.jpg`} alt="" width="1280" height="480" loading="lazy" decoding="async" /></div>
+            <div className="case-vis"><c.Visual /></div>
+            <div className="case-body">
+              <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '12px' }}>
+                <div style={{ fontWeight: 700, fontSize: '15px', color: '#0E7490' }}>{c.sector}</div>
+                <div aria-hidden="true" style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: '15px', color: '#8FA1BD', fontVariantNumeric: 'tabular-nums' }}>0{i + 1}</div>
               </div>
-            </article>
-          ))}
-        </div>
+              <h3 style={{ margin: '12px 0 20px', fontFamily: DISPLAY, fontWeight: 800, fontSize: '26px', lineHeight: 1.14, letterSpacing: '-0.02em' }}>{c.title}</h3>
+              <div style={{ borderTop: '1px solid #C5D0DE', padding: '14px 0' }}>
+                <div style={LABEL}>The problem</div>
+                <div style={{ color: '#33425C', fontSize: '17px' }}>{c.problem}</div>
+              </div>
+              <div style={{ borderTop: '1px solid #C5D0DE', padding: '14px 0' }}>
+                <div style={LABEL}>What was done</div>
+                <div style={{ color: '#33425C', fontSize: '17px' }}>{c.done}</div>
+              </div>
+              <ul style={{ listStyle: 'none', margin: 'auto 0 0', padding: '8px 0 0', display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                {c.tags.map((t) => <li key={t} style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', background: '#0B1D3A', color: '#FFFFFF', borderRadius: '6px', padding: '5px 10px', fontSize: '14px', fontWeight: 700 }}><Tick h={10} color="#35C3DE" />{t}</li>)}
+              </ul>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

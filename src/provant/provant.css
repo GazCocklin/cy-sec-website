@@ -249,7 +249,7 @@
 .case{background:#FFFFFF;border-radius:10px;box-shadow:0 30px 60px -34px rgba(11,29,58,.45);display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box}
 .case-photo{height:210px;overflow:hidden;background:#0B1D3A}
 .case-photo img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
-.sq-on .case-photo img{transform:scale(1)}
+.sq-on .case-photo img,.case-on .case-photo img{transform:scale(1)}
 .case-vis{background:#0B1D3A;padding:10px 18px;margin:-72px 24px 0;border-radius:10px;position:relative;box-shadow:0 26px 44px -26px rgba(7,18,37,.75)}
 .case-vis svg{display:block;width:100%;height:auto;max-height:230px}
 .case-body{padding:26px 28px 26px;display:flex;flex-direction:column;flex:1 1 auto}
@@ -261,10 +261,10 @@
 .cv-pop{opacity:0;transition:opacity .35s;transition-delay:var(--d,0s)}
 .cv-draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset var(--t,.5s) cubic-bezier(.4,0,.2,1);transition-delay:var(--d,0s)}
 .cv-fill{fill:#16305A;transition:fill .35s;transition-delay:var(--d,0s)}
-.sq-on .cv-rise{opacity:1;transform:none}
-.sq-on .cv-pop{opacity:1}
-.sq-on .cv-draw{stroke-dashoffset:0}
-.sq-on .cv-fill{fill:#35C3DE}
+.sq-on .cv-rise,.case-on .cv-rise{opacity:1;transform:none}
+.sq-on .cv-pop,.case-on .cv-pop{opacity:1}
+.sq-on .cv-draw,.case-on .cv-draw{stroke-dashoffset:0}
+.sq-on .cv-fill,.case-on .cv-fill{fill:#35C3DE}
 @media (prefers-reduced-motion:reduce){.cv-rise,.cv-pop{opacity:1;transform:none;transition:none}.cv-draw{stroke-dashoffset:0;transition:none}.cv-fill{fill:#35C3DE;transition:none}}
 /* Assessment types */
 /* Section photographs: a tinted stock image that settles as it scrolls in, with the content overlapping it */
@@ -384,12 +384,24 @@
 }
 @media (prefers-reduced-motion:reduce){.si-big,.si-pitch > *,.si-mark,.si-out,.si-card{animation:none}}
 
-/* Case studies: with an odd number of cards the last one runs full width, photo and diagram beside the text */
-@media (min-width:821px){
-  .cases > .case:last-child:nth-child(odd){grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:210px auto 1fr;background:#FFFFFF}
-  .cases > .case:last-child:nth-child(odd) .case-photo{grid-column:1;grid-row:1}
-  .cases > .case:last-child:nth-child(odd) .case-vis{grid-column:1;grid-row:2;margin-bottom:24px}
-  .cases > .case:last-child:nth-child(odd) .case-body{grid-column:2;grid-row:1 / -1}
+/* Case studies: one row the reader moves. Starts level with the page content and runs off the right edge. */
+.crow{--pad:max(40px,calc((100vw - 1200px) / 2 + 40px));display:flex;gap:28px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);padding:12px var(--pad) 60px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.crow::-webkit-scrollbar{display:none}
+.crow:focus-visible{outline:2px solid #0891B2;outline-offset:-2px}
+.crow > .case{flex:0 0 min(540px,84vw);scroll-snap-align:start}
+.crow-ctl{display:flex;align-items:center;gap:10px;padding-top:22px}
+.crow-ctl button{width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #0B1D3A;border-radius:8px;background:transparent;color:#0B1D3A;cursor:pointer;transition:background-color .2s,color .2s}
+.crow-ctl button:hover:not(:disabled){background:#0B1D3A;color:#FFFFFF}
+.crow-ctl button:disabled{border-color:#C5D0DE;color:#8FA1BD;cursor:default}
+.crow-ctl span{padding-left:8px;font-size:16px;color:#33425C;font-variant-numeric:tabular-nums}
+.crow-ctl b{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:900;color:#0B1D3A}
+@media (max-width:640px){.crow{--pad:16px;gap:16px;padding-bottom:56px}}
+/* On wide screens each card lies on its side: photo and diagram left, words right. Keeps the row under one screen. */
+@media (min-width:1000px){
+  .crow > .case{flex-basis:min(980px,calc(100vw - var(--pad) - 150px));display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-rows:minmax(0,1fr)}
+  .crow > .case .case-photo{grid-column:1;grid-row:1;height:auto;min-height:100%}
+  .crow > .case .case-vis{grid-column:1;grid-row:1;align-self:end;margin:0 22px 22px}
+  .crow > .case .case-body{grid-column:2;grid-row:1;padding:30px 34px 28px}
 }
 
 /* Virtual CISO levels (Consultancy): two cards, no prices. The chosen level drives the coverage card above. */
@@ -500,3 +512,4 @@
 .pb-tf::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52'%3E%3Cpath transform='translate(16 38) scale(.03)' fill='%23DFE7F0' d='M224 0 -2 -529H174L305 -205L522.12 -742H699L382 0Z'/%3E%3C/svg%3E");background-size:52px 52px;-webkit-mask-image:linear-gradient(to left,#000 0%,transparent 58%);mask-image:linear-gradient(to left,#000 0%,transparent 58%)}
 .pb-tf-l::before{-webkit-mask-image:linear-gradient(to right,#000 0%,transparent 58%);mask-image:linear-gradient(to right,#000 0%,transparent 58%)}
 @media (max-width:640px){.hv-board{padding-bottom:56px !important}}
+@media (prefers-reduced-motion:reduce){.crow{scroll-behavior:auto}}

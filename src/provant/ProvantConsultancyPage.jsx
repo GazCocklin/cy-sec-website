@@ -10,25 +10,15 @@ import CaseStudies from './CaseStudies';
 import './provant.css';
 
 // Virtual CISO levels. No prices on the page: retainers are scoped and priced on enquiry.
-// Draft wording (21-Dec-2026) for Gaz to edit.
+// Two levels by Gaz's decision of 21-Dec-2026 (a half-day advisory level was dropped). Wording is a draft for Gaz to edit.
+// cover and detail follow the order of `labels` in the component; cal marks days in a four-week working month (0 = first Monday).
 const TIERS = [
-  {
-    name: 'Advisory',
-    typ: 'Typically half a day a month',
-    days: 0.5,
-    cover: ['adv', 'adv', 'adv', 'adv', 'no', 'adv'],
-    line: 'A senior security adviser on call. You keep running the programme; we keep it honest.',
-    items: [
-      'A monthly working session with a named adviser',
-      'Customer questionnaires and board questions reviewed',
-      'A second opinion on decisions as they come up',
-    ],
-  },
   {
     name: 'Lead',
     typ: 'Typically two days a month',
-    days: 2,
+    cal: { on: [2, 12], maybe: [] },
     cover: ['own', 'own', 'own', 'own', 'adv', 'own'],
+    detail: ['Roadmap owned and kept current', 'Risk register owned', 'Policies written and maintained', 'Plan in place and rehearsed', 'Advises your team', 'A quarterly report to your board'],
     line: 'Your security programme, owned. One person accountable for where it is going.',
     items: [
       'Security roadmap and risk register, owned and kept current',
@@ -40,8 +30,9 @@ const TIERS = [
   {
     name: 'Embedded',
     typ: 'Typically three to four days a month',
-    days: 3.5,
+    cal: { on: [2, 7, 12], maybe: [17] },
     cover: ['own', 'own', 'own', 'own', 'own', 'own'],
+    detail: ['Roadmap owned and kept current', 'Risk register owned', 'Runs certification and regulatory programmes', 'Plan in place and rehearsed', 'Leads your team and suppliers', 'Attends your board and risk committee'],
     line: 'Part of your leadership team, in the room when the decisions are made.',
     items: [
       'Everything in Lead',
@@ -50,6 +41,15 @@ const TIERS = [
       'Runs certification and regulatory programmes: ISO 27001, Cyber Essentials Plus, DORA, NIS2',
     ],
   },
+];
+
+// How a retainer starts: shown as a timeline under the levels.
+const START = [
+  { k: 'a', label: 'Assessment', short: 'Assessment' },
+  { k: 'm', label: 'Month 1', short: '1' },
+  { k: 'm', label: 'Month 2', short: '2' },
+  { k: 'm', label: 'Month 3', short: '3' },
+  { k: 'o', label: 'Ongoing', short: 'Ongoing' },
 ];
 
 // Markup follows the approved design canvas (Provant brand directions).
@@ -93,11 +93,11 @@ export default function ProvantConsultancyPage() {
   const labels = ['Security strategy and roadmap', 'Risk assessment and management', 'Compliance and governance', 'Incident response planning', 'Security team leadership', 'Board-level reporting'];
   const gbp = (v, e) => Math.round(v * e).toLocaleString('en-GB');
   // Level shown in the coverage card (index into TIERS). Rows reveal one by one on first view (st.n), then follow the chosen level.
-  const [lvl, setLvl] = useState(1);
+  const [lvl, setLvl] = useState(0);
   const cover = TIERS[lvl].cover;
-  const rows = labels.map((label, i) => ({ label, state: i < st.n ? cover[i] : 'wait' }));
-  const owned = cover.filter((c) => c === 'own').length;
-  const summary = owned ? `Owns ${owned} of 6` : `Advises on ${cover.filter((c) => c === 'adv').length} of 6`;
+  // more: this row's wording at this level differs from Lead's, so it is picked out.
+  const rows = labels.map((label, i) => ({ label, state: i < st.n ? cover[i] : 'wait', detail: TIERS[lvl].detail[i], more: lvl > 0 && TIERS[lvl].detail[i] !== TIERS[0].detail[i] }));
+  const summary = `Owns ${cover.filter((c) => c === 'own').length} of 6`;
   const bar = `${100 * st.e2}%`;
   const price = gbp(2500, st.e2);
   const c1 = st.c >= 1 ? '12%' : '0%';
@@ -118,7 +118,7 @@ export default function ProvantConsultancyPage() {
 <h1 style={{"margin": "0", "fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "900", "lineHeight": "0.94", "letterSpacing": "-0.045em", "fontSize": "clamp(46px, 5.7vw, 82px)", "maxWidth": "780px"}}>Someone to run security. Proof that it works.</h1>
 <p style={{"margin": "0", "fontSize": "clamp(19px, 1.7vw, 23px)", "lineHeight": "1.4", "color": "#D5DEEB", "maxWidth": "560px"}}>A virtual CISO for the ongoing job, and fixed-scope assessments that show where you stand.</p>
 <div style={{"width": "100%", "maxWidth": "820px", "borderBottom": "1px solid #2B3D5C"}}>
-<a href="#vciso" style={{"display": "flex", "flexWrap": "wrap", "alignItems": "baseline", "gap": "4px 20px", "borderTop": "1px solid #2B3D5C", "padding": "18px 0", "color": "#FFFFFF", "textDecoration": "none"}}><span style={{"flex": "0 0 96px", "color": "#35C3DE", "fontWeight": "700", "fontSize": "15px"}}>Ongoing</span><span style={{"flex": "1 1 200px", "minWidth": "0", "fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "800", "fontSize": "clamp(24px, 2.3vw, 30px)", "lineHeight": "1.1", "letterSpacing": "-0.02em"}}>Virtual CISO</span><span style={{"color": "#D5DEEB", "fontSize": "18px"}}>three levels of involvement</span></a>
+<a href="#vciso" style={{"display": "flex", "flexWrap": "wrap", "alignItems": "baseline", "gap": "4px 20px", "borderTop": "1px solid #2B3D5C", "padding": "18px 0", "color": "#FFFFFF", "textDecoration": "none"}}><span style={{"flex": "0 0 96px", "color": "#35C3DE", "fontWeight": "700", "fontSize": "15px"}}>Ongoing</span><span style={{"flex": "1 1 200px", "minWidth": "0", "fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "800", "fontSize": "clamp(24px, 2.3vw, 30px)", "lineHeight": "1.1", "letterSpacing": "-0.02em"}}>Virtual CISO</span><span style={{"color": "#D5DEEB", "fontSize": "18px"}}>two levels of involvement</span></a>
 <a href="#assessments" style={{"display": "flex", "flexWrap": "wrap", "alignItems": "baseline", "gap": "4px 20px", "borderTop": "1px solid #2B3D5C", "padding": "18px 0", "color": "#FFFFFF", "textDecoration": "none"}}><span style={{"flex": "0 0 96px", "color": "#35C3DE", "fontWeight": "700", "fontSize": "15px"}}>Fixed scope</span><span style={{"flex": "1 1 200px", "minWidth": "0", "fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "800", "fontSize": "clamp(24px, 2.3vw, 30px)", "lineHeight": "1.1", "letterSpacing": "-0.02em"}}>Assessments</span><span style={{"color": "#D5DEEB", "fontSize": "18px"}}>scoped to you</span></a>
 </div>
 </div>
@@ -143,7 +143,7 @@ export default function ProvantConsultancyPage() {
 {TIERS.map((t, i) => (<button key={t.name} type="button" aria-pressed={lvl === i} className={lvl === i ? 'on' : ''} onClick={() => setLvl(i)}>{t.name}</button>))}
 </div>
 <ul className="vl-rows">
-{rows.map((r) => (<li key={r.label} className={`vl-${r.state}`}><span className="vl-lab">{r.label}</span><span className="vl-st">{r.state === 'own' ? (<><svg aria-hidden="true" className="tk" viewBox="-2 -742 701 742"><path fill="#35C3DE" d="M224 0 -2 -529H174L305 -205L522.1203703703704 -742.0H698.9981096408318L382 0Z"></path></svg><span className="vl-sr">Owned</span></>) : r.state === 'adv' ? 'Advises' : r.state === 'no' ? 'Not included' : ''}</span></li>))}
+{rows.map((r) => (<li key={r.label} className={`vl-${r.state}${r.more ? ' vl-more' : ''}`}><span className="vl-txt"><span className="vl-lab">{r.label}</span><span className="vl-det">{r.detail}</span></span><span className="vl-st">{r.state === 'own' ? (<><svg aria-hidden="true" className="tk" viewBox="-2 -742 701 742"><path fill="#35C3DE" d="M224 0 -2 -529H174L305 -205L522.1203703703704 -742.0H698.9981096408318L382 0Z"></path></svg><span className="vl-sr">Owned</span></>) : r.state === 'adv' ? 'Advises' : ''}</span></li>))}
 </ul>
 </div>
 </div>
@@ -151,11 +151,12 @@ export default function ProvantConsultancyPage() {
 <div id="tiers" className="sq vt-grid">
 {TIERS.map((t, i) => (
 <div key={t.name} className={`vt${lvl === i ? ' vt-on' : ''}`} onMouseEnter={() => setLvl(i)} onClick={() => setLvl(i)}>
-<div className="vt-typ">{t.typ}</div>
-<h3 className="vt-name">{t.name}</h3>
-<div className="vt-month" role="img" aria-label={`${t.typ}, out of about twenty working days`}>
-<div className="vt-cells">{Array.from({ length: 20 }, (_, d) => (<span key={d} className={d + 1 <= t.days ? 'f' : d < t.days ? 'h' : ''} style={{"--d": `${d * 90}ms`}}></span>))}</div>
-<div className="vt-cap">of about 20 working days</div>
+<div className="vt-top">
+<div className="vt-id"><div className="vt-typ">{t.typ}</div><h3 className="vt-name">{t.name}</h3></div>
+<div className="vt-cal" role="img" aria-label={`${t.typ}, shown on a four-week working month`}>
+<div className="vt-dow" aria-hidden="true">{['M', 'T', 'W', 'T', 'F'].map((d, k) => (<span key={k}>{d}</span>))}</div>
+<div className="vt-days" aria-hidden="true">{Array.from({ length: 20 }, (_, d) => (<span key={d} className={t.cal.on.includes(d) ? 'f' : t.cal.maybe.includes(d) ? 'h' : ''} style={{"--d": `${Math.floor(d / 5) * 160}ms`}}></span>))}</div>
+</div>
 </div>
 <p className="vt-line">{t.line}</p>
 <ul className="vt-list">
@@ -164,7 +165,19 @@ export default function ProvantConsultancyPage() {
 </div>
 ))}
 </div>
-<p className="vt-note">Every retainer is scoped to your organisation and priced on enquiry. We start with an <a href="#assessments">assessment</a>, so the work begins from a measured baseline, and retainers run for a minimum of three months. <Link to="/contact?source=vciso">Tell us what you need</Link>.</p>
+<div className="vs sq">
+<div className="vs-head"><div className="vs-kick">How a retainer starts</div><h3 className="vs-h">Scoped to you. Priced on enquiry.</h3></div>
+<div className="vs-track" role="img" aria-label="An assessment first, then a retainer that runs for at least three months and continues from there">
+{START.map((x, i) => (<span key={x.label} className={`vs-seg vs-${x.k}`} style={{"--d": `${i * 220}ms`}}><i></i><b className="lg">{x.label}</b><b className="sm">{x.short}</b></span>))}
+</div>
+<div className="vs-min" aria-hidden="true"><span></span><span className="vs-brace"><em>Minimum term</em></span><span></span></div>
+<ol className="vs-steps">
+<li><div className="vs-n">01</div><div className="vs-t">Assessment first</div><p>We measure where you stand, so the work begins from a baseline and not a guess. <a href="#assessments">See assessments</a></p></li>
+<li><div className="vs-n">02</div><div className="vs-t">Scoped to you</div><p>The level and the days are set to your organisation, and so is the price.</p></li>
+<li><div className="vs-n">03</div><div className="vs-t">Three months minimum</div><p>Long enough for the plan to show progress before anyone decides what comes next.</p></li>
+</ol>
+<div><Link to="/contact?source=vciso" className="vs-cta">Tell us what you need</Link></div>
+</div>
 </div></section>
 
 <Assessments />

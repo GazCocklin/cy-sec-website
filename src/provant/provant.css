@@ -392,26 +392,51 @@
   .cases > .case:last-child:nth-child(odd) .case-body{grid-column:2;grid-row:1 / -1}
 }
 
-/* Virtual CISO levels (Consultancy): three cards, no prices. The chosen level drives the coverage card above. */
-.vt-grid{display:flex;flex-wrap:wrap;gap:28px;padding-top:72px;align-items:stretch}
-.vt{flex:1 1 280px;min-width:0;background:#FFFFFF;border-top:4px solid #0891B2;border-radius:10px;padding:26px 28px 14px;display:flex;flex-direction:column;gap:12px;box-shadow:0 22px 48px -30px rgba(11,29,58,.45);cursor:default}
+/* Virtual CISO levels (Consultancy): two cards, no prices. The chosen level drives the coverage card above. */
+.vt-grid{display:flex;flex-wrap:wrap;gap:28px;padding-top:80px;align-items:stretch}
+.vt{flex:1 1 380px;min-width:0;background:#FFFFFF;border-top:4px solid #0891B2;border-radius:10px;padding:30px 34px 16px;display:flex;flex-direction:column;gap:16px;box-shadow:0 22px 48px -30px rgba(11,29,58,.45);cursor:default}
 .sq.sq-on > .vt{transition:opacity .55s,transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
 .sq.sq-on > .vt.vt-on{border-top-color:#0B1D3A;transform:translateY(-8px);box-shadow:0 38px 70px -30px rgba(11,29,58,.6)}
+.vt-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px 28px}
+.vt-id{flex:1 1 0;display:flex;flex-direction:column;gap:10px;min-width:0}
 .vt-typ{color:#0E7490;font-weight:700;font-size:15px}
-.vt-name{margin:0;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:900;font-size:clamp(38px,4vw,54px);line-height:1;letter-spacing:-.035em}
-.vt-month{padding:6px 0 2px}
-.vt-cells{display:flex;gap:3px}
-.vt-cells span{flex:1 1 0;aspect-ratio:1;background:#E2E8F0;border-radius:2px;position:relative;overflow:hidden}
-.vt-cells span.f::after,.vt-cells span.h::after{content:"";position:absolute;inset:0;background:#0891B2;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.5s + var(--d))}
-.vt-cells span.h::after{right:50%}
-.sq-on .vt-cells span.f::after,.sq-on .vt-cells span.h::after{transform:scaleX(1)}
-.vt-cap{color:#5B6B84;font-size:13px;padding-top:8px}
-.vt-line{margin:0;color:#33425C;font-size:17px}
-.vt-list{list-style:none;margin:6px 0 0;padding:0}
-.vt-list li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #E2E8F0;font-size:16px;line-height:1.4;color:#0B1D3A}
+.vt-name{margin:0;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:900;font-size:clamp(40px,4vw,56px);line-height:.96;letter-spacing:-.04em}
+.vt-cal{flex:none;display:flex;flex-direction:column;gap:6px}
+.vt-dow,.vt-days{display:grid;grid-template-columns:repeat(5,22px);gap:5px}
+.vt-dow span{font-size:11px;font-weight:700;color:#8FA1BD;text-align:center}
+.vt-days span{height:22px;background:#E8EDF3;border-radius:3px;position:relative}
+.vt-days span.f::after,.vt-days span.h::after{content:"";position:absolute;inset:0;border-radius:3px;background:#0891B2;transform:scale(0);transition:transform .5s cubic-bezier(.2,1.3,.4,1);transition-delay:calc(.45s + var(--d))}
+.vt-days span.h::after{background:transparent;border:2px dashed #0891B2;box-sizing:border-box}
+.sq-on .vt-days span.f::after,.sq-on .vt-days span.h::after{transform:scale(1)}
+.vt-line{margin:0;color:#33425C;font-size:18px;max-width:440px}
+.vt-list{list-style:none;margin:4px 0 0;padding:0}
+.vt-list li{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid #E2E8F0;font-size:16px;line-height:1.4;color:#0B1D3A}
 .vt-list svg{flex:none;height:13px;width:auto;margin-top:5px}
-.vt-note{margin:48px 0 0;max-width:760px;color:#33425C;font-size:17px}
-.vt-note a{color:#0B1D3A;font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+/* How a retainer starts: navy panel with a timeline */
+.vs{margin-top:28px;background:#0B1D3A;color:#FFFFFF;border-radius:10px;padding:40px 44px 40px;display:flex;flex-direction:column;gap:26px;box-shadow:0 34px 70px -34px rgba(11,29,58,.6)}
+.vs-kick{color:#35C3DE;font-weight:700;font-size:15px}
+.vs-h{margin:8px 0 0;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:900;font-size:clamp(30px,3.6vw,48px);line-height:1.02;letter-spacing:-.03em}
+.vs-track{display:flex;gap:5px}
+.vs-seg{position:relative;flex:1 1 0;min-width:0;height:52px;border-radius:4px;overflow:hidden;display:flex;align-items:center;padding:0 14px;box-sizing:border-box;background:#14294B}
+.vs-seg.vs-a{flex-grow:1.7}.vs-seg.vs-o{flex-grow:1.5;background:transparent;border:1px dashed #3E557C}
+.vs-seg i{position:absolute;inset:0;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.3s + var(--d))}
+.vs-a i{background:#35C3DE}.vs-m i{background:#0891B2}
+.sq-on .vs-seg i{transform:scaleX(1)}
+.vs-seg b{position:relative;font-weight:700;font-size:15px;white-space:nowrap;opacity:0;transition:opacity .4s;transition-delay:calc(.55s + var(--d))}
+.sq-on .vs-seg b{opacity:1}
+.vs-a b{color:#0B1D3A}.vs-o b{color:#B8C4D6}
+.vs-seg .sm{display:none}
+.vs-min{display:flex;gap:5px;margin-top:-16px;margin-bottom:22px}
+.vs-min span:first-child{flex:1.7 1 0}.vs-min span:last-child{flex:1.5 1 0}
+.vs-brace{flex:3 1 10px;position:relative;height:10px;border:1px solid #3E557C;border-top:0;border-radius:0 0 4px 4px}
+.vs-brace em{position:absolute;top:18px;left:0;right:0;text-align:center;font-style:normal;font-size:13px;font-weight:700;color:#B8C4D6;line-height:1}
+.vs-steps{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:28px 40px}
+.vs-steps li{flex:1 1 220px;min-width:0;border-top:1px solid #2B3D5C;padding-top:16px}
+.vs-n{color:#35C3DE;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.vs-t{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.015em;padding:4px 0 6px}
+.vs-steps p{margin:0;color:#D5DEEB;font-size:16px;line-height:1.45}
+.vs-steps a{color:#FFFFFF;font-weight:700;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.vs-cta{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;background:#35C3DE;color:#0B1D3A;font-weight:700;font-size:17px;border-radius:6px;text-decoration:none}
 /* Coverage card: level switch and per-area state */
 .vl-seg{display:flex;margin:0 26px 6px;border:1px solid #2B3D5C;border-radius:8px;overflow:hidden}
 .vl-seg button{flex:1 1 0;min-width:0;min-height:44px;padding:0 6px;background:transparent;color:#D5DEEB;border:0;border-left:1px solid #2B3D5C;font:700 15px 'Red Hat Text',system-ui,sans-serif;cursor:pointer;transition:background .25s,color .25s}
@@ -419,13 +444,17 @@
 .vl-seg button.on{background:#35C3DE;color:#0B1D3A}
 .vl-seg button:focus-visible{outline:2px solid #FFFFFF;outline-offset:-4px}
 .vl-rows{list-style:none;margin:0;padding:0 26px 12px}
-.vl-rows li{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;border-top:1px solid #2B3D5C}
+.vl-rows li{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px;padding:8px 0;box-sizing:border-box;border-top:1px solid #2B3D5C}
 .vl-rows li:first-child{border-top:0}
-.vl-lab{font-weight:500;font-size:18px;color:#8FA1BD;transition:color .3s}
+.vl-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.vl-lab{font-weight:500;font-size:18px;line-height:1.25;color:#8FA1BD;transition:color .3s}
+.vl-det{font-size:14px;line-height:1.3;color:#8FA1BD;opacity:0;transition:opacity .3s,color .3s}
+.vl-own .vl-det,.vl-adv .vl-det{opacity:1}
+.vl-more .vl-det{color:#35C3DE;font-weight:700}
 .vl-own .vl-lab{color:#FFFFFF}.vl-adv .vl-lab{color:#D5DEEB}
 .vl-st{flex:none;display:flex;align-items:center;justify-content:flex-end;min-width:26px;font-size:14px;font-weight:700;color:#8FA1BD;white-space:nowrap}
 .vl-adv .vl-st{color:#35C3DE}
 .vl-st svg{height:22px;width:auto;display:block}
 .vl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media (max-width:640px){.vt-grid{padding-top:56px}.sq.sq-on > .vt.vt-on{transform:none}.vl-lab{font-size:17px}.vl-seg,.vl-rows{margin-left:20px;margin-right:20px;padding-left:0;padding-right:0}}
-@media (prefers-reduced-motion:reduce){.vt-cells span::after{transition:none!important;transform:scaleX(1)!important}.sq.sq-on > .vt{transition:none}.sq.sq-on > .vt.vt-on{transform:none}}
+@media (max-width:640px){.vt-grid{padding-top:56px}.vt-top{flex-wrap:wrap}.vt-id{flex:1 1 100%}.vt{padding:26px 24px 12px}.sq.sq-on > .vt.vt-on{transform:none}.vl-lab{font-size:17px}.vl-seg,.vl-rows{margin-left:20px;margin-right:20px;padding-left:0;padding-right:0}.vs{padding:30px 22px}.vs-seg{padding:0 8px;height:44px;justify-content:center}.vs-seg{padding:0 4px}.vs-seg b{font-size:12px}.vs-m .lg{display:none}.vs-m .sm{display:inline}.vs-seg.vs-a{flex-grow:2.5}.vs-min span:first-child{flex-grow:2.5}.vs-seg.vs-o{flex-grow:1.7}.vs-min span:last-child{flex-grow:1.7}.vs-brace em{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.vt-days span::after,.vs-seg i,.vs-seg b{transition:none!important;transform:none!important;opacity:1!important}.sq.sq-on > .vt{transition:none}.sq.sq-on > .vt.vt-on{transform:none}}

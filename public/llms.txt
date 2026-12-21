@@ -4,7 +4,7 @@
 
 ## Consultancy
 
-- [Consultancy](/consultancy): Virtual CISO at three levels of involvement (Advisory, Lead, Embedded), scoped and priced on enquiry, and fixed-scope assessments scoped on enquiry: security maturity, NCSC CAF, security architecture review, threat modelling and attack paths, DORA readiness and NIS2 readiness. Includes anonymised consultant case studies.
+- [Consultancy](/consultancy): Virtual CISO at two levels of involvement (Lead, Embedded), scoped and priced on enquiry, and fixed-scope assessments scoped on enquiry: security maturity, NCSC CAF, security architecture review, threat modelling and attack paths, DORA readiness and NIS2 readiness. Includes anonymised consultant case studies.
 
 ## Provant Learn: CompTIA exam preparation
 

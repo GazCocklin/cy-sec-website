@@ -8,10 +8,11 @@
 //
 // 21 Dec 2026: Gaz supplied the NIS2 (food manufacturing), biopharmaceutical and
 // aviation entries. Sector only, no dates (he said the dates in his notes were
-// wrong; all three were completed in 2026). For the last two his notes describe a
-// completed discovery or assessment and a 12-month retainer that was PROPOSED, so
-// the copy describes the completed work and the plan it produced. Do not say a
-// retainer is running unless Gaz confirms it.
+// wrong). He confirmed the same day that all three were delivered in full: for the
+// last two, both the discovery or assessment AND the 12-month retainer that
+// followed ran and delivered what they set out to. The copy says so. It still
+// gives no outcome figures, and says "readiness" for Cyber Essentials Plus, not
+// certification, because that is all he supplied.
 //
 // The diagrams show the method of each piece of work, not its findings. They hold
 // no client data, and the section says they are illustrative. Do not turn them
@@ -149,11 +150,11 @@ function Nis2Visual() {
   );
 }
 
-// 6. Discovery: three open questions settled into one twelve-month plan.
+// 6. Discovery: three open questions settled into one twelve-month plan, then delivered.
 function PlanVisual() {
   const inputs = [[70, 'Maturity', 'assessment'], [200, 'ISO 27001', 'certify or align'], [330, 'Operating', 'model']];
   return (
-    <svg viewBox="0 0 400 200" role="img" aria-label="Diagram: a maturity assessment, the ISO 27001 direction and the operating model settled into one twelve-month security plan">
+    <svg viewBox="0 0 400 200" role="img" aria-label="Diagram: a maturity assessment, the ISO 27001 direction and the operating model settled into one twelve-month security plan that was then delivered">
       {inputs.map(([x, a, b], i) => (
         <g key={a}>
           <g className="cv-rise" style={{ '--d': `${i * 0.14}s` }}>
@@ -167,7 +168,7 @@ function PlanVisual() {
       {Array.from({ length: 12 }).map((_, i) => <rect key={i} className="cv-fill" style={{ '--d': `${0.9 + i * 0.07}s` }} x={32 + i * 28.4} y="124" width="24" height="22" rx="4" />)}
       <text x="32" y="170" style={TXT}>Month 1</text>
       <text x="368" y="170" textAnchor="end" style={TXT}>Month 12</text>
-      <text x="200" y="186" textAnchor="middle" style={{ ...HEAD, fontSize: 12 }}>One agreed security plan</text>
+      <text x="200" y="186" textAnchor="middle" style={{ ...HEAD, fontSize: 12 }}>One security plan, delivered</text>
     </svg>
   );
 }
@@ -225,16 +226,16 @@ const CASES = [
   },
   {
     sector: 'Biopharmaceutical', Visual: PlanVisual, photo: 'life-sciences',
-    title: 'A maturity assessment turned into an agreed 12-month plan',
+    title: 'A maturity assessment turned into a 12-month plan, and delivered',
     problem: 'A biopharmaceutical company had an independent maturity assessment and needed to decide what to do with it: which priorities were right, whether to certify to ISO 27001 or align with it, and who would own what.',
-    done: 'A discovery phase led by a virtual CISO with a GRC advisor in support. It validated the priorities and settled the ISO 27001 direction, the operating model and responsibilities in one 12-month security plan.',
+    done: 'A discovery phase led by a virtual CISO, with a GRC advisor in support, validated the priorities and settled the ISO 27001 direction, the operating model and responsibilities. A 12-month vCISO retainer then delivered the plan.',
     tags: ['Virtual CISO', 'ISO 27001', 'Life sciences'],
   },
   {
     sector: 'Aviation advisory', Visual: CsfVisual, photo: 'aviation',
     title: 'From a NIST CSF 2.0 assessment to a governance programme',
-    problem: 'An aviation consultancy and advisory firm needed its security assessed against NIST CSF 2.0, and a plan for what came next.',
-    done: 'A NIST CSF 2.0 assessment led by one of our consultants, followed by a 12-month governance programme under a named security lead: the improvement plan, risk appetite, policy, supplier assurance, incident response planning, leadership reporting and Cyber Essentials Plus readiness.',
+    problem: 'An aviation consultancy and advisory firm needed its security assessed against NIST CSF 2.0, and someone to lead what came next.',
+    done: 'A NIST CSF 2.0 assessment led by one of our consultants, who then served for 12 months as the firm\'s virtual CISO and named security lead. The retainer delivered the improvement plan, risk appetite, policy, supplier assurance, incident response planning, leadership reporting and Cyber Essentials Plus readiness.',
     tags: ['Virtual CISO', 'NIST CSF 2.0', 'Cyber Essentials Plus'],
   },
   {

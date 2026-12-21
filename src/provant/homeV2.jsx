@@ -417,9 +417,13 @@ export function useRevealAll() {
     }
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
-        if (en.isIntersecting) { en.target.classList.add('sq-on'); io.unobserve(en.target); }
+        // Also reveal anything already above the screen, e.g. after arriving on a #section link.
+        if (en.isIntersecting || en.boundingClientRect.bottom < 0) { en.target.classList.add('sq-on'); io.unobserve(en.target); }
       });
-    }, { threshold: 0.2 });
+    // Reveal as soon as the block's top edge is a little way into the screen. A
+    // share-of-the-block threshold never fires for a block several screens tall
+    // (seven case studies on a phone), which left it invisible.
+    }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
     blocks.forEach((b) => io.observe(b));
     return () => io.disconnect();
   }, []);

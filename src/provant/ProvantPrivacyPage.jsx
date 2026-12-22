@@ -11,7 +11,7 @@ export default function ProvantPrivacyPage() {
   useProvantPage();
   return (
     <div className="pv" style={{ background: '#FFFFFF', color: '#0B1D3A', fontFamily: "'Red Hat Text', system-ui, sans-serif", fontSize: '18px', lineHeight: 1.55 }}>
-      <Seo title="Privacy policy - Provant" description="Privacy policy for Cy-Sec Awareness and Consultancy Ltd. How we collect, use, store and protect personal data across provant.co.uk, Provant Learn and Provant GRC." path="/privacy-policy" />
+      <Seo title="Privacy policy - Provant" description="Privacy policy for Provant Security Ltd. How we collect, use, store and protect personal data across provant.co.uk, Provant Learn and Provant GRC." path="/privacy-policy" />
 
       <Band id="tf-provantprivacypage">
         <div style={{ ...WRAP, position: 'relative', paddingTop: '56px', paddingBottom: '56px', display: 'flex', flexDirection: 'column', gap: '20px', alignItems: 'flex-start' }}>
@@ -26,13 +26,13 @@ export default function ProvantPrivacyPage() {
 
             <section>
               <p className="text-slate-600">
-                This policy explains how Cy-Sec Awareness and Consultancy Ltd collects, uses and protects personal data when you visit provant.co.uk, buy our products, or use Provant Learn, Provant GRC and our other services. We are committed to handling your data lawfully, transparently and in accordance with the UK GDPR and the Data Protection Act 2018.
+                This policy explains how Provant Security Ltd collects, uses and protects personal data when you visit provant.co.uk, buy our products, or use Provant Learn, Provant GRC and our other services. We are committed to handling your data lawfully, transparently and in accordance with the UK GDPR and the Data Protection Act 2018.
               </p>
             </section>
 
             <section>
               <h2 className="text-2xl font-bold text-slate-900 mb-3">1. Who we are</h2>
-              <p>Cy-Sec Awareness and Consultancy Ltd is the data controller for personal data collected through provant.co.uk and our products.</p>
+              <p>Provant Security Ltd (formerly Cy-Sec Awareness and Consultancy Ltd) is the data controller for personal data collected through provant.co.uk and our products.</p>
               <ul className="list-disc pl-6 mt-3 space-y-1">
                 <li>Registered in England and Wales, company no. 13176798</li>
                 <li>Registered office: Office 1 Izabella House, 24-26 Regent Place, Birmingham, England, B1 3NJ</li>

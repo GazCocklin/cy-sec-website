@@ -1,6 +1,6 @@
 # Provant
 
-> Provant is a UK cybersecurity firm: security consultancy, CompTIA exam preparation (Provant Learn), certification training, and a GRC platform in development (Provant GRC). Provant is a trading name of Cy-Sec Awareness and Consultancy Ltd, an authorised training partner of CompTIA and CertNexus.
+> Provant is a UK cybersecurity firm: security consultancy, CompTIA exam preparation (Provant Learn), certification training, and a GRC platform in development (Provant GRC). Provant is a trading name of Provant Security Ltd, an authorised training partner of CompTIA and CertNexus.
 
 ## Consultancy
 

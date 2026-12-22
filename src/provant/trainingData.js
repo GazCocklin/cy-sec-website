@@ -81,3 +81,20 @@ const withLine = (courses, line) => courses.map((c) => ({ ...c, line: line(c) })
 export const hybridModules = withLine(live(hybridModulesAll), () => 'Self-paced, with a live session every week');
 export const selfStudyModules = live(selfStudyModulesAll);
 export const instructorLedModules = withLine(live(instructorLedModulesAll), (c) => (c.name.includes('AI Essentials') ? 'Two-day live workshop' : 'Five-day live bootcamp'));
+
+// The course and delivery format behind a /contact?source=... link, so the
+// enquiry form can show and send what the visitor was looking at.
+export function courseForSource(source) {
+  const lists = [
+    [hybridModulesAll, 'hybrid'],
+    [selfStudyModulesAll, 'self-study'],
+    [instructorLedModulesAll, 'instructor-led'],
+  ];
+  for (const [courses, format] of lists) {
+    const course = courses.find((c) => c.ctaSource === source);
+    if (course) return { name: course.name, format };
+  }
+  const certNexus = certNexusCourses.find((c) => c.ctaSource === source);
+  if (certNexus) return { name: certNexus.name, format: certNexus.delivery };
+  return null;
+}

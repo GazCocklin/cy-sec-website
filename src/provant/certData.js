@@ -154,11 +154,11 @@ const cysa = (() => {
     },
     {
       q: "Why isn't there a free taster lab for CySA+?",
-      a: "Provant Learn keeps a global cap on free taster labs across all certs, and we've prioritised tasters on the Network+, Security+ and A+ pages where they help convert career-changers and IT pros considering their first prep platform. CySA+ buyers tend to already know what they're doing — often pros upgrading after Sec+. If you want to try the Provant Learn engine before buying, the Network+, Security+ or A+ taster labs use the same engine, just different scenarios.",
+      a: "There is no CySA+ taster yet. The free Network+ and Security+ taster labs run on the same lab engine, so they show you how a lab works, how it is scored and what feedback you get before you buy. You can start one from the Network+ or Security+ page with a free account. If you buy a CySA+ pack and it is not for you, the 14-day refund applies until you start a lab.",
     },
     {
       q: 'Are these labs enough on their own to pass CySA+?',
-      a: "For most people, no. The labs build the practical analyst PBQ skill the exam tests, but you also need to study the theory that drives the multiple-choice section. We'd typically recommend pairing Provant Learn CySA+ Labs with a strong MCQ resource — either an upcoming Provant Learn Exam Engine or a third-party question bank — to cover both the PBQ and MCQ halves of the exam.",
+      a: "For most people, no. The labs build the practical analyst PBQ skill the exam tests, but you also need to study the theory that drives the multiple-choice section. We'd typically recommend pairing Provant Learn CySA+ Labs with a strong MCQ resource — either the Provant Learn CySA+ Exam Engine, which is included in the Exam Prep Bundle, or a third-party question bank — to cover both the PBQ and MCQ halves of the exam.",
     },
     {
       q: 'Will Provant Learn guarantee I pass CySA+?',
@@ -270,7 +270,7 @@ const aplus_core2 = (() => {
     },
     {
       q: 'How much A+ Core 2 content is available right now?',
-      a: "All ten A+ Core 2 labs are live — five in Foundation Labs and five in Advanced Labs — and every one is included in the pack you buy, with lifetime access. The Exam Engine MCQ bank for Core 2 is still in active authoring, so if you are buying the Exam Prep Bundle specifically for the multiple-choice practice, that half is still being built.",
+      a: "All ten A+ Core 2 labs are live — five in Foundation Labs and five in Advanced Labs — and every one is included in the pack you buy, with lifetime access. The Core 2 Exam Engine has Study Mode today: 1,000 multiple-choice questions with full reasoning. Its timed Exam Mode is still being authored, so if you are buying the Exam Prep Bundle for timed mock exams, that part is not ready yet and unlocks on your account when it ships.",
     },
     {
       q: 'Are these labs enough on their own to pass A+ Core 2?',

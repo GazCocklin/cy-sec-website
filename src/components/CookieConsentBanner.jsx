@@ -6,6 +6,17 @@ import { Link } from 'react-router-dom';
 
 const COOKIE_CONSENT_KEY = 'cysec_cookie_consent';
 
+// Cookies the analytics and marketing tags set. Removed when consent is withdrawn.
+const TRACKING_COOKIE = /^(_ga|_gid|_gat|_gcl|_fbp|li_|lidc|bcookie|AnalyticsSyncHistory|UserMatchHistory)/;
+
+function clearTrackingCookies() {
+  const host = window.location.hostname;
+  const domains = [undefined, host, `.${host}`, `.${host.split('.').slice(-3).join('.')}`, `.${host.split('.').slice(-2).join('.')}`];
+  Object.keys(Cookies.get()).filter((name) => TRACKING_COOKIE.test(name)).forEach((name) => {
+    domains.forEach((domain) => Cookies.remove(name, domain ? { domain, path: '/' } : { path: '/' }));
+  });
+}
+
 const CookieConsentBanner = () => {
   const [isVisible, setIsVisible] = useState(false);
 
@@ -14,6 +25,11 @@ const CookieConsentBanner = () => {
     if (!consent) {
       setIsVisible(true);
     }
+    // The "Cookie settings" control in the footer reopens the banner, so a
+    // choice can be changed at any time.
+    const reopen = () => setIsVisible(true);
+    window.addEventListener('provant:cookie-settings', reopen);
+    return () => window.removeEventListener('provant:cookie-settings', reopen);
   }, []);
 
   const handleAccept = () => {
@@ -27,11 +43,18 @@ const CookieConsentBanner = () => {
   };
 
   const handleDecline = () => {
+    const wasGranted = Cookies.get(COOKIE_CONSENT_KEY) === 'granted';
     Cookies.set(COOKIE_CONSENT_KEY, 'denied', { expires: 365 });
     if (typeof window.gtag === 'function') {
       window.gtag('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied' });
     }
     setIsVisible(false);
+    // Withdrawing an earlier yes: remove the cookies already set, then reload so
+    // the marketing scripts loaded for this page stop running.
+    if (wasGranted) {
+      clearTrackingCookies();
+      window.location.reload();
+    }
   };
 
   return (

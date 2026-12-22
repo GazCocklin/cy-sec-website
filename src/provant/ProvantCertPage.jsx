@@ -1,7 +1,8 @@
 import React, { useRef } from 'react';
 import Seo, { ORG, SITE } from './Seo';
 import { Link } from 'react-router-dom';
-import { CERTS, CONTENT, formatPrice, hasExamMode } from '@/lib/catalogue';
+import { CERTS, CONTENT, SOON_NOTE, formatPrice, hasExamMode } from '@/lib/catalogue';
+import { LEARN_URL } from '@/lib/learnUrl';
 import { CERT_PAGES } from './certData';
 import ProvantFooter from './ProvantFooter';
 import useProvantPage from './useProvantPage';
@@ -12,7 +13,7 @@ import './provant.css';
 
 // One template for all five certification pages. Products and prices come from
 // src/lib/catalogue.js; lab lists and FAQ come from certData.js.
-const SOON = 'Content for this is still being authored. You can buy now at the early-bird price and everything unlocks as it ships.';
+const SOON = SOON_NOTE;
 const num = (v) => Number(v).toLocaleString('en-GB');
 
 function LabList({ labs, code }) {
@@ -26,7 +27,9 @@ function LabList({ labs, code }) {
               {[lab.free ? 'Free taster' : null, `${code} ${lab.obj}`, lab.time ? `${lab.time} min` : null, lab.tool].filter(Boolean).join(' · ')}
             </div>
           </div>
-          <div style={{ flex: 'none', fontSize: '15px', fontWeight: 700, color: '#0E7490' }}>{lab.diff}</div>
+          {lab.free
+            ? <a href={LEARN_URL} aria-label={`Try the free taster lab: ${lab.title}. Opens Provant Learn, where a free account starts it.`} style={{ flex: 'none', fontSize: '15px', fontWeight: 700, color: '#0E7490', textDecoration: 'underline', textUnderlineOffset: '4px', padding: '10px 0' }}>Try it free</a>
+            : <div style={{ flex: 'none', fontSize: '15px', fontWeight: 700, color: '#0E7490' }}>{lab.diff}</div>}
         </li>
       ))}
     </ul>
@@ -41,7 +44,7 @@ function Pack({ pack, labs, code }) {
         <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: '30px' }}>{formatPrice(pack.price)}</div>
       </div>
       <div style={{ width: '100%' }}><LabList labs={labs} code={code} /></div>
-      {pack.comingSoon && <p style={{ margin: 0, fontSize: '15px', color: '#33425C' }}><strong>Launching soon.</strong> {SOON}</p>}
+      {pack.comingSoon && <p style={{ margin: 0, fontSize: '15px', color: '#33425C' }}>{SOON}</p>}
       <ProvantBuy productKey={pack.key} tone="dark" />
     </div>
   );
@@ -89,7 +92,6 @@ export default function ProvantCertPage({ certKey }) {
   const offerRef = useRef(null);
   const ticks = useStepper(useSeen(cardRef), heroLabs.length);
   const statE = useEase(useSeen(statsRef), 1300);
-  const offerE = useEase(useSeen(offerRef), 1200);
 
   const stats = [
     [content.sellableLabs, 'hands-on labs', 'Labs in authoring'],
@@ -126,7 +128,7 @@ export default function ProvantCertPage({ certKey }) {
               <ProvantBuy productKey={bundle.key}>{`Add the prep bundle: ${formatPrice(bundle.price)}`}</ProvantBuy>
               <a href="#labs" style={{ ...LINK, color: '#FFFFFF' }}>See the labs</a>
             </div>
-            {bundle.comingSoon && <div style={{ fontSize: '16px', color: '#B8C4D6', maxWidth: '520px' }}>Launching soon. {SOON}</div>}
+            {bundle.comingSoon && <div style={{ fontSize: '16px', color: '#B8C4D6', maxWidth: '520px' }}>{SOON}</div>}
           </div>
           <div ref={cardRef} style={{ flex: '1 1 420px', minWidth: 0 }}>
             <ShotStage key={certKey} back={cert.pack1.thumbnail} front={cert.pack2.thumbnail} backAlt={`A Provant Learn lab screen from ${cert.short} ${cert.pack1.label}`} frontAlt={`A Provant Learn lab screen from ${cert.short} ${cert.pack2.label}`}>
@@ -168,7 +170,7 @@ export default function ProvantCertPage({ certKey }) {
       <section className="pb pb-tf" id="labs" style={{ background: '#F1F5F9' }}>
         <div style={{ ...WRAP, paddingTop: '88px', paddingBottom: '88px' }}>
           <h2 style={{ ...H2, fontSize: 'clamp(40px, 5.6vw, 76px)', maxWidth: '860px' }}>Two packs, from easy to expert.</h2>
-          <p style={{ margin: 0, padding: '22px 0 52px', color: '#33425C', maxWidth: '640px' }}>Each lab puts you in front of a live system with a brief, a problem and a scoring checklist, mapped to {cert.code} objectives.</p>
+          <p style={{ margin: 0, padding: '22px 0 52px', color: '#33425C', maxWidth: '640px' }}>Each lab puts you in a simulated system with a brief, a problem and a scoring checklist, mapped to {cert.code} objectives.</p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '56px', alignItems: 'flex-start' }}>
             <Pack pack={cert.pack1} labs={page.pack1Labs} code={cert.code} />
             <Pack pack={cert.pack2} labs={page.pack2Labs} code={cert.code} />
@@ -180,10 +182,10 @@ export default function ProvantCertPage({ certKey }) {
         <Tick h={400} color="#16305A" style={{ position: 'absolute', right: '-50px', bottom: '-70px' }} />
         <div ref={offerRef} style={{ ...WRAP, position: 'relative', display: 'flex', flexWrap: 'wrap', gap: '48px 64px', alignItems: 'flex-start', paddingTop: '88px', paddingBottom: '96px' }}>
           <div style={{ flex: '1 1 400px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '18px', alignItems: 'flex-start' }}>
-            <div style={{ color: '#35C3DE', fontWeight: 700, fontSize: '16px' }}>{bundle.comingSoon ? 'Launching soon' : 'Best value'}</div>
+            <div style={{ color: '#35C3DE', fontWeight: 700, fontSize: '16px' }}>{bundle.comingSoon ? 'Exam Mode to follow' : 'Best value'}</div>
             <h2 style={{ ...H2, fontSize: 'clamp(38px, 4.6vw, 62px)' }}>{cert.short} {bundle.label}</h2>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '16px', flexWrap: 'wrap' }}>
-              <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 'clamp(72px, 9vw, 120px)', lineHeight: 0.9, letterSpacing: '-0.04em', fontVariantNumeric: 'tabular-nums', minWidth: '4.6ch' }}>{formatPrice(bundle.price * offerE)}</div>
+              <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 'clamp(72px, 9vw, 120px)', lineHeight: 0.9, letterSpacing: '-0.04em', fontVariantNumeric: 'tabular-nums', minWidth: '4.6ch' }}>{formatPrice(bundle.price)}</div>
               {bundle.rrp && <div style={{ color: '#C9D3E2', textDecoration: 'line-through' }}>{formatPrice(bundle.rrp)}</div>}
             </div>
             {bundle.saving && <div style={{ color: '#C9D3E2' }}>You save {formatPrice(bundle.saving)}. One-off payment, lifetime access.</div>}
@@ -202,7 +204,7 @@ export default function ProvantCertPage({ certKey }) {
                 {others.map((sku) => (
                   <div key={sku.key} style={{ display: 'flex', flexWrap: 'wrap', gap: '10px 20px', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid #2B3D5C', padding: '16px 0' }}>
                     <div style={{ flex: '1 1 240px', minWidth: 0 }}>
-                      <div style={{ fontWeight: 700 }}>{sku.label}{sku.comingSoon ? ' (launching soon)' : ''}</div>
+                      <div style={{ fontWeight: 700 }}>{sku.label}{sku.comingSoon ? ' (Exam Mode to follow)' : ''}</div>
                       <div style={{ fontSize: '15px', color: '#C9D3E2' }}>{sku.sub}</div>
                     </div>
                     <ProvantBuy productKey={sku.key} />

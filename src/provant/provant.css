@@ -4,6 +4,8 @@
 .pv a:hover{color:#0E7490}
 .pv .pvmenu a{color:#FFFFFF}
 .mb{display:none}
+/* Narrow phones: keep the wordmark and the Menu button on one line. */
+@media (max-width:380px){.pvnav{flex-wrap:nowrap !important;gap:12px !important}.pvnav > a svg{width:132px !important}}
 @media (max-width:720px){.nl{display:none !important}.mb{display:inline-flex}.bigtick{height:140px !important;top:84px !important;right:-40px !important}}
 .tf{animation:field 1.5s .1s steps(20,end) backwards}
 @keyframes field{from{clip-path:polygon(100% 0,100% 0,100% 0)}to{clip-path:polygon(-130% 0,100% 0,100% 230%)}}

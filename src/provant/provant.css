@@ -267,9 +267,13 @@
 /* The courses a case study covers: official exam marks where held, names on pills otherwise. */
 .cc{list-style:none;margin:0 0 18px;padding:0 0 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;border-bottom:1px solid #2B3D5C}
 .cc-mark{display:flex;background:#FFFFFF;border-radius:50%;padding:3px;box-shadow:0 10px 22px -10px rgba(0,0,0,.7)}
+/* Six marks break 3 + 3, not 5 + 1. */
+.cc-6{max-width:250px}
+.cc-plate{display:flex;align-items:center;justify-content:center;background:#FFFFFF;border-radius:10px;padding:6px;height:64px;box-shadow:0 10px 22px -10px rgba(0,0,0,.7)}
+.cc-plate img{display:block;height:52px;width:auto}
 .cc-pill{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:14px;color:#FFFFFF;border:1px solid #8FA1BD;border-radius:999px;padding:7px 14px;line-height:1.2}
 .cc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (max-width:640px){.cc{margin-bottom:12px;padding-bottom:12px;gap:8px}.cc-mark img{width:46px !important;height:46px !important}.cc-pill{font-size:13px;padding:6px 11px}}
+@media (max-width:640px){.cc{margin-bottom:12px;padding-bottom:12px;gap:8px}.cc-mark img{width:46px !important;height:46px !important}.cc-plate{height:52px;padding:5px;border-radius:8px}.cc-plate img{height:42px}.cc-pill{font-size:13px;padding:6px 11px}}
 @media (prefers-reduced-motion:reduce){.case-photo img{transform:none;transition:none}}
 /* Diagram parts animate once their card's block has been revealed */
 .cv-rise{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}

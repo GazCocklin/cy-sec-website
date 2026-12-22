@@ -185,17 +185,29 @@ function AcademyVisual() {
 // The courses a card covers, shown above its diagram: the official CompTIA exam roundel where the
 // site holds one (public/logos), and the course name on a pill where it does not. Project+, PenTest+
 // and SecurityX were added on 22 Dec 2026 from Gaz's own CompTIA logo pack (6 April 2026), the same set
-// the other roundels come from. The ISACA certifications and the Cisco exams stay as pills: the site has
-// no licensed artwork for those. The certification body's card shows none at all, because the
+// the other roundels come from. The ISACA and Cisco marks are listed in OTHER_MARK below. The certification body's card shows none at all, because the
 // course mark there is the client's own brand and the card withholds the name.
 const HAS_MARK = ['A+', 'Network+', 'Security+', 'CySA+', 'Cloud+', 'Project+', 'PenTest+', 'SecurityX'];
+// Certification marks from the bodies' own sites, fetched 22 Dec 2026 on Gaz's say that he has
+// authority to use them: ISACA's certification icons (isaca.org) and Cisco's certification badges
+// (Cisco's pages on credly.com). All are drawn for a light page, so each sits on a white plate.
+const OTHER_MARK = {
+  CISM: ['/logos/isaca-cism.svg', 'ISACA CISM'],
+  CRISC: ['/logos/isaca-crisc.svg', 'ISACA CRISC'],
+  AAISM: ['/logos/isaca-aaism.svg', 'ISACA AAISM'],
+  'CCST IT Support': ['/logos/cisco-ccst-it-support.png', 'Cisco CCST IT Support'],
+  'CCST Networking': ['/logos/cisco-ccst-networking.png', 'Cisco CCST Networking'],
+  CCNA: ['/logos/cisco-ccna.png', 'Cisco CCNA'],
+};
 function Courses({ list }) {
   if (!list) return null;
   return (
-    <ul className="cc" aria-label="Courses covered">
+    <ul className={`cc${list.length === 6 ? ' cc-6' : ''}`} aria-label="Courses covered">
       {list.map((c) => (HAS_MARK.includes(c)
         ? <li key={c} className="cc-mark"><ExamLogo name={c} size={58} /><span className="cc-sr">CompTIA {c}</span></li>
-        : <li key={c} className="cc-pill">{c}</li>))}
+        : OTHER_MARK[c]
+          ? <li key={c} className="cc-plate"><img src={OTHER_MARK[c][0]} alt={OTHER_MARK[c][1]} loading="lazy" /></li>
+          : <li key={c} className="cc-pill">{c}</li>))}
     </ul>
   );
 }

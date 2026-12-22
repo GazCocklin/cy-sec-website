@@ -20,7 +20,7 @@
 //   Accelerated courses      an accelerated-learning training company, ongoing
 //   Academy curriculum       a talent academy provider, 2025 (curriculum design, not delivery)
 //
-//   Authored course          a training provider, 2026 (written and built; not shown as taught)
+//   Authored course          a training provider, 2026 (written, built and taught; Gaz confirmed delivery)
 //
 //   In-house academy         a defence organisation (added 22 Dec 2026 from Gaz's CV at his request; not
 //                            Cy-Sec's work, and the card and the section intro both say so)
@@ -252,13 +252,14 @@ const CASES = [
     // Added 22 Dec 2026 at Gaz's suggestion ("LGC? course creation?"). Source: the course as it stands on
     // the learning platform that day (three modules, 19 lessons of text, scenario and quiz; described
     // there as a three-day instructor-led programme) and his June 2026 email thread with the provider.
-    // The records show the course written and built. They do not show it taught yet (one licence seat,
-    // no learners), so the card claims authoring only. No certification, so no course marks.
+    // Gaz confirmed the same day that it was contracted with Cy-Sec and that it has been taught. The
+    // platform shows no learner accounts, so the card says it was taught and gives no numbers or dates.
+    // No certification, so no course marks.
     sector: 'Training provider', Visual: AuthoredVisual,
-    title: 'A three-day security fundamentals course, written and built',
+    title: 'A three-day security fundamentals course, written, built and taught',
     problem: 'A training provider adding cyber security to its programmes needed an instructor-led fundamentals course, with the material behind it online under the provider\'s own name.',
-    done: 'We wrote the course as three days: foundations and the threat landscape, best practices and the human factor, then incident response and risk culture. Its nineteen lessons of readings, scenarios and knowledge checks are built on our learning platform, where the provider\'s learners sign in to a space that carries the provider\'s name and shows only their course and their progress.',
-    tags: ['Course authoring', 'Three days, 19 lessons', 'Hosted on our platform'],
+    done: 'We wrote the course as three days: foundations and the threat landscape, best practices and the human factor, then incident response and risk culture. Its nineteen lessons of readings, scenarios and knowledge checks are built on our learning platform, where the provider\'s learners sign in to a space that carries the provider\'s name and shows only their course and their progress. Our instructor then taught it.',
+    tags: ['Course authoring', 'Instructor-led', 'Three days, 19 lessons'],
   },
   {
     sector: 'Accelerated training company', Visual: AcceleratedVisual, courses: ['Security+', 'CySA+', 'SecurityX', 'CISM', 'CRISC', 'AAISM'],

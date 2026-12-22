@@ -7,7 +7,9 @@ const hybridModulesAll = [
   { name: "CompTIA Network+ (N10-009)", features: ["CertMaster Platform Access", "eBook & Study Materials", "Interactive Labs", "Exam Voucher Included", "Weekly Live Instructor Sessions", "Dedicated Tutor Support"], ctaSource: "network_plus_hybrid" },
   { name: "CompTIA Security+ (SY0-701)", features: ["CertMaster Platform Access", "eBook & Study Materials", "Interactive Labs", "Exam Voucher Included", "Weekly Live Instructor Sessions", "Dedicated Tutor Support"], ctaSource: "security_plus_hybrid" },
   { name: "CompTIA CySA+ (CS0-004)", features: ["CertMaster Platform Access", "eBook & Study Materials", "Interactive Labs", "Exam Voucher Included", "Weekly Live Instructor Sessions", "Dedicated Tutor Support"], ctaSource: "cysa_plus_hybrid" },
+  { name: "CompTIA PenTest+ (PT0-003)", features: ["CertMaster Platform Access", "eBook & Study Materials", "Interactive Labs", "Exam Voucher Included", "Weekly Live Instructor Sessions", "Dedicated Tutor Support"], ctaSource: "pentest_plus_hybrid" },
   { name: "CompTIA Cloud+ (CV0-004)", features: ["CertMaster Platform Access", "eBook & Study Materials", "Interactive Labs", "Exam Voucher Included", "Weekly Live Instructor Sessions", "Dedicated Tutor Support"], ctaSource: "cloud_plus_hybrid" },
+  { name: "CompTIA SecurityX (CAS-005)", features: ["CertMaster Platform Access", "eBook & Study Materials", "Interactive Labs", "Exam Voucher Included", "Weekly Live Instructor Sessions", "Dedicated Tutor Support"], ctaSource: "securityx_hybrid" },
   { name: "CompTIA AI Essentials", features: ["CertMaster Platform Access", "eBook & Study Materials", "Interactive Labs", "Weekly Live Instructor Sessions", "Dedicated Tutor Support"], ctaSource: "ai_essentials_hybrid" },
 ];
 
@@ -43,7 +45,9 @@ const instructorLedModulesAll = [
   { name: "CompTIA Network+ (N10-009)", features: ["5-Day Live Instructor-Led Bootcamp", "Official CompTIA eBook & Materials", "Hands-On Interactive Labs", "Exam Voucher Included", "Post-Course Instructor Support", "Peer Collaboration Opportunities"], ctaSource: "network_plus_instructor_led" },
   { name: "CompTIA Security+ (SY0-701)", features: ["5-Day Live Instructor-Led Bootcamp", "Official CompTIA eBook & Materials", "Hands-On Interactive Labs", "Exam Voucher Included", "Post-Course Instructor Support", "Peer Collaboration Opportunities"], ctaSource: "security_plus_instructor_led" },
   { name: "CompTIA CySA+ (CS0-004)", features: ["5-Day Live Instructor-Led Bootcamp", "Official CompTIA eBook & Materials", "Hands-On Interactive Labs", "Exam Voucher Included", "Post-Course Instructor Support", "Peer Collaboration Opportunities"], ctaSource: "cysa_plus_instructor_led" },
+  { name: "CompTIA PenTest+ (PT0-003)", features: ["5-Day Live Instructor-Led Bootcamp", "Official CompTIA eBook & Materials", "Hands-On Interactive Labs", "Exam Voucher Included", "Post-Course Instructor Support", "Peer Collaboration Opportunities"], ctaSource: "pentest_plus_instructor_led" },
   { name: "CompTIA Cloud+ (CV0-004)", features: ["5-Day Live Instructor-Led Bootcamp", "Official CompTIA eBook & Materials", "Hands-On Interactive Labs", "Exam Voucher Included", "Post-Course Instructor Support", "Peer Collaboration Opportunities"], ctaSource: "cloud_plus_instructor_led" },
+  { name: "CompTIA SecurityX (CAS-005)", features: ["5-Day Live Instructor-Led Bootcamp", "Official CompTIA eBook & Materials", "Hands-On Interactive Labs", "Exam Voucher Included", "Post-Course Instructor Support", "Peer Collaboration Opportunities"], ctaSource: "securityx_instructor_led" },
   { name: "CompTIA AI Essentials", features: ["2-Day Live Instructor-Led Workshop", "Official CompTIA eBook & Materials", "Hands-On Interactive Labs", "Post-Course Instructor Support", "Peer Collaboration Opportunities"], ctaSource: "ai_essentials_instructor_led" },
 ];
 
@@ -64,11 +68,11 @@ export const certNexusCourses = [
   { name: "CyberSAFE", delivery: "hybrid", features: ["Flexible Online Modules", "Scheduled Live Q&A Sessions", "Ongoing Security Awareness Support"], ctaSource: "cybersafe_hybrid" },
 ];
 
-// Courses held off the site for now. CySA+ stays out of the training page until
-// CS0-004 courseware exists (Gaz, 20 Dec 2026). The entries above are kept so the
-// course can be restored by removing its name from this list. This does not
-// affect the CySA+ labs product page.
-const HELD = ['CompTIA CySA+ (CS0-004)'];
+// Courses held off the site. Empty since 22 Dec 2026: Gaz asked for CySA+, PenTest+ and SecurityX
+// to be listed under "Courses we teach", which lifts his 20 Dec 2026 hold on CySA+ (it was held
+// until CS0-004 courseware exists). PenTest+ and SecurityX were added the same day with the same
+// feature lines as the other CompTIA courses. Put a course name here to take it off the page.
+const HELD = [];
 const live = (courses) => courses.filter((c) => !HELD.includes(c.name));
 
 export const hybridModules = live(hybridModulesAll);

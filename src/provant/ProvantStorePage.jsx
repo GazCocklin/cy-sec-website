@@ -32,8 +32,8 @@ export default function ProvantStorePage() {
         <div style={{ ...WRAP, position: 'relative', paddingTop: '48px', paddingBottom: '64px', display: 'flex', flexWrap: 'wrap', gap: '36px 56px', alignItems: 'center' }}>
         <div style={{ flex: '1.2 1 460px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '22px', alignItems: 'flex-start' }}>
           <div style={{ fontWeight: 700, fontSize: '16px', color: '#35C3DE' }}>Provant Learn store</div>
-          <h1 style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, lineHeight: 0.96, letterSpacing: '-0.04em', fontSize: 'clamp(44px, 6vw, 84px)', maxWidth: '820px' }}>Review your basket and check out.</h1>
-          <p style={{ margin: 0, fontSize: '20px', lineHeight: 1.45, color: '#D5DEEB', maxWidth: '560px' }}>Every pack is a one-off payment with lifetime access. If you arrived from a certification page, your basket is already waiting.</p>
+          <h1 style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, lineHeight: 0.96, letterSpacing: '-0.04em', fontSize: 'clamp(44px, 6vw, 84px)', maxWidth: '820px' }}>CompTIA lab packs and exam engines.</h1>
+          <p style={{ margin: 0, fontSize: '20px', lineHeight: 1.45, color: '#D5DEEB', maxWidth: '560px' }}>Review your basket and check out. Every pack is a one-off payment with lifetime access. If you arrived from a certification page, your basket is already waiting.</p>
           {count > 0 && <button type="button" onClick={openDrawer} style={BTN_BRIGHT}>View basket ({count})</button>}
         </div>
         {cert?.pack1?.thumbnail && (

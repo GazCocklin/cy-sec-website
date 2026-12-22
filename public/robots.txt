@@ -15,12 +15,5 @@ Disallow: /strategicroadmap
 Disallow: /prelaunchchecklist
 Disallow: /planlogicguide
 Disallow: /linkedinmarketinggenerator
-Disallow: /fortify-one/dashboard
-Disallow: /fortify-one/compliance
-Disallow: /fortify-one/vendor-risk
-Disallow: /fortify-one/settings
-Disallow: /fortify-one/reports
-Disallow: /fortify-one/calendar
-Disallow: /security-suite/
 
 Sitemap: https://provant.co.uk/sitemap.xml

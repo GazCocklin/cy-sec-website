@@ -11,6 +11,7 @@
 // With reduced motion t starts at 16, so the finished scene is shown.
 import React, { forwardRef } from 'react';
 import { DISPLAY, TICK, Wordmark } from './parts';
+import { PROOF_ART, CHIPS } from './homeV3';
 
 const ASKS = [
   ['Auditor', 'Evidence by the audit date'], ['The board', 'Are we secure?'],
@@ -52,9 +53,10 @@ const ExplainerPhone = forwardRef(function ExplainerPhone({ t }, ref) {
           {LINES.map(([name, note], i) => {
             const on = t >= 12 + i;
             return (
-              <div key={name} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', borderTop: '1px solid #DCE4EE', padding: '11px 0' }}>
+              <div key={name} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'space-between', gap: '0 12px', borderTop: '1px solid #DCE4EE', padding: '11px 0' }}>
                 <div><div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '18px', lineHeight: 1.15 }}>{name}</div><div style={{ fontSize: '14px', color: '#33425C' }}>{note}</div></div>
                 <div style={{ flex: 'none', width: '46px', height: '26px', borderRadius: '13px', position: 'relative', background: on ? '#0891B2' : '#C5D0DE', transition: 'background .3s' }}><div style={{ position: 'absolute', left: '3px', top: '3px', width: '20px', height: '20px', borderRadius: '50%', background: '#FFFFFF', transform: on ? 'translateX(20px)' : 'none', transition: `transform .3s ${SPRING}` }} /></div>
+                <div className={`m-sub${on ? ' on' : ''}`}>{CHIPS[i].map((c) => <span key={c}>{c}</span>)}</div>
               </div>
             );
           })}
@@ -63,9 +65,7 @@ const ExplainerPhone = forwardRef(function ExplainerPhone({ t }, ref) {
         <div className="exm-outs">
           {OUTS.map(([name, note], i) => (
             <div key={name} className="exm-out" style={{ opacity: t >= 15 ? 1 : 0, transform: t >= 15 ? 'none' : 'translateX(46px)', transition: `opacity .45s ${i * 0.14}s, transform .6s ${i * 0.14}s ${SPRING}` }}>
-              <div style={{ flex: 'none', width: '34px', height: '34px', borderRadius: '50%', background: '#0B1D3A', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <svg viewBox="-2 -742 701 742" style={{ height: '14px', width: 'auto', clipPath: t >= 16 ? 'inset(0 0 0 0)' : 'inset(0 100% 0 0)', transition: `clip-path .45s ${0.1 + i * 0.18}s cubic-bezier(.2,.7,.2,1)` }}><path fill="#35C3DE" d={TICK} /></svg>
-              </div>
+              <div className="pa">{PROOF_ART[i]}<span className="pa-stamp"><svg viewBox="-2 -742 701 742" style={{ height: '13px', width: 'auto', clipPath: t >= 16 ? 'inset(0 0 0 0)' : 'inset(0 100% 0 0)', transition: `clip-path .45s ${0.1 + i * 0.18}s cubic-bezier(.2,.7,.2,1)` }}><path fill="#35C3DE" d={TICK} /></svg></span></div>
               <div><div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '17px', lineHeight: 1.15 }}>{name}</div><div style={{ fontSize: '13.5px', color: '#33425C' }}>{note}</div></div>
             </div>
           ))}

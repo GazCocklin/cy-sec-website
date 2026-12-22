@@ -29,6 +29,7 @@
 import React, { useEffect } from 'react';
 import { useRow, RowControls } from './Row';
 import { DISPLAY, WRAP, H2, Tick, TICK } from './parts';
+import { ExamLogo } from './Logos';
 import './provant.css';
 
 const TXT = { fontFamily: "'Red Hat Text', system-ui, sans-serif", fontSize: 12, fill: '#D5DEEB' };
@@ -149,30 +150,47 @@ function CurriculumVisual() {
   );
 }
 
+// The courses a card covers, shown above its diagram: the official CompTIA exam roundel where the
+// site already holds one (public/logos), and the course name on a pill where it does not. No mark is
+// shown for Project+, PenTest+, SecurityX, the ISACA certifications or the Cisco exams: the site has
+// no licensed artwork for those yet. The certification body's card shows none at all, because the
+// course mark there is the client's own brand and the card withholds the name.
+const HAS_MARK = ['A+', 'Network+', 'Security+', 'CySA+', 'Cloud+'];
+function Courses({ list }) {
+  if (!list) return null;
+  return (
+    <ul className="cc" aria-label="Courses covered">
+      {list.map((c) => (HAS_MARK.includes(c)
+        ? <li key={c} className="cc-mark"><ExamLogo name={c} size={58} /><span className="cc-sr">CompTIA {c}</span></li>
+        : <li key={c} className="cc-pill">{c}</li>))}
+    </ul>
+  );
+}
+
 const CASES = [
   {
-    sector: 'Cyber range and training provider', Visual: HybridVisual,
+    sector: 'Cyber range and training provider', Visual: HybridVisual, courses: ['Network+', 'Security+', 'CySA+', 'Cloud+', 'Project+'],
     title: 'A hybrid CompTIA programme built on a cyber range',
     problem: 'A cyber range company and a regional training provider wanted to offer CompTIA certifications to adult learners studying around their jobs, on the range company\'s own platform.',
     done: 'Course content for Network+, Security+, CySA+, Cloud+ and Project+ built on the platform, and a hybrid model designed around it: self-paced modules and labs, with a two-hour live evening session every week across an 18-week course. Cohorts are capped at 15 and staggered through the week, so a learner who misses a session can join another cohort\'s. Our instructors have taught twelve cohorts.',
     tags: ['Hybrid delivery', 'Course build', '12 cohorts'],
   },
   {
-    sector: 'Talent academy provider', Visual: CurriculumVisual,
+    sector: 'Talent academy provider', Visual: CurriculumVisual, courses: ['CCST IT Support', 'CCST Networking', 'CCNA'],
     title: 'A 12-week academy curriculum for new network support engineers',
     problem: 'A company that runs talent academies had to take entry-level recruits to first-line network support engineers for an IT services client, in 12 weeks.',
     done: 'We wrote a week-by-week curriculum, with learning outcomes for every module, each mapped to the Cisco CCST IT Support, CCST Networking and CCNA exams. It runs from service desk practice and ITIL through hardware, operating systems, addressing and infrastructure to SD-WAN, and ends in a scenario-based deployment exercise. The client\'s own tools and realistic incidents are built into the weeks.',
     tags: ['Curriculum design', 'Cisco CCST and CCNA', '12 weeks'],
   },
   {
-    sector: 'Accelerated training company', Visual: AcceleratedVisual,
+    sector: 'Accelerated training company', Visual: AcceleratedVisual, courses: ['Security+', 'CySA+', 'SecurityX', 'CISM', 'CRISC', 'AAISM'],
     title: 'Accelerated ISACA and CompTIA courses across the UK and Europe',
     problem: 'An accelerated-learning training company needed accredited instructors for its ISACA and CompTIA certification courses, including a new certification in AI security management.',
     done: 'CISM, CRISC and AAISM for ISACA, and Security+, CySA+ and SecurityX for CompTIA, taught in the classroom and online. The ISACA courses run in the UK, Germany and the Benelux. We also wrote the scheme of work and lesson plan for the two-day AAISM course, and teach it. Delegates gave our 2026 courses a Net Promoter Score of +45.',
     tags: ['Instructor-led', 'ISACA and CompTIA', 'NPS +45 in 2026'],
   },
   {
-    sector: 'Online training provider', Visual: LiveVisual,
+    sector: 'Online training provider', Visual: LiveVisual, courses: ['A+', 'Network+', 'Security+', 'PenTest+'],
     title: 'Live evening classes for self-paced learners',
     problem: 'An online training provider\'s learners were studying CompTIA certifications at their own pace. The provider wanted them to have live time with an instructor as well.',
     done: 'A live online classroom run on weekday evenings: each course taught as a series of sessions that follow the exam domains, with recordings for anyone who missed one. Delivered for A+, Network+, Security+ and PenTest+ between 2021 and 2023.',
@@ -220,7 +238,7 @@ export default function TrainingCases() {
       <div ref={row.ref} className="crow" tabIndex={0} role="region" aria-label="Training case studies. Use the arrow keys to move along the row.">
         {CASES.map((c, i) => (
           <article key={c.title} className="case" aria-label={`${i + 1} of ${CASES.length}: ${c.title}`}>
-            <div className="case-vis case-vis-fill"><c.Visual /></div>
+            <div className="case-vis case-vis-fill"><Courses list={c.courses} /><c.Visual /></div>
             <div className="case-body">
               <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '12px' }}>
                 <div style={{ fontWeight: 700, fontSize: '15px', color: '#0E7490' }}>{c.sector}</div>

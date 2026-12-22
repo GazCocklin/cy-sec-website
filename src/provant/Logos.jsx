@@ -4,7 +4,7 @@
 import React from 'react';
 import './provant.css';
 
-// Each logo's height is tuned so the six read at the same weight inside equal cells.
+// Each logo's height is tuned so they read at the same weight inside equal cells.
 const CLIENTS = [
   { src: '/logos/partners/comptia.png', alt: 'CompTIA', h: 28 },
   { src: '/logos/partners/bcs.png', alt: 'BCS, The Chartered Institute for IT', h: 58 },
@@ -12,16 +12,19 @@ const CLIENTS = [
   { src: '/logos/partners/masterschool.png', alt: 'Masterschool', h: 23 },
   { src: '/logos/partners/learning-people.png', alt: 'Learning People', h: 42 },
   { src: '/logos/partners/sudocyber.png', alt: 'SudoCyber', h: 26 },
+  // From hatch-digital.com (22 Dec 2026). Their file is white lettering for a dark page; the white is
+  // redrawn in navy here so it reads on a light bar. The pink is theirs, untouched.
+  { src: '/logos/partners/hatch-digital.png', alt: 'Hatch Digital', h: 40 },
 ];
 
-// Customer logos as one ruled bar of equal cells, for a white or mist background.
+// Customer logos as one ruled bar of equal cells (seven since Hatch Digital was added), for a white or mist background.
 // Grey at rest so six brand colours do not fight the page; own colours on hover.
 // The heading sits tight on top of the bar so the two read as one block.
 export function ClientLogos({ label = 'Clients include', style }) {
   return (
     <div style={{ width: '100%', ...style }}>
       {label && <h2 style={{ margin: '0 0 16px', fontFamily: "'Red Hat Display', system-ui, sans-serif", fontWeight: 800, fontSize: '20px', lineHeight: 1.2, letterSpacing: '-0.01em', color: '#0B1D3A' }}>{label}</h2>}
-      <ul className="cl">
+      <ul className={`cl cl-${CLIENTS.length}`}>
         {CLIENTS.map((c) => <li key={c.alt}><img src={c.src} alt={c.alt} loading="lazy" style={{ maxHeight: `${c.h}px` }} /></li>)}
       </ul>
     </div>

@@ -42,26 +42,25 @@ const CookieConsentBanner = () => {
           animate={{ y: 0 }}
           exit={{ y: '100%' }}
           transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-          style={{ backgroundColor: '#0B1D3A', borderTop: '1px solid rgba(8,145,178,0.3)' }}
+          style={{ backgroundColor: '#0B1D3A', borderTop: '1px solid #2B3D5C', fontFamily: "'Red Hat Text', system-ui, sans-serif" }}
           className="fixed bottom-0 left-0 right-0 z-[100] shadow-2xl"
         >
           {/* Teal accent line */}
-          <div style={{ height: '2px', background: 'linear-gradient(90deg, #0B1D3A, #0891B2, #0B1D3A)' }} />
 
           <div className="container mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
             {/* Icon + text */}
             <div className="flex items-center gap-3">
               <ShieldCheck
                 className="flex-shrink-0"
-                style={{ width: 28, height: 28, color: '#0891B2' }}
+                style={{ width: 28, height: 28, color: '#35C3DE' }}
                 aria-hidden="true"
               />
-              <p className="text-sm leading-relaxed" style={{ color: '#CBD5E1' }}>
+              <p className="text-sm leading-relaxed" style={{ color: '#D5DEEB' }}>
                 We use cookies for analytics and marketing to improve your experience. You can accept or decline &mdash; see our{' '}
                 <Link
                   to="/privacy-policy"
-                  style={{ color: '#0891B2' }}
-                  className="hover:underline font-medium"
+                  style={{ color: '#35C3DE', textDecoration: 'underline' }}
+                  className="font-medium"
                 >
                   Privacy Policy
                 </Link>{' '}
@@ -75,10 +74,11 @@ const CookieConsentBanner = () => {
               <button
                 onClick={handleAccept}
                 style={{
-                  background: 'linear-gradient(135deg, #0B1D3A, #0891B2)',
-                  color: '#fff',
+                  background: '#35C3DE',
+                  color: '#0B1D3A',
                   border: 'none',
                   padding: '0.5rem 1.25rem',
+                  minHeight: '44px',
                   borderRadius: '0.375rem',
                   fontSize: '0.875rem',
                   fontWeight: 600,
@@ -99,6 +99,7 @@ const CookieConsentBanner = () => {
                   color: '#7DD3E8',
                   border: '1px solid rgba(8,145,178,0.5)',
                   padding: '0.5rem 1.25rem',
+                  minHeight: '44px',
                   borderRadius: '0.375rem',
                   fontSize: '0.875rem',
                   fontWeight: 500,

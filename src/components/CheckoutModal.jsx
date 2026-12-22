@@ -1,146 +1,125 @@
-// ── Checkout modal ───────────────────────────────────────────────────────────
-// Extracted verbatim from StorePage.jsx on 21-Aug-2026 (auth flow unchanged) so
-// the basket drawer and the store can share one checkout surface.
+// ── Checkout box ─────────────────────────────────────────────────────────────
+// Shown when someone who is not signed in presses Checkout. Pay first, account
+// after: a new customer gives an email address and goes straight to Stripe. The
+// stripe-webhook function then adds the purchase to the account with that email,
+// or creates the account and emails a link to set a password. People who already
+// have an account can sign in here instead. (Before 20-Dec-2026 this box made
+// new customers create and confirm an account before they could pay.)
 
 import React, { useState, useEffect, useRef } from 'react';
 import { supabase } from '@/lib/customSupabaseClient';
-import { X, Loader2, LogIn, Eye, EyeOff } from 'lucide-react';
+import { X, Loader2, Eye, EyeOff } from 'lucide-react';
 import { basketTotal } from '@/lib/catalogue';
 import { triggerStripe } from '@/lib/checkout';
 
+const DISPLAY = "'Red Hat Display', system-ui, sans-serif";
+const inputCls = 'w-full px-4 py-3 rounded-lg border border-[#C5D0DE] bg-white text-[#0B1D3A] text-base focus:outline-none focus:ring-2 focus:ring-[#0891B2] focus:border-transparent';
+const labelCls = 'block text-sm font-bold mb-1.5 text-[#0B1D3A]';
+const UNAVAILABLE = 'Checkout is not available right now. Nothing has been charged. Please try again.';
+
 export default function CheckoutModal({ basket, onClose }) {
-  const [tab,       setTab]      = useState('signin');
-  const [email,     setEmail]    = useState('');
-  const [password,  setPassword] = useState('');
-  const [confirm,   setConfirm]  = useState('');
-  const [showPw,    setShowPw]   = useState(false);
-  const [loading,   setLoading]  = useState(false);
-  const [error,     setError]    = useState('');
-  const [stage,     setStage]    = useState('form');
+  const [mode, setMode] = useState('email'); // 'email' (pay with an email address) | 'signin'
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPw, setShowPw] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [launching, setLaunching] = useState(false);
   const emailRef = useRef(null);
 
-  useEffect(() => { emailRef.current?.focus(); }, [tab]);
+  useEffect(() => { emailRef.current?.focus(); }, [mode]);
 
-  const displayPrice = basketTotal(basket);
+  const price = `£${basketTotal(basket).toFixed(2)}`;
+
+  async function toStripe(session, guest) {
+    setLaunching(true);
+    const result = await triggerStripe(basket, session, guest).catch(() => null);
+    if (!result?.url) { setError(result?.error === 'Invalid email address' ? 'That email address does not look right.' : UNAVAILABLE); setLaunching(false); setLoading(false); }
+  }
+
+  async function handleEmail(e) {
+    e.preventDefault();
+    setLoading(true); setError('');
+    await toStripe(null, { email });
+  }
 
   async function handleSignIn(e) {
     e.preventDefault();
     setLoading(true); setError('');
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) { setError(error.message); setLoading(false); return; }
-    setStage('launching');
-    const result = await triggerStripe(basket, data.session);
-    if (!result?.url) { setError('Checkout unavailable — please try again.'); setStage('form'); setLoading(false); }
+    const { data, error: signInError } = await supabase.auth.signInWithPassword({ email, password });
+    if (signInError) { setError('That email and password do not match an account.'); setLoading(false); return; }
+    await toStripe(data.session, null);
   }
 
-  async function handleSignUp(e) {
-    e.preventDefault();
-    if (password !== confirm) { setError('Passwords do not match.'); return; }
-    if (password.length < 8)  { setError('Password must be at least 8 characters.'); return; }
-    setLoading(true); setError('');
-    const { data, error } = await supabase.auth.signUp({ email, password });
-    if (error) { setError(error.message); setLoading(false); return; }
-    if (data.session) {
-      setStage('launching');
-      const result = await triggerStripe(basket, data.session);
-      if (!result?.url) { setError('Checkout unavailable — please try again.'); setStage('form'); setLoading(false); }
-    } else {
-      setStage('confirm');
-    }
-  }
-
-  const inputCls = "w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent";
-
-  if (stage === 'launching') return (
+  if (launching) return (
     <ModalShell onClose={null}>
       <div className="text-center py-8">
         <Loader2 className="w-10 h-10 animate-spin mx-auto mb-4" style={{ color: '#0891B2' }} />
-        <p className="font-semibold text-slate-800 text-lg">Setting up your checkout…</p>
-        <p className="text-slate-500 text-sm mt-2">You'll be redirected to Stripe in a moment.</p>
+        <p className="font-bold text-lg" style={{ color: '#0B1D3A' }}>Taking you to payment</p>
+        <p className="text-sm mt-2" style={{ color: '#33425C' }}>Stripe handles the card details.</p>
       </div>
     </ModalShell>
   );
 
-  if (stage === 'confirm') return (
-    <ModalShell onClose={onClose}>
-      <div className="text-center py-4">
-        <div className="text-4xl mb-4">📧</div>
-        <p className="font-bold text-slate-900 text-lg mb-2">Check your email</p>
-        <p className="text-slate-500 text-sm leading-relaxed mb-6">
-          We've sent a confirmation link to <strong>{email}</strong>.<br />
-          After confirming, return to this page and sign in to complete your purchase.
-        </p>
-        <p className="text-xs text-slate-400">Your basket will be waiting here.</p>
-        <button onClick={onClose} className="mt-6 text-sm font-semibold" style={{ color: '#0891B2' }}>Back to store</button>
-      </div>
-    </ModalShell>
-  );
-
+  const signIn = mode === 'signin';
   return (
     <ModalShell onClose={onClose}>
-      <div className="text-center mb-6">
-        <img src="/logos/fortifylearn-logo.svg" alt="FortifyLearn" className="h-7 mx-auto mb-3"
-          onError={e => { e.target.style.display='none'; }} />
-        <h2 className="text-xl font-bold text-slate-900">
-          {tab === 'signin' ? 'Sign in to complete your purchase' : 'Create your FortifyLearn account'}
+      <div className="mb-6">
+        <p className="text-sm font-bold mb-2" style={{ color: '#0E7490' }}>Provant Learn</p>
+        <h2 className="text-2xl font-black" style={{ color: '#0B1D3A', fontFamily: DISPLAY, letterSpacing: '-0.02em', lineHeight: 1.1 }}>
+          {signIn ? 'Sign in and pay' : 'Where should we send your access?'}
         </h2>
-        <p className="text-slate-500 text-xs mt-1">
-          {tab === 'signin'
-            ? 'Use your FortifyLearn credentials to proceed to checkout.'
-            : 'One account for both the store and FortifyLearn labs.'}
+        <p className="text-sm mt-2" style={{ color: '#33425C' }}>
+          {signIn
+            ? 'Your purchase is added to this account.'
+            : 'Pay first. We set up your Provant Learn account with this email and send you a link to choose a password.'}
         </p>
       </div>
-      <div className="flex rounded-xl bg-slate-100 p-1 mb-6">
-        {[['signin','Sign In'],['signup','Create Account']].map(([t, label]) => (
-          <button key={t} onClick={() => { setTab(t); setError(''); }}
-            className={`flex-1 py-2 rounded-lg text-sm font-semibold transition-all ${
-              tab === t ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'
-            }`}>{label}</button>
-        ))}
-      </div>
-      <form onSubmit={tab === 'signin' ? handleSignIn : handleSignUp} className="space-y-3">
-        <input ref={emailRef} type="email" required placeholder="Email address"
-          value={email} onChange={e => setEmail(e.target.value)} className={inputCls} />
-        <div className="relative">
-          <input type={showPw ? 'text' : 'password'} required placeholder="Password"
-            value={password} onChange={e => setPassword(e.target.value)} className={inputCls} />
-          <button type="button" onClick={() => setShowPw(p => !p)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
-            {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-          </button>
+      <form onSubmit={signIn ? handleSignIn : handleEmail} className="space-y-4" noValidate={false}>
+        <div>
+          <label htmlFor="co-email" className={labelCls}>Email address</label>
+          <input id="co-email" ref={emailRef} type="email" required autoComplete="email" inputMode="email"
+            value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} />
+          {!signIn && <p className="text-sm mt-1.5" style={{ color: '#33425C' }}>Check it carefully. Already have an account? Use the same email and the purchase is added to it.</p>}
         </div>
-        {tab === 'signup' && (
-          <input type="password" required placeholder="Confirm password" minLength={8}
-            value={confirm} onChange={e => setConfirm(e.target.value)} className={inputCls} />
+        {signIn && (
+          <div>
+            <label htmlFor="co-password" className={labelCls}>Password</label>
+            <div className="relative">
+              <input id="co-password" type={showPw ? 'text' : 'password'} required autoComplete="current-password"
+                value={password} onChange={(e) => setPassword(e.target.value)} className={inputCls} />
+              <button type="button" onClick={() => setShowPw((p) => !p)} aria-label={showPw ? 'Hide password' : 'Show password'}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#33425C] hover:text-[#0B1D3A]">
+                {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
+          </div>
         )}
-        {error && <p className="text-red-600 text-xs bg-red-50 border border-red-200 rounded-lg px-3 py-2">{error}</p>}
+        {error && <p role="alert" className="text-sm rounded-lg px-3 py-2" style={{ color: '#0B1D3A', background: '#F1F5F9', border: '1px solid #0B1D3A' }}>{error}</p>}
         <button type="submit" disabled={loading}
-          className="w-full py-3.5 rounded-xl font-bold text-white text-sm flex items-center justify-center gap-2 transition-all hover:brightness-110 disabled:opacity-60"
-          style={{ background: 'linear-gradient(135deg,#0B1D3A,#0891B2)' }}>
-          {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <LogIn className="w-4 h-4" />}
-          {loading ? 'Please wait…'
-            : tab === 'signin' ? `Sign In & Pay £${displayPrice.toFixed(2)}`
-            : `Create Account & Pay £${displayPrice.toFixed(2)}`}
+          className="w-full py-3.5 rounded-lg font-bold text-white text-base flex items-center justify-center gap-2 transition-all hover:brightness-110 disabled:opacity-60"
+          style={{ background: '#0B1D3A' }}>
+          {loading && <Loader2 className="w-4 h-4 animate-spin" />}
+          {loading ? 'Please wait' : signIn ? `Sign in and pay ${price}` : `Continue to payment: ${price}`}
         </button>
       </form>
-      <p className="text-center text-xs text-slate-400 mt-4">
-        {tab === 'signin'
-          ? <>No account? <button onClick={() => { setTab('signup'); setError(''); }} className="font-semibold" style={{ color: '#0891B2' }}>Create one free</button></>
-          : <>Already have an account? <button onClick={() => { setTab('signin'); setError(''); }} className="font-semibold" style={{ color: '#0891B2' }}>Sign in</button></>
-        }
+      <p className="text-sm mt-5" style={{ color: '#33425C' }}>
+        {signIn
+          ? <>New here? <button type="button" onClick={() => { setMode('email'); setError(''); }} className="font-bold underline" style={{ color: '#0B1D3A' }}>Pay with just your email</button></>
+          : <>Rather sign in first? <button type="button" onClick={() => { setMode('signin'); setError(''); }} className="font-bold underline" style={{ color: '#0B1D3A' }}>Sign in</button></>}
       </p>
-      <p className="text-center text-xs text-slate-300 mt-2">🔒 Secure payment via Stripe</p>
+      <p className="text-sm mt-2" style={{ color: '#33425C' }}>Payment is taken by Stripe. One-off, no subscription.</p>
     </ModalShell>
   );
 }
 
 function ModalShell({ children, onClose }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)' }}>
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm relative">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Checkout"
+      style={{ zIndex: 110, background: 'rgba(11,29,58,0.6)', backdropFilter: 'blur(4px)' }}>
+      <div className="bg-white rounded-[10px] shadow-2xl w-full max-w-sm relative" style={{ fontFamily: "'Red Hat Text', system-ui, sans-serif" }}>
         {onClose && (
-          <button onClick={onClose} className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 transition-colors">
+          <button onClick={onClose} aria-label="Close" className="absolute top-4 right-4 text-[#33425C] hover:text-[#0B1D3A] transition-colors">
             <X className="w-5 h-5" />
           </button>
         )}

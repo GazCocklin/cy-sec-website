@@ -11,52 +11,32 @@ import { triggerStripe } from '@/lib/checkout';
 
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import HomePage from '@/pages/HomePage';
-import SecuritySuiteLogin from '@/pages/SecuritySuiteLogin';
-import SignUpPage from '@/pages/SignUpPage';
-import ContactPage from '@/pages/ContactPage'; 
-import HybridCoursesPage from '@/pages/HybridCoursesPage';
-import SelfStudyModulesPage from '@/pages/SelfStudyModulesPage';
-import InstructorLedPage from '@/pages/InstructorLedPage';
-import CompTIACertificationsPage from '@/pages/CompTIACertificationsPage';
-import CertNexusCertificationsPage from '@/pages/CertNexusCertificationsPage';
-import PricingPage from '@/pages/PricingPage';
+import ProvantNotFoundPage from '@/provant/ProvantNotFoundPage';
+import ProvantLoginPage, { ProvantLearnSignIn, ProvantGrcSignIn } from '@/provant/ProvantLoginPage';
+import ProvantConsultancyPage from '@/provant/ProvantConsultancyPage';
+import ProvantLearnPage from '@/provant/ProvantLearnPage';
+import ProvantGrcPage from '@/provant/ProvantGrcPage';
+import ProvantCertPage from '@/provant/ProvantCertPage';
+import ProvantStorePage from '@/provant/ProvantStorePage';
+import ProvantTrainingPage from '@/provant/ProvantTrainingPage';
+import ProvantHomeV2Page from '@/provant/ProvantHomeV2Page';
+import ProvantContactPage from '@/provant/ProvantContactPage';
+import ProvantPbqPage from '@/provant/ProvantPbqPage';
+import ProvantFooter from '@/provant/ProvantFooter';
+import { Band } from '@/provant/parts';
 import LeadMagnetPage from '@/pages/LeadMagnetPage';
-import PrivacyPolicy from '@/pages/PrivacyPolicy';
-import TermsOfService from '@/pages/TermsOfService';
+import ProvantPrivacyPage from '@/provant/ProvantPrivacyPage';
+import ProvantTermsPage from '@/provant/ProvantTermsPage';
 import PreLaunchChecklist from '@/pages/PreLaunchChecklist';
 import MarketingInsights from '@/pages/MarketingInsights';
 import PlanLogicGuide from '@/pages/PlanLogicGuide';
-import SecurityCalendar from '@/pages/security-suite/SecurityCalendar';
 import LinkedinMarketingGenerator from '@/pages/LinkedinMarketingGenerator';
-import VCISOPage from '@/pages/VCISOPage';
-import DORAComplianceSprintPage from '@/pages/DORAComplianceSprintPage';
-import NIS2CompliancePage from '@/pages/NIS2CompliancePage';
-import ComingSoonPage from '@/pages/ComingSoonPage';
-import FortifyLearnPage from '@/pages/FortifyLearnPage';
-import FortifyOnePage from '@/pages/FortifyOnePage';
-import StorePage from '@/pages/StorePage';
-import CySAPlusLabsPage from '@/pages/CySAPlusLabsPage';
-import SecurityPlusLabsPage from '@/pages/SecurityPlusLabsPage';
-import NetworkPlusLabsPage from '@/pages/NetworkPlusLabsPage';
-import APlusCore1LabsPage from '@/pages/APlusCore1LabsPage';
-import APlusCore2LabsPage from '@/pages/APlusCore2LabsPage';
-import WhatIsAComptiaPbqPage from '@/pages/WhatIsAComptiaPbqPage';
 import CookieConsentBanner from '@/components/CookieConsentBanner';
 import usePageTracking from '@/hooks/usePageTracking';
 
 import ProtectedRoute from '@/components/ProtectedRoute';
 import AuthErrorInterceptor from '@/components/AuthErrorInterceptor';
 
-import SecurityDashboard from '@/pages/security-suite/SecurityDashboard';
-import ComplianceAssessments from '@/pages/security-suite/ComplianceAssessments';
-import VendorRiskManagement from '@/pages/security-suite/VendorRiskManagement';
-import VendorDetailsPage from '@/pages/security-suite/VendorDetailsPage';
-import VendorAssessmentWizard from '@/pages/security-suite/VendorAssessmentWizard';
-import VendorAssessmentReport from '@/pages/security-suite/VendorAssessmentReport';
-import SecuritySettings from '@/pages/security-suite/SecuritySettings';
-import SecurityReports from '@/pages/security-suite/SecurityReports';
-import AssessmentReport from '@/pages/security-suite/AssessmentReport';
 import AdminHomePage from '@/pages/AdminHomePage';
 import AdminLogin from '@/pages/AdminLogin';
 
@@ -64,6 +44,11 @@ import AdminPlatformPage from '@/pages/AdminPlatformPage';
 import AdminPagesList from '@/pages/AdminPagesList';
 import StrategicRoadmap from '@/pages/StrategicRoadmap';
 import FullAdminDashboard from '@/pages/FullAdminDashboard';
+
+// The retired FortifyOne sign-in and sign-up addresses go to the Provant sign-in page.
+function ToLearnSignIn() {
+  return <Navigate to="/login" replace />;
+}
 
 function AppContent() {
   const location = useLocation();
@@ -74,13 +59,7 @@ function AppContent() {
 
   const handleSignOut = useCallback(async () => {
     await signOut();
-    navigate('/fortify-one/login', { 
-      state: { 
-        from: location, 
-        message: 'Your session has expired. Please sign in again.' 
-      },
-      replace: true 
-    });
+    navigate('/', { replace: true });
   }, [signOut, navigate, location]);
 
   useEffect(() => {
@@ -94,69 +73,78 @@ function AppContent() {
                               location.pathname !== '/fortify-one/login' &&
                               location.pathname !== '/fortify-one/signup';
   const isAdminPage = location.pathname.startsWith('/admin');
+  // Provant rebuild. Three kinds of page:
+  //  - rebuilt pages carry their own Provant header and footer (isProvantPage);
+  //  - the legacy sign-in screens, the signed-in FortifyOne screens and /admin
+  //    keep the legacy Navbar and Footer (isLegacyApp);
+  //  - every other public page is not rebuilt yet, so it sits under the Provant
+  //    header band and footer until it is (isFramedPage).
+  // Everything outside /admin is a Provant page with its own header and footer;
+  // an address the site does not have gets the Provant not-found page.
+  const isProvantPage = !isAdminPage;
+  const isLegacyApp = isAdminPage;
+  const isFramedPage = !isProvantPage && !isLegacyApp;
 
   // Homepage uses the standard fixed-navbar offset. (Was pt-0 for the old
   // immersive dark hero, which self-handled the offset; the new white
   // FortifyLearn hero needs the normal pt-24 like every other page.)
-  const mainPaddingClass = isFortifyOnePage || isAdminPage ? "pt-20" : "pt-24";
+  const mainPaddingClass = !isLegacyApp ? "" : (isFortifyOnePage || isAdminPage ? "pt-20" : "pt-24");
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
-      {!isAdminPage && <Navbar />}
+      {!isAdminPage && isLegacyApp && <Navbar />}
+      {isFramedPage && <Band id="tf-frame" />}
       
-      <div className={`flex-grow ${mainPaddingClass}`}>
+      <div className={`flex-grow ${mainPaddingClass}${isFramedPage ? ' pvl' : ''}`}>
         <main>
           <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/training/hybrid" element={<HybridCoursesPage />} />
-            <Route path="/training/self-study" element={<SelfStudyModulesPage />} />
-            <Route path="/training/instructor-led" element={<InstructorLedPage />} />
-            <Route path="/training/comptia-certifications" element={<CompTIACertificationsPage />} />
-            <Route path="/training/certnexus-certifications" element={<CertNexusCertificationsPage />} />
-            <Route path="/fortify-one" element={<Navigate to="/fortifyone" replace />} />
-            <Route path="/fortify-one/login" element={<SecuritySuiteLogin />} />
-            <Route path="/login" element={<SecuritySuiteLogin />} />
-            <Route path="/fortify-one/signup" element={<SignUpPage />} />
-            <Route path="/pricing" element={<PricingPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="/vciso" element={<VCISOPage />} />
-            <Route path="/dora-compliance" element={<DORAComplianceSprintPage />} />
-            <Route path="/nis2-compliance" element={<NIS2CompliancePage />} />
-            <Route path="/fortifylearn" element={<FortifyLearnPage />} />
-            <Route path="/pbq-engine" element={<Navigate to="/fortifylearn" replace />} />
-            <Route path="/fortifyone" element={<FortifyOnePage />} />
-            <Route path="/store" element={<StorePage />} />
-            <Route path="/comptia-cysa-plus-labs" element={<CySAPlusLabsPage />} />
-            <Route path="/comptia-security-plus-labs" element={<SecurityPlusLabsPage />} />
-            <Route path="/comptia-network-plus-labs" element={<NetworkPlusLabsPage />} />
-            <Route path="/comptia-aplus-core1-labs" element={<APlusCore1LabsPage />} />
-            <Route path="/comptia-aplus-core2-labs" element={<APlusCore2LabsPage />} />
-            <Route path="/what-is-a-comptia-pbq" element={<WhatIsAComptiaPbqPage />} />
-            <Route path="/coming-soon" element={<ComingSoonPage />} />
-            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-            <Route path="/terms-of-service" element={<TermsOfService />} />
+            <Route path="/" element={<ProvantHomeV2Page />} />
+            <Route path="/home-v1" element={<Navigate to="/" replace />} />
+            <Route path="/home-v2" element={<Navigate to="/" replace />} />
+            <Route path="/training" element={<ProvantTrainingPage />} />
+            {/* The About page was removed for the soft launch (22 Dec 2026, Gaz). */}
+            <Route path="/about" element={<Navigate to="/" replace />} />
+            <Route path="/training/hybrid" element={<Navigate to="/training" replace />} />
+            <Route path="/training/self-study" element={<Navigate to="/training" replace />} />
+            <Route path="/training/instructor-led" element={<Navigate to="/training" replace />} />
+            <Route path="/training/comptia-certifications" element={<Navigate to="/training" replace />} />
+            <Route path="/training/certnexus-certifications" element={<Navigate to="/training" replace />} />
+            <Route path="/fortify-one" element={<Navigate to="/grc" replace />} />
+            {/* The old FortifyOne screens are retired (20 Dec 2026): most of the tables they read no longer exist. */}
+            <Route path="/fortify-one/login" element={<ToLearnSignIn />} />
+            <Route path="/fortify-one/signup" element={<ToLearnSignIn />} />
+            <Route path="/security-suite/login" element={<ToLearnSignIn />} />
+            <Route path="/security-suite/signup" element={<ToLearnSignIn />} />
+            <Route path="/fortify-one/*" element={<Navigate to="/grc" replace />} />
+            <Route path="/security-suite/*" element={<Navigate to="/grc" replace />} />
+            {/* The Provant sign-in page. It signs the visitor in and hands the session to the product they use. */}
+            <Route path="/login" element={<ProvantLoginPage />} />
+            <Route path="/login/learn" element={<ProvantLearnSignIn />} />
+            <Route path="/login/grc" element={<ProvantGrcSignIn />} />
+            <Route path="/pricing" element={<Navigate to="/store" replace />} />
+            <Route path="/contact" element={<ProvantContactPage />} />
+            <Route path="/consultancy" element={<ProvantConsultancyPage />} />
+            <Route path="/learn" element={<ProvantLearnPage />} />
+            <Route path="/grc" element={<ProvantGrcPage />} />
+            {/* Old addresses of pages folded into the Provant rebuild */}
+            <Route path="/vciso" element={<Navigate to="/consultancy#vciso" replace />} />
+            <Route path="/dora-compliance" element={<Navigate to="/consultancy#dora" replace />} />
+            <Route path="/nis2-compliance" element={<Navigate to="/consultancy#nis2" replace />} />
+            <Route path="/fortifylearn" element={<Navigate to="/learn" replace />} />
+            <Route path="/pbq-engine" element={<Navigate to="/learn" replace />} />
+            <Route path="/fortifyone" element={<Navigate to="/grc" replace />} />
+            <Route path="/store" element={<ProvantStorePage />} />
+            <Route path="/comptia-cysa-plus-labs" element={<ProvantCertPage key="cysa" certKey="cysa" />} />
+            <Route path="/comptia-security-plus-labs" element={<ProvantCertPage key="secplus" certKey="secplus" />} />
+            <Route path="/comptia-network-plus-labs" element={<ProvantCertPage key="netplus" certKey="netplus" />} />
+            <Route path="/comptia-aplus-core1-labs" element={<ProvantCertPage key="aplus_core1" certKey="aplus_core1" />} />
+            <Route path="/comptia-aplus-core2-labs" element={<ProvantCertPage key="aplus_core2" certKey="aplus_core2" />} />
+            <Route path="/what-is-a-comptia-pbq" element={<ProvantPbqPage />} />
+            <Route path="/coming-soon" element={<Navigate to="/" replace />} />
+            <Route path="/privacy-policy" element={<ProvantPrivacyPage />} />
+            <Route path="/terms-of-service" element={<ProvantTermsPage />} />
             
-            <Route path="/fortify-one/dashboard" element={<ProtectedRoute><SecurityDashboard /></ProtectedRoute>} />
-            <Route path="/fortify-one/compliance" element={<ProtectedRoute><ComplianceAssessments /></ProtectedRoute>} />
-            <Route path="/fortify-one/vendor-risk" element={<ProtectedRoute><VendorRiskManagement /></ProtectedRoute>} />
-            <Route path="/fortify-one/vendor-risk/:vendorId" element={<ProtectedRoute><VendorDetailsPage /></ProtectedRoute>} />
-            <Route path="/fortify-one/vendor-assessment/:questionnaireId" element={<ProtectedRoute><VendorAssessmentWizard /></ProtectedRoute>} />
-            <Route path="/fortify-one/vendor-assessment-report/:questionnaireId" element={<ProtectedRoute><VendorAssessmentReport /></ProtectedRoute>} />
-            <Route path="/fortify-one/settings" element={<ProtectedRoute><SecuritySettings /></ProtectedRoute>} />
-            <Route path="/fortify-one/reports" element={<ProtectedRoute><SecurityReports /></ProtectedRoute>} />
-            <Route path="/fortify-one/assessment-report/:id" element={<ProtectedRoute><AssessmentReport /></ProtectedRoute>} />
-            <Route path="/fortify-one/calendar" element={<ProtectedRoute><SecurityCalendar /></ProtectedRoute>} />
 
-            {/* Legacy /security-suite/* redirects → /fortify-one/* */}
-            <Route path="/security-suite" element={<Navigate to="/fortifyone" replace />} />
-            <Route path="/security-suite/login" element={<Navigate to="/fortify-one/login" replace />} />
-            <Route path="/security-suite/signup" element={<Navigate to="/fortify-one/signup" replace />} />
-            <Route path="/security-suite/dashboard" element={<Navigate to="/fortify-one/dashboard" replace />} />
-            <Route path="/security-suite/compliance" element={<Navigate to="/fortify-one/compliance" replace />} />
-            <Route path="/security-suite/vendor-risk" element={<Navigate to="/fortify-one/vendor-risk" replace />} />
-            <Route path="/security-suite/settings" element={<Navigate to="/fortify-one/settings" replace />} />
-            <Route path="/security-suite/reports" element={<Navigate to="/fortify-one/reports" replace />} />
-            <Route path="/security-suite/calendar" element={<Navigate to="/fortify-one/calendar" replace />} />
 
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/admin" element={<ProtectedRoute adminOnly={true}><AdminHomePage /></ProtectedRoute>} />
@@ -169,11 +157,13 @@ function AppContent() {
             <Route path="/admin/plan-logic-guide" element={<ProtectedRoute adminOnly={true}><PlanLogicGuide /></ProtectedRoute>} />
             <Route path="/admin/strategic-roadmap" element={<ProtectedRoute adminOnly={true}><StrategicRoadmap /></ProtectedRoute>} />
             <Route path="/admin/linkedin-marketing" element={<ProtectedRoute adminOnly={true}><LinkedinMarketingGenerator /></ProtectedRoute>} />
+            <Route path="*" element={<ProvantNotFoundPage />} />
           </Routes>
         </main>
       </div>
 
-      {!isAdminPage && <Footer />}
+      {!isAdminPage && isLegacyApp && <Footer />}
+      {isFramedPage && <ProvantFooter />}
       <CookieConsentBanner />
       <Toaster />
     </div>
@@ -207,19 +197,27 @@ function BasketLayer() {
   );
 }
 
+// Everything inside the router. The browser wraps it in BrowserRouter below;
+// the build-time renderer (src/entry-prerender.jsx) wraps it in StaticRouter.
+export function AppShell() {
+  return (
+    <CartProvider>
+      <BasketProvider>
+        <AuthProvider>
+          <AuthErrorInterceptor>
+            <AppContent />
+            <BasketLayer />
+          </AuthErrorInterceptor>
+        </AuthProvider>
+      </BasketProvider>
+    </CartProvider>
+  );
+}
+
 function App() {
   return (
     <Router>
-      <CartProvider>
-        <BasketProvider>
-          <AuthProvider>
-            <AuthErrorInterceptor>
-              <AppContent />
-              <BasketLayer />
-            </AuthErrorInterceptor>
-          </AuthProvider>
-        </BasketProvider>
-      </CartProvider>
+      <AppShell />
     </Router>
   );
 }

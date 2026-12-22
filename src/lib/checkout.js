@@ -15,8 +15,14 @@ const SUPABASE_URL = 'https://kmnbtnfgeadvvkwsdyml.supabase.co';
 const SUPABASE_ANON_KEY =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImttbmJ0bmZnZWFkdnZrd3NkeW1sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzEyMTAxNDEsImV4cCI6MjA4Njc4NjE0MX0.T7yHQmQ3qdobyZEAXoAmDptfrj2yH-ZIJ8RfjNOpEFs';
 
-export async function triggerStripe(basketItems, currentSession) {
-  if (!basketItems?.length || !currentSession) return null;
+// Two ways in, matching the create-checkout-session function:
+//  - signed in: pass the session; the purchase goes on that account;
+//  - not signed in: pass { email }. After payment the stripe-webhook function
+//    adds the purchase to the account with that email, or creates the account
+//    and emails a link to set a password.
+export async function triggerStripe(basketItems, currentSession, guest = null) {
+  const guestEmail = (guest?.email || '').trim().toLowerCase();
+  if (!basketItems?.length || (!currentSession && !guestEmail)) return null;
 
   const isMulti = basketItems.length > 1;
 
@@ -25,9 +31,11 @@ export async function triggerStripe(basketItems, currentSession) {
     headers: {
       'Content-Type': 'application/json',
       apikey: SUPABASE_ANON_KEY,
-      Authorization: `Bearer ${currentSession.access_token}`,
+      // No Authorization header for a guest: the function treats any token as a sign-in.
+      ...(currentSession ? { Authorization: `Bearer ${currentSession.access_token}` } : {}),
     },
     body: JSON.stringify({
+      email: currentSession ? undefined : guestEmail,
       product_key: !isMulti ? basketItems[0] : undefined,
       product_keys: isMulti ? basketItems : undefined,
       cancel_url: `${window.location.origin}/store`,

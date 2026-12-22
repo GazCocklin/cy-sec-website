@@ -157,7 +157,14 @@ export default function ProvantTrainingPage() {
             <div className="ct-group">CertNexus</div>
             <div className="ct-grid ct-grid-3">{nexus.map((c) => <CourseTile key={c.ctaSource} course={c} />)}</div>
           </div>
-          <p style={{ margin: '36px 0 0', color: '#C9D3E2' }}>Studying on your own? That is <Link to="/learn" style={{ color: '#FFFFFF', fontWeight: 700 }}>Provant Learn</Link>: labs, an exam engine and a projected score.</p>
+          <div className="ct-more">
+            <div style={{ flex: '1 1 380px', minWidth: 0 }}>
+              <h3 style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, fontSize: '30px', lineHeight: 1.1, letterSpacing: '-0.025em' }}>Need a course that is not listed?</h3>
+              <p style={{ margin: '10px 0 0', color: '#D5DEEB', maxWidth: '560px' }}>We add courses as clients ask for them. Tell us the certification, the number of people and when you need it.</p>
+            </div>
+            <Link to="/contact?source=training_course_request" style={BTN_BRIGHT}>Tell us what you need</Link>
+          </div>
+          <p style={{ margin: '28px 0 0', color: '#C9D3E2' }}>Studying on your own? That is <Link to="/learn" style={{ color: '#FFFFFF', fontWeight: 700 }}>Provant Learn</Link>: labs, an exam engine and a projected score.</p>
         </div>
       </section>
 

@@ -183,11 +183,12 @@ function AcademyVisual() {
 }
 
 // The courses a card covers, shown above its diagram: the official CompTIA exam roundel where the
-// site already holds one (public/logos), and the course name on a pill where it does not. No mark is
-// shown for Project+, PenTest+, SecurityX, the ISACA certifications or the Cisco exams: the site has
-// no licensed artwork for those yet. The certification body's card shows none at all, because the
+// site holds one (public/logos), and the course name on a pill where it does not. Project+, PenTest+
+// and SecurityX were added on 22 Dec 2026 from Gaz's own CompTIA logo pack (6 April 2026), the same set
+// the other roundels come from. The ISACA certifications and the Cisco exams stay as pills: the site has
+// no licensed artwork for those. The certification body's card shows none at all, because the
 // course mark there is the client's own brand and the card withholds the name.
-const HAS_MARK = ['A+', 'Network+', 'Security+', 'CySA+', 'Cloud+'];
+const HAS_MARK = ['A+', 'Network+', 'Security+', 'CySA+', 'Cloud+', 'Project+', 'PenTest+', 'SecurityX'];
 function Courses({ list }) {
   if (!list) return null;
   return (

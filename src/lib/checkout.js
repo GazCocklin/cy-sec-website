@@ -10,6 +10,7 @@
 // places and they would drift.
 
 import { clearStoredBasket } from '@/lib/catalogue';
+import { trackBeginCheckout } from '@/lib/track';
 
 const SUPABASE_URL = 'https://kmnbtnfgeadvvkwsdyml.supabase.co';
 const SUPABASE_ANON_KEY =
@@ -44,6 +45,7 @@ export async function triggerStripe(basketItems, currentSession, guest = null) {
 
   const data = await res.json();
   if (data?.url) {
+    trackBeginCheckout(basketItems, { guest: !currentSession });
     clearStoredBasket();
     window.location.href = data.url;
   }

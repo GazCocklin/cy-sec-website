@@ -18,6 +18,8 @@ import {
   swapCertToBundle, KEY_LOOKUP,
 } from '@/lib/catalogue';
 
+import { trackAddToBasket } from '@/lib/track';
+
 const BasketContext = createContext(null);
 
 export function useBasket() {
@@ -28,6 +30,8 @@ export function useBasket() {
 
 export function BasketProvider({ children }) {
   const [items, setItems] = useState(() => sanitiseBasket(loadBasket()));
+  const itemsRef = useRef(items);
+  itemsRef.current = items;
   const [isDrawerOpen, setDrawerOpen] = useState(false);
 
   // Element that opened the drawer, so focus can be returned on close.
@@ -55,6 +59,8 @@ export function BasketProvider({ children }) {
   // way the drawer opens, so the button doubles as "view basket".
   const add = useCallback((key) => {
     if (!KEY_LOOKUP[key]) return;
+    // Count the add once, not every time the button is used to reopen the basket.
+    if (!itemsRef.current.includes(key)) trackAddToBasket(key);
     setItems(prev => (prev.includes(key) ? prev : [...prev, key]));
     openDrawer();
   }, [openDrawer]);

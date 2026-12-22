@@ -2,12 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { PartnerBadges } from './Logos';
 import { CERTS } from '@/lib/catalogue';
-
-// Company social profiles, shown in the footer's bottom row.
-const SOCIALS = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/provant-security/' },
-  { label: 'Facebook', href: 'https://www.facebook.com/ProvantSecurity' },
-];
+import { SOCIALS } from './socials';
 
 // Site footer shared by every rebuilt Provant page.
 export default function ProvantFooter() {

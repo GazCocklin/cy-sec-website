@@ -19,7 +19,6 @@ import ProvantGrcPage from '@/provant/ProvantGrcPage';
 import ProvantCertPage from '@/provant/ProvantCertPage';
 import ProvantStorePage from '@/provant/ProvantStorePage';
 import ProvantTrainingPage from '@/provant/ProvantTrainingPage';
-import ProvantAboutPage from '@/provant/ProvantAboutPage';
 import ProvantHomeV2Page from '@/provant/ProvantHomeV2Page';
 import ProvantContactPage from '@/provant/ProvantContactPage';
 import ProvantPbqPage from '@/provant/ProvantPbqPage';
@@ -103,7 +102,8 @@ function AppContent() {
             <Route path="/home-v1" element={<Navigate to="/" replace />} />
             <Route path="/home-v2" element={<Navigate to="/" replace />} />
             <Route path="/training" element={<ProvantTrainingPage />} />
-            <Route path="/about" element={<ProvantAboutPage />} />
+            {/* The About page was removed for the soft launch (22 Dec 2026, Gaz). */}
+            <Route path="/about" element={<Navigate to="/" replace />} />
             <Route path="/training/hybrid" element={<Navigate to="/training" replace />} />
             <Route path="/training/self-study" element={<Navigate to="/training" replace />} />
             <Route path="/training/instructor-led" element={<Navigate to="/training" replace />} />

@@ -127,8 +127,6 @@ export default function ProvantConsultancyPage() {
 <a href="#contact" style={{"color": "#0B1D3A", "fontWeight": "700", "fontSize": "17px", "textDecoration": "underline", "textUnderlineOffset": "6px", "textDecorationThickness": "2px", "padding": "10px 0", "display": "inline-block"}}>Talk to us about a virtual CISO</a>
 </div>
 <div id="own" style={{"flex": "1 1 400px", "minWidth": "0"}}>
-{/* Stock image from Unsplash (free licence), cropped and tinted navy: photo-1567176019727-21d0a58f24e9 by Jud Mackrill. */}
-<div className="sq"><div className="ph vc-photo"><img src="/provant/photos/vciso.jpg" alt="" width="1200" height="640" loading="lazy" /></div></div>
 <div className="vc-card" style={{"background": "#0B1D3A", "color": "#FFFFFF", "overflow": "hidden", "borderRadius": "10px", "boxShadow": "0 34px 70px -28px rgba(11,29,58,.6)"}}>
 <div style={{"display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "12px", "padding": "18px 26px 14px", "fontSize": "15px"}}><div style={{"fontWeight": "700"}}>What a vCISO covers</div><div aria-live="polite" style={{"color": "#B8C4D6", "fontVariantNumeric": "tabular-nums"}}>{summary}</div></div>
 <div className="vl-seg" role="group" aria-label="Choose a level to see what it covers">

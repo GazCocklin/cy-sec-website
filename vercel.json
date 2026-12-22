@@ -98,6 +98,11 @@
       "source": "/security-suite/:path*",
       "destination": "/grc",
       "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "rewrites": [

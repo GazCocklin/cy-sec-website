@@ -64,7 +64,7 @@ export default function ProvantPbqPage() {
             '@type': 'Article',
             headline: 'What is a CompTIA PBQ? — Performance-Based Questions explained',
             description: "A practitioner's guide to CompTIA Performance-Based Questions (PBQs): what they are, how they're scored, why they're harder than multiple choice, and how to prepare.",
-            author: { '@type': 'Person', name: 'Gaz Cocklin' },
+            author: { '@id': ORG['@id'], '@type': 'Organization', name: 'Provant' },
             publisher: { '@id': ORG['@id'], '@type': 'Organization', name: 'Provant', logo: ORG.logo },
             image: SHARE_IMAGE,
             datePublished: '2026-05-03',

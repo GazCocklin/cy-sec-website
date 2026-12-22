@@ -100,12 +100,10 @@ export default function ProvantTrainingPage() {
         <div style={{ ...WRAP, paddingTop: '88px', paddingBottom: '88px' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '36px 56px', alignItems: 'center', justifyContent: 'space-between' }}>
             <div style={{ flex: '1.2 1 420px', minWidth: 0 }}>
-              <h2 style={{ ...H2, fontSize: 'clamp(40px, 5.6vw, 76px)', maxWidth: '860px' }}>CompTIA, {format.label.toLowerCase()}.</h2>
+              <h2 style={{ ...H2, fontSize: 'clamp(40px, 5.6vw, 76px)', maxWidth: '860px' }}>CompTIA, <span style={{ whiteSpace: 'nowrap' }}>{format.label.toLowerCase()}.</span></h2>
               <p style={{ margin: 0, padding: '22px 0 28px', color: '#33425C', maxWidth: '640px' }}>{format.blurb}</p>
               {tabs(false)}
             </div>
-            {/* Stock image from Unsplash (free licence), tinted navy: photo-1776512377708-6b4eb702505e by maks_d. */}
-            <div style={{ flex: '1 1 320px', minWidth: 0, maxWidth: '460px' }}><div className="sq"><div className="ph tr-photo"><img src="/provant/photos/training.jpg" alt="" width="1200" height="640" loading="lazy" /></div></div></div>
           </div>
           <div key={fmt} className="sq-on-load" style={{ borderBottom: '1px solid #C5D0DE', marginTop: '36px' }}>
             {format.comptia.map((c) => <CourseRow key={c.ctaSource} course={c} />)}
@@ -114,9 +112,10 @@ export default function ProvantTrainingPage() {
       </section>
 
       <section style={{ background: '#0B1D3A', color: '#FFFFFF', position: 'relative', overflow: 'hidden' }}>
-        <Tick h={380} color="#16305A" style={{ position: 'absolute', right: '-50px', bottom: '-70px' }} />
+        {/* Stock image from Unsplash (free licence), lightly graded: photo-1776512377708-6b4eb702505e by maks_d. */}
+        <div className="pf pf-r" aria-hidden="true"><img src="/provant/photos/field-room.webp" alt="" width="2400" height="1056" loading="lazy" decoding="async" /></div>
         <div style={{ ...WRAP, position: 'relative', paddingTop: '88px', paddingBottom: '96px' }}>
-          <h2 style={{ ...H2, fontSize: 'clamp(38px, 4.6vw, 62px)', maxWidth: '760px' }}>CertNexus, {format.label.toLowerCase()}.</h2>
+          <h2 style={{ ...H2, fontSize: 'clamp(38px, 4.6vw, 62px)', maxWidth: '760px' }}>CertNexus, <span style={{ whiteSpace: 'nowrap' }}>{format.label.toLowerCase()}.</span></h2>
           <p style={{ margin: 0, padding: '20px 0 36px', color: '#D5DEEB', maxWidth: '600px' }}>Official CertNexus certifications in cybersecurity response and end-user security awareness.</p>
           <div key={fmt} className="sq-on-load" style={{ borderBottom: '1px solid #2B3D5C' }}>
             {nexus.map((c) => <CourseRow key={c.ctaSource} course={c} dark />)}

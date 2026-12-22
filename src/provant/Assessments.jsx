@@ -7,8 +7,9 @@
 // 21 Dec 2026: Gaz found the two-row grid too tall, so the six cards sit in one
 // row the reader moves (see Row.jsx), the same as the case studies.
 //
-// The band photograph is a stock image from Unsplash (free licence), cropped and
-// tinted navy: photo-1454165804606-c3d57bc86b40 by Scott Graham.
+// The photograph behind the heading is a stock image from Unsplash (free licence),
+// lightly graded by tools/grade.py and run full width: photo-1454165804606-c3d57bc86b40
+// by Scott Graham. (22 Dec 2026: it replaced a narrow navy-tinted strip.)
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { DISPLAY, WRAP, H2, LINK, Tick } from './parts';
@@ -52,7 +53,8 @@ export default function Assessments() {
   const row = useRow('.asx-card');
   return (
     <section id="assessments" style={{ background: '#0B1D3A', color: '#FFFFFF', position: 'relative', overflow: 'hidden' }}>
-      <Tick h={420} color="#16305A" style={{ position: 'absolute', right: '-60px', top: '-40px' }} />
+      {/* Stock image from Unsplash (free licence), lightly graded: photo-1454165804606-c3d57bc86b40. */}
+      <div className="pf pf-r pf-top" aria-hidden="true"><img src="/provant/photos/field-desk.webp" alt="" width="2400" height="1056" loading="lazy" decoding="async" /></div>
       <div style={{ ...WRAP, position: 'relative', paddingTop: '72px' }}>
         <div style={{ color: '#35C3DE', fontWeight: 700, fontSize: '16px', paddingBottom: '14px' }}>Assessments · fixed scope</div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px 64px', alignItems: 'flex-end', justifyContent: 'space-between', paddingBottom: '32px' }}>
@@ -62,7 +64,6 @@ export default function Assessments() {
             <RowControls row={row} total={TYPES.length} noun="assessment" dark />
           </div>
         </div>
-        <div className="sq"><div className="ph asx-photo"><img src="/provant/photos/assessments.jpg" alt="" width="1800" height="480" loading="lazy" /></div></div>
       </div>
       <div ref={row.ref} className="crow asx-row" tabIndex={0} role="region" aria-label="Assessments. Use the arrow keys to move along the row.">
         {TYPES.map((t, i) => (

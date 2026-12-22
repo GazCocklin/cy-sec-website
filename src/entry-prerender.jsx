@@ -8,7 +8,7 @@ import { AppShell } from '@/App';
 import { CERTS } from '@/lib/catalogue';
 
 export const ROUTES = [
-  '/', '/consultancy', '/learn', '/grc', '/store', '/training', '/about', '/contact',
+  '/', '/consultancy', '/learn', '/grc', '/store', '/training', '/contact',
   '/what-is-a-comptia-pbq', '/privacy-policy', '/terms-of-service', '/login',
   ...CERTS.map((c) => c.landingPage),
 ];

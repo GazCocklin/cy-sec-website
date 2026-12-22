@@ -27,7 +27,6 @@
 
 ## Company
 
-- [About](/about): Who runs Provant and the experience behind it.
 - [Contact](/contact): Enquiries about consultancy, training, Provant Learn or Provant GRC.
 - [Privacy policy](/privacy-policy): How personal data is collected, used and protected. UK GDPR.
 - [Terms of service](/terms-of-service): Terms for provant.co.uk and Provant Learn.

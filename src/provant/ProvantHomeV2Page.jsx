@@ -7,7 +7,7 @@ import ExplainerPhone from './ExplainerPhone';
 import { HeroV2, ClientsV2, ConsultVisual, LearnVisual, GrcVisual, TrainingVisual } from './homeV2';
 import './provant.css';
 
-// The homepage: the first Provant homepage (kept at /home-v1) with a moving, layered hero and
+// The homepage: the first Provant homepage (retired; /home-v1 now redirects to /) with a moving, layered hero and
 // layered visuals in the three product rows (see homeV2.jsx). Everything else is
 // the same markup as ProvantHomePage.
 // The phone version of the explainer (className "exm") is hand-built here; it has no canvas design yet.

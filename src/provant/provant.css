@@ -139,11 +139,11 @@
 .hv-caret{display:inline-block;width:8px;height:15px;background:#35C3DE;vertical-align:-2px;margin-left:1px;animation:hvblink 1s steps(1) infinite}
 @keyframes hvblink{50%{opacity:0}}
 .hv-clients{padding-top:44px !important;padding-bottom:56px !important;box-sizing:border-box}
-@media (min-width:1001px){.hv-clients{padding-top:112px !important}}
+@media (min-width:1001px){.hv-clients{padding-top:56px !important}}
 @media (max-width:1000px){
   .hv-grid{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:32px !important}
   .hv-stage{height:min(118vw,740px);margin-bottom:-170px;align-self:auto}
-  .hv-clients{padding-top:130px !important}
+  .hv-clients{padding-top:44px !important}
 }
 @media (max-width:620px){
   .hv-stage{height:auto;margin-bottom:-176px;display:flex;flex-direction:column}
@@ -154,7 +154,7 @@
   .hv-b{order:2;margin-top:-34px;margin-right:22px}
   .hv-c{order:3;margin-top:-26px;margin-left:24%}
   .hv-term{font-size:10.5px !important;padding:12px 14px 14px !important;height:150px}
-  .hv-clients{padding-top:200px !important}
+  .hv-clients{padding-top:40px !important}
 }
 /* Layered visuals in the product rows */
 .lv{position:relative;padding-bottom:72px}

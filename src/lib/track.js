@@ -1,0 +1,54 @@
+// One place for measurement. Every event goes to two destinations:
+//   - Google Analytics / Google Ads through gtag, which honours the cookie choice
+//     (index.html sets consent to denied until the visitor accepts);
+//   - Vercel Web Analytics, which uses no cookies and counts every visit.
+// Never pass a name, email address or anything typed into a form.
+import { inject, track as vercelTrack } from '@vercel/analytics';
+import { lookup, basketTotal } from '@/lib/catalogue';
+
+let started = false;
+
+// Called once from main.jsx, in the browser only.
+export function startAnalytics() {
+  if (started || typeof window === 'undefined') return;
+  started = true;
+  inject();
+  // Any link out to Provant Learn (Start free, a taster, sign in) is the hand-off
+  // to the product, so count it wherever it sits on the site.
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href*="fortifylearn.co.uk"], a[href*="learn.provant.co.uk"]');
+    if (a) track('learn_click', { label: (a.textContent || '').trim().slice(0, 60), page: window.location.pathname });
+  }, { capture: true });
+}
+
+// name: a GA4 event name. ga: the GA4 parameters. flat: the same facts as plain
+// values, because Vercel accepts only strings, numbers and booleans.
+export function track(name, flat = {}, ga = flat) {
+  if (typeof window === 'undefined') return;
+  try { if (typeof window.gtag === 'function') window.gtag('event', name, ga); } catch { /* measurement must never break the page */ }
+  try { vercelTrack(name, flat); } catch { /* as above */ }
+}
+
+function gaItems(keys) {
+  return keys.map((k) => {
+    const item = lookup(k);
+    return { item_id: k, item_name: item ? `${item.cert.short} ${item.config.label}` : k, price: item ? item.config.price : 0, quantity: 1 };
+  });
+}
+
+export function trackAddToBasket(key) {
+  const item = lookup(key);
+  const value = item ? item.config.price : 0;
+  track('add_to_cart', { item: key, value }, { currency: 'GBP', value, items: gaItems([key]) });
+}
+
+// value is what the buyer will be charged, after bundle pricing.
+export function trackBeginCheckout(keys, { guest }) {
+  const value = basketTotal(keys);
+  track('begin_checkout', { items: keys.join(','), value, guest: !!guest }, { currency: 'GBP', value, items: gaItems(keys) });
+}
+
+export function trackEnquiry({ topic, regarding, source }) {
+  const facts = { topic: topic || 'none', regarding: regarding || '', source: source || '' };
+  track('generate_lead', facts);
+}

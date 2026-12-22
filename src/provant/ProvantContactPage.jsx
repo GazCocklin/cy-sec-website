@@ -5,6 +5,7 @@ import ProvantFooter from './ProvantFooter';
 import useProvantPage from './useProvantPage';
 import { Band, Tick, TickField, Wordmark, TICK } from './parts';
 import { courseForSource } from './trainingData';
+import { trackEnquiry } from '@/lib/track';
 import './provant.css';
 
 // Contact page in the Provant identity. The submission path is the same as the
@@ -119,6 +120,7 @@ export default function ProvantContactPage() {
       // Non-blocking: the submission never fails because an email did.
       supabase.functions.invoke('send-contact-confirmation', { headers: { 'x-contact-secret': CONTACT_FORM_SECRET }, body: payload })
         .catch((emailErr) => { console.warn('Contact email failed to send:', emailErr); });
+      trackEnquiry({ topic: form.interest, regarding: form.about.trim(), source: new URLSearchParams(window.location.search).get('source') });
       setSubmitted(true);
     } catch {
       setErrors({ _global: 'Something went wrong and your message was not sent. Please try again, or email support@provant.co.uk.' });

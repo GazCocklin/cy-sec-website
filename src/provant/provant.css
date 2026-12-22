@@ -648,3 +648,62 @@
 @media (max-width:480px){.ct{padding:16px;gap:14px}.ct-mark{width:60px;height:60px}.ct-mark img{max-width:52px;max-height:52px}}
 .ct-grid:not(.ct-grid-3) .ct:last-child:nth-child(odd){grid-column:1/-1}
 .ct-more{display:flex;flex-wrap:wrap;gap:22px 48px;align-items:center;justify-content:space-between;margin-top:40px;padding:28px 0;border-top:1px solid #35C3DE;border-bottom:1px solid #2B3D5C}
+
+/* ── Sign-in, 22-Dec-2026: product screens and the chooser ─────────────────── */
+.si-kick{margin:0 0 18px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#35C3DE}
+.si-shot{margin:40px 0 0;max-width:520px;border:1px solid #2B3D5C;border-radius:12px;overflow:hidden;background:#F1F5F9;aspect-ratio:16 / 9;box-shadow:0 30px 60px -30px #071225}
+.si-shot.dk{background:#0B1D3A}
+.si-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+.si-pitch > :nth-child(3){animation-delay:.14s}.si-pitch > :nth-child(4){animation:si-in .8s .22s cubic-bezier(.2,.8,.2,1) backwards}
+.si-brand{display:flex;align-items:flex-end;gap:9px}
+.si-brand span{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:500;font-size:22px;line-height:.9;letter-spacing:-.01em;color:#0891B2}
+.si-state{display:inline-flex;align-items:center;gap:8px;margin:28px 0 0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;color:#0E7490}
+.si a.si-go-a{display:flex;align-items:center;justify-content:center;margin-top:26px;color:#fff;text-decoration:none}
+.si a.si-link{color:#0E7490}
+.si-grc .si-big path{fill:#122849}
+
+.sx{position:relative;overflow:hidden;min-height:100vh;background:#0B1D3A;color:#fff;font-family:'Red Hat Text',system-ui,sans-serif;font-size:18px;line-height:1.5}
+.sx-in{position:relative;min-height:100vh;box-sizing:border-box;max-width:1200px;margin:0 auto;padding:44px 40px 36px;display:flex;flex-direction:column;justify-content:space-between;gap:44px}
+.sx-mark{display:inline-block;align-self:flex-start}
+.sx-h{margin:0;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:900;font-size:clamp(34px,4.6vw,64px);line-height:1;letter-spacing:-.04em}
+.sx-h span{color:#35C3DE}
+.sx-p{margin:18px 0 0;font-size:clamp(18px,1.5vw,21px);color:#D5DEEB}
+.sx-doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.sx a.sx-door{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:#fff;color:#0B1D3A;text-decoration:none;border:1px solid #2B3D5C;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s;animation:si-in .7s .1s cubic-bezier(.2,.8,.2,1) backwards}
+.sx a.sx-door + a.sx-door{animation-delay:.2s}
+.sx a.sx-door-dk{background:#071225;color:#fff}
+.sx a.sx-door:hover,.sx a.sx-door:focus-visible{transform:translateY(-6px);border-color:#35C3DE}
+.sx a.sx-door:focus-visible{outline:3px solid #35C3DE;outline-offset:3px}
+.sx-shot{display:block;aspect-ratio:16 / 7;overflow:hidden;background:#F1F5F9;border-bottom:1px solid #C5D0DE}
+.sx-door-dk .sx-shot{background:#0B1D3A;border-bottom-color:#2B3D5C}
+.sx-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.sx-door:hover .sx-shot img{transform:scale(1.03)}
+.sx-body{position:relative;display:flex;flex-direction:column;padding:26px 30px 28px}
+.sx-who{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#0E7490}
+.sx-door-dk .sx-who{color:#35C3DE}
+.sx-name{margin-top:10px;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:900;font-size:clamp(28px,2.8vw,38px);line-height:1.05;letter-spacing:-.03em}
+.sx-line{margin-top:8px;font-size:17px;color:#33425C;max-width:36ch}
+.sx-door-dk .sx-line{color:#C9D3E2}
+.sx-go{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-weight:700;font-size:18px;color:#0E7490}
+.sx-door-dk .sx-go{color:#35C3DE}
+.sx-go svg{transition:transform .25s cubic-bezier(.2,.8,.2,1)}.sx-door:hover .sx-go svg{transform:translateX(5px)}
+.sx-state{position:absolute;top:26px;right:30px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;color:#C9D3E2;border:1px solid #2B3D5C;border-radius:999px;padding:3px 12px}
+.sx-base{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+.sx a.si-out{display:inline-flex;align-items:center;gap:10px;color:#35C3DE;font-weight:700;font-size:17px;text-decoration:none;animation:none}
+.sx .si-foot a{color:#C9D3E2;text-decoration:none;font-weight:500}.sx .si-foot a:hover{color:#fff;text-decoration:underline}
+@media (max-width:900px){
+  .si-kick{margin-bottom:10px;font-size:13px}
+  .si-shot{display:none}
+  .si a.si-out{display:inline-flex;font-size:15px}
+  .si-side-in{gap:18px}
+}
+@media (max-width:760px){
+  .sx-in{padding:28px 20px 28px;gap:30px}
+  .sx-doors{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:28px}
+  .sx-shot{display:none} /* both doors on one phone screen */
+  .sx-body{padding:20px 22px 22px}
+  .sx-state{top:20px;right:22px}
+  .sx-who{max-width:70%}
+}
+@media (max-height:820px) and (min-width:901px){.si-shot{max-width:400px;margin-top:28px}}
+@media (prefers-reduced-motion:reduce){.sx a.sx-door,.si-pitch > :nth-child(4){animation:none}.sx a.sx-door:hover{transform:none}}

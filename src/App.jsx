@@ -12,7 +12,7 @@ import { triggerStripe } from '@/lib/checkout';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ProvantNotFoundPage from '@/provant/ProvantNotFoundPage';
-import ProvantLoginPage from '@/provant/ProvantLoginPage';
+import ProvantLoginPage, { ProvantLearnSignIn, ProvantGrcSignIn } from '@/provant/ProvantLoginPage';
 import ProvantConsultancyPage from '@/provant/ProvantConsultancyPage';
 import ProvantLearnPage from '@/provant/ProvantLearnPage';
 import ProvantGrcPage from '@/provant/ProvantGrcPage';
@@ -119,6 +119,8 @@ function AppContent() {
             <Route path="/security-suite/*" element={<Navigate to="/grc" replace />} />
             {/* The Provant sign-in page. It signs the visitor in and hands the session to the product they use. */}
             <Route path="/login" element={<ProvantLoginPage />} />
+            <Route path="/login/learn" element={<ProvantLearnSignIn />} />
+            <Route path="/login/grc" element={<ProvantGrcSignIn />} />
             <Route path="/pricing" element={<Navigate to="/store" replace />} />
             <Route path="/contact" element={<ProvantContactPage />} />
             <Route path="/consultancy" element={<ProvantConsultancyPage />} />

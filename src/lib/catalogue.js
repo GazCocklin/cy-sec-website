@@ -27,13 +27,15 @@ export const BASKET_KEY = 'cysec_basket';
 //
 // KEEP IN SYNC with the live database. Verify with canon.audit.live_state_mcq_pool
 // and canon.audit.live_state_pbq_pool, never from memory or from this comment.
-// Figures below verified 21-Aug-2026.
+// Figures below verified against the live database 22-Dec-2026: every cert has
+// 1,000 study and 1,000 exam MCQs; both A+ Cores have ten published, for-sale
+// labs; A+ Core 2 still has no exam-pool PBQs, so its Exam Mode cannot run yet.
 export const CONTENT = {
   netplus:     { mcqStudy: 1000, mcqExam: 1000, pbqExam: 50, sellableLabs: 10 },
   secplus:     { mcqStudy: 1000, mcqExam: 1000, pbqExam: 50, sellableLabs: 10 },
-  cysa:        { mcqStudy: 1024, mcqExam:  537, pbqExam: 51, sellableLabs: 10 },
-  aplus_core1: { mcqStudy: 1000, mcqExam: 1000, pbqExam: 50, sellableLabs:  0 },
-  aplus_core2: { mcqStudy: 1000, mcqExam:    0, pbqExam:  0, sellableLabs:  0 },
+  cysa:        { mcqStudy: 1000, mcqExam: 1000, pbqExam: 51, sellableLabs: 10 },
+  aplus_core1: { mcqStudy: 1000, mcqExam: 1000, pbqExam: 50, sellableLabs: 10 },
+  aplus_core2: { mcqStudy: 1000, mcqExam: 1000, pbqExam:  0, sellableLabs: 10 },
 };
 
 const num = v => Number(v).toLocaleString('en-GB');
@@ -64,6 +66,10 @@ export function mcqIncludesLine(certKey) {
 export function studyCountLabel(certKey) {
   return `${num(CONTENT[certKey]?.mcqStudy || 0)} Qs`;
 }
+
+// The note shown beside anything still flagged comingSoon. Today that is only
+// what includes the A+ Core 2 Exam Engine. Keep it true to CONTENT above.
+export const SOON_NOTE = 'Timed Exam Mode for A+ Core 2 is still being authored. Everything else here is available now, and Exam Mode unlocks on your account when it ships.';
 
 // Labs line. Reads 0 for certs whose lab packs are still in authoring, so the
 // "10 hands-on PBQ labs" claim can never render on an A+ page.
@@ -198,13 +204,12 @@ export const CERTS = [
   // ── A+ Core 1 (220-1201) ───────────────────────────────────────────────────
   // Wired 25-Apr-2026. Updated 25-Apr-2026 to current CompTIA exam codes
   // (220-1201/-1202 superseded the 1101/1102 cycle). Stripe prices live; webhook
-  // PACK_LABELS + PREP_BUNDLE_EXPANSION already cover both Cores. Content is
-  // sparse at launch, so lab SKUs stay comingSoon: true — ribbon shows
-  // "LAUNCHING SOON", buyable but honest about content state. 21-Aug-2026:
-  // aplus_core1_exam un-flagged — Core 1 has a full exam pool (1,000 exam MCQs
-  // + 50 exam PBQs) and exam-start v11 carries its V15 domain weights, so the
-  // Exam Engine genuinely works. Core 1 LABS remain in authoring. Core 2 stays
-  // fully flagged: it has no exam pool at all, so Exam Mode cannot run. No per-Core
+  // PACK_LABELS + PREP_BUNDLE_EXPANSION already cover both Cores.
+  // 22-Dec-2026: the ten labs on each Core are published and for sale, so the
+  // four lab packs and everything on Core 1 are no longer comingSoon. What
+  // stays flagged is anything that includes the Core 2 Exam Engine (its own
+  // SKU, the Core 2 Prep Bundle and A+ Complete): Core 2 has exam MCQs but no
+  // exam-pool PBQs, so Exam Mode cannot run there yet. No per-Core
   // Complete Labs SKU (the £64.99 dual-core mega bundle below covers all-in).
   // Dedicated landing page: /comptia-aplus-core1-labs.
   {
@@ -222,7 +227,7 @@ export const CERTS = [
     ],
     pack1: {
       key: 'aplus_core1_pack', label: 'Foundation Labs', sub: 'First 5 labs · foundations', price: 19.99, thumbnail: '/screenshots/fl-cysa-cli.png',
-      kind: 'labs', meta: '5 PBQ labs', comingSoon: true,
+      kind: 'labs', meta: '5 PBQ labs',
       highlights: [
         'Mobile device sync & connectivity',
         'Network cable & port troubleshooting',
@@ -233,7 +238,7 @@ export const CERTS = [
     },
     pack2: {
       key: 'aplus_core1_pack_2', label: 'Advanced Labs', sub: 'Next 5 labs · advanced', price: 19.99, thumbnail: '/screenshots/fl-fortiguard.png',
-      kind: 'labs', meta: '5 PBQ labs', isNew: true, comingSoon: true,
+      kind: 'labs', meta: '5 PBQ labs', isNew: true,
       highlights: [
         'Wireless AP misconfiguration',
         'Printer & peripheral fault diagnosis',
@@ -243,7 +248,7 @@ export const CERTS = [
       ],
     },
     exam:      { key: 'aplus_core1_exam',         label: 'Exam Engine',      sub: examSubLine('aplus_core1'),   price: 24.99,                            kind: 'mock',   meta: 'Mock exam + study', thumbnail: null },
-    prepBundle:{ key: 'aplus_core1_prep_bundle',  label: 'Exam Prep Bundle', sub: 'Labs + Exam Engine',    price: 39.99, rrp: 64.97, saving: 24.98, kind: 'bundle', meta: 'Most popular',      thumbnail: null, comingSoon: true },
+    prepBundle:{ key: 'aplus_core1_prep_bundle',  label: 'Exam Prep Bundle', sub: 'Labs + Exam Engine',    price: 39.99, rrp: 64.97, saving: 24.98, kind: 'bundle', meta: 'Most popular',      thumbnail: null },
   },
   // ── A+ Core 2 (220-1202) ───────────────────────────────────────────────────
   // Dedicated landing page: /comptia-aplus-core2-labs.
@@ -257,12 +262,12 @@ export const CERTS = [
     includes: [
       'Operating systems, Windows admin',
       'Security, software troubleshooting',
-      'Mock exam engine — Study Mode + Exam Mode',
+      'Exam engine: Study Mode now, Exam Mode still being authored',
       'Lifetime access',
     ],
     pack1: {
       key: 'aplus_core2_pack', label: 'Foundation Labs', sub: 'First 5 labs · foundations', price: 19.99, thumbnail: '/screenshots/fl-linux-cli.png',
-      kind: 'labs', meta: '5 PBQ labs', comingSoon: true,
+      kind: 'labs', meta: '5 PBQ labs',
       highlights: [
         'Windows account & permission audit',
         'Defender quarantine & malware response',
@@ -273,7 +278,7 @@ export const CERTS = [
     },
     pack2: {
       key: 'aplus_core2_pack_2', label: 'Advanced Labs', sub: 'Next 5 labs · advanced', price: 19.99, thumbnail: '/screenshots/fl-netscan.png',
-      kind: 'labs', meta: '5 PBQ labs', isNew: true, comingSoon: true,
+      kind: 'labs', meta: '5 PBQ labs', isNew: true,
       highlights: [
         'Phishing incident response procedure',
         'Mobile MDM & wipe-on-loss policy',
@@ -367,8 +372,63 @@ export function priceOf(key) {
 export function savingOf(key) {
   return KEY_LOOKUP[key]?.config.saving || 0;
 }
-export function basketTotal(items) {
+// ── What the buyer actually pays ─────────────────────────────────────────────
+// create-checkout-session swaps parts for the cheaper bundle before it charges
+// (canon.pricing.collapse_logic). These three tables are a copy of that
+// function's COMPLETE_COLLAPSE, PREP_BUNDLE_COLLAPSE and APLUS_MEGA_COLLAPSE,
+// used ONLY to show the buyer the amount they will be charged. The basket
+// still posts raw keys and the server still decides. If the server tables
+// change, change these in the same piece of work.
+const COMPLETE_COLLAPSE = {
+  netplus_complete: ['netplus_pack', 'netplus_pack_2'],
+  secplus_complete: ['secplus_pack', 'secplus_pack_2'],
+  cysa_complete:    ['cysa_pack',    'cysa_pack_2'],
+};
+const PREP_BUNDLE_COLLAPSE = {
+  netplus_prep_bundle: ['netplus_complete', 'netplus_exam'],
+  secplus_prep_bundle: ['secplus_complete', 'secplus_exam'],
+  cysa_prep_bundle:    ['cysa_complete',    'cysa_exam'],
+  aplus_core1_prep_bundle: ['aplus_core1_pack', 'aplus_core1_pack_2', 'aplus_core1_exam'],
+  aplus_core2_prep_bundle: ['aplus_core2_pack', 'aplus_core2_pack_2', 'aplus_core2_exam'],
+};
+const APLUS_MEGA_COLLAPSE = [
+  ['aplus_core1_pack', 'aplus_core1_pack_2', 'aplus_core1_exam', 'aplus_core2_pack', 'aplus_core2_pack_2', 'aplus_core2_exam'],
+  ['aplus_core1_prep_bundle', 'aplus_core2_prep_bundle'],
+];
+
+// The keys the buyer is charged for, after the same three passes the server runs.
+export function chargedKeys(items) {
+  let keys = [...new Set(items || [])];
+  for (const table of [COMPLETE_COLLAPSE, PREP_BUNDLE_COLLAPSE]) {
+    for (const [whole, parts] of Object.entries(table)) {
+      if (parts.every(k => keys.includes(k)) && !keys.includes(whole)) {
+        keys = keys.filter(k => !parts.includes(k));
+        keys.push(whole);
+      }
+    }
+  }
+  if (!keys.includes('aplus_complete')) {
+    for (const pattern of APLUS_MEGA_COLLAPSE) {
+      if (pattern.every(k => keys.includes(k))) {
+        keys = keys.filter(k => !pattern.includes(k));
+        keys.push('aplus_complete');
+        break;
+      }
+    }
+  }
+  return keys;
+}
+// Sum of the prices as listed, before any bundle price is applied.
+export function listTotal(items) {
   return (items || []).reduce((t, k) => t + priceOf(k), 0);
+}
+// The amount the buyer pays at checkout.
+export function basketTotal(items) {
+  return listTotal(chargedKeys(items));
+}
+// How much the bundle price takes off the listed prices (0 when nothing applies).
+export function bundleDiscount(items) {
+  return Math.max(0, Math.round((listTotal(items) - basketTotal(items)) * 100) / 100);
 }
 export function formatPrice(n) {
   return `£${Number(n).toFixed(2)}`;
@@ -382,8 +442,8 @@ export function lookup(key) {
 // holds neither that cert's Exam Engine nor its Prep Bundle — i.e. exactly when
 // switching to the bundle would actually save the customer money.
 //
-// This is where the £24.98 saving is communicated: at the moment it becomes
-// relevant, rather than as a permanent discount badge on every card.
+// The drawer states what the switch costs on top of the basket as it stands
+// (extra) as well as the saving against buying every part separately.
 const LABS_OPTIONS = ['pack1', 'pack2', 'complete'];
 
 export function bundleUpsellFor(items) {
@@ -404,12 +464,19 @@ export function bundleUpsellFor(items) {
     // Never upsell a bundle we are openly describing as not yet ready.
     if (bundle.comingSoon) continue;
 
+    // What this cert's lines cost today, at the price the buyer would be charged.
+    const certKeys = LABS_OPTIONS.map(o => cert[o]?.key).filter(k => k && keys.includes(k));
+    const extra = Math.round((bundle.price - basketTotal(certKeys)) * 100) / 100;
+    // Only offer the switch when it adds something for a sensible step up.
+    if (extra <= 0) continue;
+
     return {
       certKey: cert.key,
       certShort: cert.short,
       bundleKey: bundle.key,
       bundlePrice: bundle.price,
       saving: bundle.saving,
+      extra,
     };
   }
   return null;
@@ -461,7 +528,7 @@ export function individualFor(certKey) {
 
   return rows.map(r => ({
     ...r,
-    note: r.config.comingSoon ? 'Launching soon' : r.note,
+    note: r.config.comingSoon ? 'Exam Mode to follow' : r.note,
   }));
 }
 

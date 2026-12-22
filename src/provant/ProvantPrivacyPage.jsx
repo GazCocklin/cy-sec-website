@@ -157,13 +157,13 @@ export default function ProvantPrivacyPage() {
 
             <section>
               <h2 className="text-2xl font-bold text-slate-900 mb-3">8. Cookies and similar technologies</h2>
-              <p>Cy-sec.co.uk uses cookies for the following purposes:</p>
+              <p>Provant.co.uk uses cookies for the following purposes:</p>
               <ul className="list-disc pl-6 mt-3 space-y-2">
                 <li><strong className="text-slate-900">Strictly necessary</strong> — required for the site to work, including authentication and shopping basket state. These are always on.</li>
-                <li><strong className="text-slate-900">Analytics</strong> — Google Analytics (G-LRMVJPVBMZ) helps us understand how visitors use the site. These are loaded only if you accept analytics cookies via the consent banner.</li>
-                <li><strong className="text-slate-900">Marketing</strong> — LinkedIn Insight Tag and Meta (Facebook) Pixel help us measure advertising effectiveness and reach relevant audiences. These are loaded only if you accept marketing cookies via the consent banner.</li>
+                <li><strong className="text-slate-900">Analytics</strong> — Google Analytics (G-LRMVJPVBMZ) helps us understand how visitors use the site. The Google tag loads with analytics and advertising storage switched off, and sets analytics cookies only if you accept via the consent banner. Until you accept, it can send Google limited signals that a page was viewed, without cookies.</li>
+                <li><strong className="text-slate-900">Marketing</strong> — Google Ads conversion measurement, the LinkedIn Insight Tag and the Meta (Facebook) Pixel help us measure advertising effectiveness and reach relevant audiences. Google Ads cookies are set, and the LinkedIn and Meta scripts are loaded, only if you accept via the consent banner.</li>
               </ul>
-              <p className="mt-3">You can change your cookie preferences at any time via the cookie settings link on the site, or by clearing cookies in your browser.</p>
+              <p className="mt-3">You can change your choice at any time with the Cookie settings link at the foot of every page, or by clearing cookies in your browser. If you withdraw an earlier acceptance, we remove the analytics and marketing cookies this site set.</p>
             </section>
 
             <section>

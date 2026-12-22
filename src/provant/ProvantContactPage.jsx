@@ -4,6 +4,7 @@ import { supabase } from '@/lib/customSupabaseClient';
 import ProvantFooter from './ProvantFooter';
 import useProvantPage from './useProvantPage';
 import { Band, Tick, TickField, Wordmark, TICK } from './parts';
+import { courseForSource } from './trainingData';
 import './provant.css';
 
 // Contact page in the Provant identity. The submission path is the same as the
@@ -53,21 +54,39 @@ function BriefRow({ label, value, placeholder, done, needed }) {
   );
 }
 
-function interestFromSource() {
-  if (typeof window === 'undefined') return '';
+// What the visitor was looking at when they chose to enquire. `interest` is the
+// topic chip to pre-select; `about` is the course, format or assessment, shown in
+// an editable field and sent as the first line of the message; `waitlist` marks
+// the short early-access form. An unknown or missing source gives the plain form.
+const ASSESSMENT_NAMES = {
+  maturity: 'Security maturity assessment', caf: 'NCSC CAF assessment', architecture: 'Security architecture review',
+  threat: 'Threat modelling and attack paths', dora: 'DORA readiness', nis2: 'NIS2 readiness',
+};
+function contextFromSource() {
+  const none = { interest: '', about: '', waitlist: false };
+  if (typeof window === 'undefined') return none;
   const src = new URLSearchParams(window.location.search).get('source') || '';
-  if (src === 'assessment_dora') return 'dora';
-  if (src === 'assessment_nis2') return 'nis2';
-  if (src.startsWith('assessment')) return 'assessment';
-  if (src.startsWith('grc')) return 'fortifyone';
-  if (src.startsWith('vciso')) return 'vciso';
-  return '';
+  if (!src) return none;
+  if (src.startsWith('assessment')) {
+    const id = src.replace(/^assessment_?/, '');
+    const interest = id === 'dora' || id === 'nis2' ? id : 'assessment';
+    return { interest, about: ASSESSMENT_NAMES[id] || '', waitlist: false };
+  }
+  if (src === 'grc_early_access') return { interest: 'fortifyone', about: 'Early access to Provant GRC', waitlist: true };
+  if (src.startsWith('grc')) return { interest: 'fortifyone', about: '', waitlist: false };
+  if (src.startsWith('vciso')) return { interest: 'vciso', about: '', waitlist: false };
+  if (src === 'training_programme') return { interest: 'training', about: 'A training programme built for us', waitlist: false };
+  if (src === 'training_course_request') return { interest: 'training', about: 'A course that is not listed', waitlist: false };
+  const course = courseForSource(src);
+  if (course) return { interest: 'training', about: `${course.name}, ${course.format}`, waitlist: false };
+  return none;
 }
 
 export default function ProvantContactPage() {
   useProvantPage();
   // Links such as /contact?source=assessment_caf pre-select the matching interest.
-  const [form, setForm] = useState(() => ({ name: '', email: '', company: '', phone: '', interest: interestFromSource(), message: '' }));
+  const [context] = useState(contextFromSource);
+  const [form, setForm] = useState(() => ({ name: '', email: '', company: '', phone: '', interest: context.interest, about: context.about, message: '' }));
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -78,7 +97,7 @@ export default function ProvantContactPage() {
     if (!form.name.trim()) e.name = 'Please enter your name.';
     if (!form.email.trim()) e.email = 'Please enter your email.';
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = 'Please enter a valid email address.';
-    if (!form.message.trim()) e.message = "Please tell us what you're looking for.";
+    if (!form.message.trim() && !context.waitlist) e.message = "Please tell us what you're looking for.";
     return e;
   };
 
@@ -89,7 +108,10 @@ export default function ProvantContactPage() {
     setSubmitting(true);
     const payload = {
       name: form.name.trim(), email: form.email.trim(), company: form.company.trim() || null,
-      phone: form.phone.trim() || null, interest: form.interest || null, message: form.message.trim(),
+      phone: form.phone.trim() || null, interest: form.interest || null,
+      // The course, format or assessment travels as the first line of the message,
+      // so it reaches the saved enquiry and the notification email unchanged.
+      message: [form.about.trim() && `Regarding: ${form.about.trim()}`, form.message.trim()].filter(Boolean).join('\n\n'),
     };
     try {
       const { error } = await supabase.from('contact_submissions').insert([{ ...payload, status: 'new' }]);
@@ -111,7 +133,7 @@ export default function ProvantContactPage() {
 
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim());
   const interestLabel = (INTERESTS.find((i) => i.value === form.interest) || {}).label || '';
-  const need = [!!form.name.trim(), emailOk, !!form.message.trim()];
+  const need = [!!form.name.trim(), emailOk, !!form.message.trim() || context.waitlist];
   const ready = need.filter(Boolean).length;
   const firstName = form.name.trim().split(/\s+/)[0];
 
@@ -124,7 +146,7 @@ export default function ProvantContactPage() {
         <TickField id="tf-contact-stage" />
         <div className="cb-stage" ref={stage}>
           <div className="cb-left">
-            <div className="cb-kick">Book a consultation</div>
+            <div className="cb-kick">{context.waitlist ? 'Provant GRC early access' : 'Book a consultation'}</div>
             <h1 className="cb-h1">Tell us what you need to <span>prove.</span></h1>
             {submitted ? (
               <div role="status" className="cb-thanks">
@@ -133,7 +155,7 @@ export default function ProvantContactPage() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="cb-form">
-                <p className="cb-lede">An audit date, a board question or an exam. Start with a conversation.</p>
+                <p className="cb-lede">{context.waitlist ? 'Leave your name and email and we will tell you when early access opens.' : 'An audit date, a board question or an exam. Start with a conversation.'}</p>
                 <fieldset className="cb-about">
                   <legend>What is it about?<span> optional</span></legend>
                   <div className="cb-chips">
@@ -163,8 +185,13 @@ export default function ProvantContactPage() {
                     <input id="c-phone" type="tel" autoComplete="tel" value={form.phone} onChange={(e) => set('phone', e.target.value)} />
                   </Field>
                 </div>
-                <Field id="c-message" label="What do you need?" error={errors.message}>
-                  <textarea id="c-message" rows={5} value={form.message} onChange={(e) => set('message', e.target.value)} aria-required="true" aria-invalid={!!errors.message} aria-describedby={errors.message ? 'c-message-err' : undefined} />
+                {context.about && (
+                  <Field id="c-about" label="Regarding" optional>
+                    <input id="c-about" type="text" value={form.about} onChange={(e) => set('about', e.target.value)} />
+                  </Field>
+                )}
+                <Field id="c-message" label={context.waitlist ? 'Anything we should know?' : 'What do you need?'} optional={context.waitlist} error={errors.message}>
+                  <textarea id="c-message" rows={5} value={form.message} onChange={(e) => set('message', e.target.value)} aria-required={context.waitlist ? undefined : 'true'} aria-invalid={!!errors.message} aria-describedby={errors.message ? 'c-message-err' : undefined} />
                 </Field>
                 {errors._global && <p role="alert" className="cb-global">{errors._global}</p>}
                 <div className="cb-send">
@@ -187,8 +214,8 @@ export default function ProvantContactPage() {
               <BriefRow label="From" value={form.name.trim()} placeholder="Your name" done={need[0]} needed />
               <BriefRow label="Reply to" value={form.email.trim()} placeholder="Your email" done={need[1]} needed />
               <BriefRow label="Organisation" value={form.company.trim()} placeholder="Optional" done={!!form.company.trim()} />
-              <BriefRow label="About" value={interestLabel} placeholder="Optional" done={!!interestLabel} />
-              <BriefRow label="What you need" value={form.message.trim().slice(0, 160)} placeholder="A sentence or two is enough" done={need[2]} needed />
+              <BriefRow label="About" value={[interestLabel, form.about.trim()].filter(Boolean).join(': ')} placeholder="Optional" done={!!interestLabel || !!form.about.trim()} />
+              <BriefRow label="What you need" value={form.message.trim().slice(0, 160)} placeholder={context.waitlist ? 'Optional' : 'A sentence or two is enough'} done={context.waitlist ? !!form.message.trim() : need[2]} needed={!context.waitlist} />
               <div className="cb-meter">
                 <div className="cb-meter-bar">{need.map((ok, i) => <span key={i} className={ok ? 'on' : ''} />)}</div>
                 <div className="cb-meter-t">{submitted ? 'Sent to Provant' : ready === 3 ? 'Ready to send' : `${ready} of 3 needed`}</div>

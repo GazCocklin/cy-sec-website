@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import Seo from './Seo';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useBasket } from '@/hooks/useBasket';
-import { STORE_CERT_TABS, featuredFor, individualFor, formatPrice, CERTS } from '@/lib/catalogue';
+import { STORE_CERT_TABS, featuredFor, individualFor, formatPrice, CERTS, SOON_NOTE } from '@/lib/catalogue';
 import ProvantFooter from './ProvantFooter';
 import useProvantPage from './useProvantPage';
 import { Band, Tick, ProvantBuy, DISPLAY, WRAP, H2, LINK, BTN_BRIGHT } from './parts';
@@ -15,11 +15,19 @@ import './provant.css';
 // bundle. /store?cert=<key> opens that certification directly.
 export default function ProvantStorePage() {
   useProvantPage();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const rawCert = searchParams.get('cert');
   const paramCert = STORE_CERT_TABS.some((t) => t.key === rawCert) ? rawCert : null;
   const [activeCert, setActiveCert] = useState(paramCert || 'netplus');
   useEffect(() => { if (paramCert) setActiveCert(paramCert); }, [paramCert]);
+  // Choosing a tab writes it to the address, so a refresh or a copied link
+  // opens the same certification.
+  const chooseCert = (key) => {
+    setActiveCert(key);
+    const next = new URLSearchParams(searchParams);
+    next.set('cert', key);
+    setSearchParams(next, { replace: true, preventScrollReset: true });
+  };
   const { openDrawer, count } = useBasket();
   const cert = CERTS.find((c) => c.key === activeCert);
   const featured = featuredFor(activeCert);
@@ -50,7 +58,7 @@ export default function ProvantStorePage() {
             {STORE_CERT_TABS.map((t) => {
               const active = t.key === activeCert;
               return (
-                <button key={t.key} type="button" role="tab" aria-selected={active} onClick={() => setActiveCert(t.key)}
+                <button key={t.key} type="button" role="tab" aria-selected={active} onClick={() => chooseCert(t.key)}
                   style={{ minHeight: '52px', padding: '0 18px 0 12px', display: 'inline-flex', alignItems: 'center', gap: '10px', borderRadius: '8px', cursor: 'pointer', fontFamily: DISPLAY, fontWeight: 800, fontSize: '18px', background: active ? '#0B1D3A' : 'transparent', color: active ? '#FFFFFF' : '#0B1D3A', border: '1px solid #0B1D3A' }}>
                   <ExamLogo cert={t.key} size={30} />{t.short}
                 </button>
@@ -65,14 +73,14 @@ export default function ProvantStorePage() {
           {featured && (
             <div key={activeCert} className="pop" style={{ flex: '1 1 400px', minWidth: 0, background: '#0B1D3A', color: '#FFFFFF', borderRadius: '10px', boxShadow: '0 34px 70px -28px rgba(11,29,58,.6)', padding: '44px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '16px', alignItems: 'flex-start', position: 'relative', overflow: 'hidden' }}>
               <Tick h={200} color="#16305A" style={{ position: 'absolute', right: '-24px', top: '-20px' }} />
-              <div style={{ position: 'relative', color: '#35C3DE', fontWeight: 700, fontSize: '16px' }}>{featured.comingSoon ? 'Launching soon' : 'Recommended'}</div>
+              <div style={{ position: 'relative', color: '#35C3DE', fontWeight: 700, fontSize: '16px' }}>{featured.comingSoon ? 'Exam Mode to follow' : 'Recommended'}</div>
               <h2 style={{ ...H2, position: 'relative', fontSize: 'clamp(32px, 3.6vw, 46px)' }}>{featured.cardTitle || `${cert?.short} ${featured.label}`}</h2>
               <div style={{ position: 'relative', color: '#D5DEEB' }}>{featured.sub}</div>
               <div style={{ position: 'relative', display: 'flex', alignItems: 'baseline', gap: '16px', flexWrap: 'wrap' }}>
                 <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 'clamp(64px, 7vw, 92px)', lineHeight: 1, letterSpacing: '-0.035em' }}>{formatPrice(featured.price)}</div>
                 {featured.rrp && <div style={{ color: '#C9D3E2', textDecoration: 'line-through' }}>{formatPrice(featured.rrp)}</div>}
               </div>
-              {featured.comingSoon && <div style={{ position: 'relative', color: '#C9D3E2', maxWidth: '460px', fontSize: '16px' }}>Content for this bundle is still being authored. You can buy now at the early-bird price and everything unlocks as it ships.</div>}
+              {featured.comingSoon && <div style={{ position: 'relative', color: '#C9D3E2', maxWidth: '460px', fontSize: '16px' }}>{SOON_NOTE}</div>}
               <div style={{ position: 'relative' }}><ProvantBuy productKey={featured.key} /></div>
             </div>
           )}

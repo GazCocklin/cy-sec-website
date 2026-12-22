@@ -190,7 +190,8 @@ function AcademyVisual() {
 const HAS_MARK = ['A+', 'Network+', 'Security+', 'CySA+', 'Cloud+', 'Project+', 'PenTest+', 'SecurityX'];
 // Certification marks from the bodies' own sites, fetched 22 Dec 2026 on Gaz's say that he has
 // authority to use them: ISACA's certification icons (isaca.org) and Cisco's certification badges
-// (Cisco's pages on credly.com). All are drawn for a light page, so each sits on a white plate.
+// (Cisco's pages on credly.com). All are drawn for a light page, so each sits on a white disc the same
+// size as a CompTIA roundel: the marks then read as one set, and none of them is recoloured.
 const OTHER_MARK = {
   CISM: ['/logos/isaca-cism.svg', 'ISACA CISM'],
   CRISC: ['/logos/isaca-crisc.svg', 'ISACA CRISC'],
@@ -253,7 +254,7 @@ const CASES = [
     // and Jun 2026 versions): "launching cyber practitioner and leadership courses; directed the ...
     // CompTIA Academy and ISACA-aligned training programs". The CV has nothing on skills mapping, so
     // the card does not claim it. The organisation is not named.
-    sector: 'Defence organisation', Visual: AcademyVisual, courses: ['CompTIA', 'ISACA'], own: false,
+    sector: 'Defence organisation', Visual: AcademyVisual, courses: ['Security+', 'CySA+', 'CISM'], own: false,
     title: 'An in-house certification academy for a defence workforce',
     problem: 'A defence organisation needed to build cyber security skills across its own workforce, from new practitioners to the people leading them, without sending everyone out to commercial courses.',
     done: 'Cyber practitioner and leadership courses launched, and an in-house academy directed for CompTIA certifications alongside ISACA-aligned programmes. Led by one of our instructors in a defence role. This one was not a Provant engagement.',

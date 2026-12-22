@@ -20,8 +20,8 @@
 //   Accelerated courses      an accelerated-learning training company, ongoing
 //   Academy curriculum       a talent academy provider, 2025 (curriculum design, not delivery)
 //
-// A sixth, skills mapping for a defence training organisation, is held back: no record of
-// it was found to write from, and it is work for a current employer.
+//   In-house academy         a defence organisation (added 22 Dec 2026 from Gaz's CV at his request; not
+//                            Cy-Sec's work, and the card and the section intro both say so)
 //
 // The diagrams show how each piece of work was put together, not its results, and the
 // section says they are illustrative. No photographs here on purpose (22 Dec 2026: fewer,
@@ -150,6 +150,38 @@ function CurriculumVisual() {
   );
 }
 
+// 6. Workforce academy: two programmes feeding two levels of course. Drawn from the CV only; no
+// course list, numbers or dates are known, so none are shown.
+function AcademyVisual() {
+  const left = [[62, 'CompTIA academy'], [128, 'ISACA-aligned']];
+  const right = [[62, 'Practitioner courses'], [128, 'Leadership courses']];
+  return (
+    <svg viewBox="0 0 400 200" role="img" aria-label="Diagram: a CompTIA academy and ISACA-aligned programmes feeding practitioner and leadership courses for one workforce">
+      {left.map(([y, t], i) => (
+        <g key={t}>
+          <g className="cv-rise" style={{ '--d': `${i * 0.15}s` }}>
+            <rect x="14" y={y - 18} width="128" height="36" rx="8" fill="#071225" stroke="#8FA1BD" />
+            <text x="78" y={y + 5} textAnchor="middle" style={{ ...HEAD, fontSize: 12 }}>{t}</text>
+          </g>
+          <line className="cv-draw" style={{ '--d': `${0.4 + i * 0.12}s` }} x1="142" y1={y} x2="178" y2="95" stroke="#8FA1BD" strokeWidth="1.5" pathLength="1" />
+        </g>
+      ))}
+      <g className="cv-rise" style={{ '--d': '.7s' }}>
+        <rect x="178" y="72" width="62" height="46" rx="8" fill="#35C3DE" />
+        <text x="209" y="92" textAnchor="middle" style={{ ...HEAD, fontSize: 11, fill: '#0B1D3A' }}>One</text>
+        <text x="209" y="107" textAnchor="middle" style={{ ...HEAD, fontSize: 11, fill: '#0B1D3A' }}>workforce</text>
+      </g>
+      {right.map(([y, t], i) => (
+        <g key={t}>
+          <line className="cv-draw" style={{ '--d': `${1 + i * 0.12}s` }} x1="240" y1="95" x2="268" y2={y} stroke="#35C3DE" strokeWidth="2" pathLength="1" />
+          <text className="cv-rise" style={{ ...TXT, fontSize: 12.5, '--d': `${1.15 + i * 0.12}s` }} x="274" y={y + 4}>{t}</text>
+        </g>
+      ))}
+      <text x="14" y="184" style={TXT}>Run in-house</text>
+    </svg>
+  );
+}
+
 // The courses a card covers, shown above its diagram: the official CompTIA exam roundel where the
 // site already holds one (public/logos), and the course name on a pill where it does not. No mark is
 // shown for Project+, PenTest+, SecurityX, the ISACA certifications or the Cisco exams: the site has
@@ -203,6 +235,17 @@ const CASES = [
     done: 'An independent technical review of the labs: each lab worked through in two review passes, its answer key checked, and a report returned to the authors.',
     tags: ['Courseware', 'Lab review', 'Key checking'],
   },
+  {
+    // The one card that is not Provant's own client work, and it says so. Source: Gaz's CV (Nov 2026
+    // and Jun 2026 versions): "launching cyber practitioner and leadership courses; directed the ...
+    // CompTIA Academy and ISACA-aligned training programs". The CV has nothing on skills mapping, so
+    // the card does not claim it. The organisation is not named.
+    sector: 'Defence organisation', Visual: AcademyVisual, courses: ['CompTIA', 'ISACA'], own: false,
+    title: 'An in-house certification academy for a defence workforce',
+    problem: 'A defence organisation needed to build cyber security skills across its own workforce, from new practitioners to the people leading them, without sending everyone out to commercial courses.',
+    done: 'Cyber practitioner and leadership courses launched, and an in-house academy directed for CompTIA certifications alongside ISACA-aligned programmes. Led by one of our instructors in a defence role. This one was not a Provant engagement.',
+    tags: ['Workforce development', 'In-house academy', 'Practitioner to leadership'],
+  },
 ];
 
 const LABEL = { fontSize: '13px', fontWeight: 700, color: '#0E7490', paddingBottom: '4px' };
@@ -230,7 +273,7 @@ export default function TrainingCases() {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px 64px', alignItems: 'flex-end', justifyContent: 'space-between' }}>
           <h2 style={{ ...H2, fontSize: 'clamp(40px, 5.6vw, 76px)', flex: '1 1 420px', minWidth: 0 }}>Training case studies.</h2>
           <div style={{ flex: '1 1 320px', minWidth: 0, maxWidth: '460px' }}>
-            <p style={{ margin: 0, color: '#33425C' }}>Training we designed and delivered for our own clients. Names are withheld. The diagrams are illustrative.</p>
+            <p style={{ margin: 0, color: '#33425C' }}>Training we designed and delivered for our own clients, and one programme an instructor of ours led in a defence role. Names are withheld. The diagrams are illustrative.</p>
             <RowControls row={row} total={CASES.length} noun="case study" />
           </div>
         </div>

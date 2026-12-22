@@ -59,7 +59,7 @@ export default function ProvantHomeV2Page() {
 
   return (
     <div className="pv">
-      <Seo title="Provant | Security you can prove" description="Security consultancy, training and a GRC platform from one UK firm. Virtual CISO, assessments, training programmes, CompTIA exam practice and Provant GRC." path="/" jsonLd={[ORG, { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Provant', publisher: { '@id': ORG['@id'] }, inLanguage: 'en-GB' }]} />
+      <Seo preloadImage="/provant/photos/hero-office.webp" title="Provant | Security you can prove" description="Security consultancy, training and a GRC platform from one UK firm. Virtual CISO, assessments, training programmes, CompTIA exam practice and Provant GRC." path="/" jsonLd={[ORG, { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Provant', publisher: { '@id': ORG['@id'] }, inLanguage: 'en-GB' }]} />
       <div style={{"background": "#F1F5F9", "color": "#0B1D3A", "fontFamily": "'Red Hat Text', system-ui, sans-serif", "fontSize": "18px", "lineHeight": "1.5"}}>
 
 <HeroV3 />

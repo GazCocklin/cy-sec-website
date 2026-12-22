@@ -18,7 +18,8 @@ export const ORG = {
   slogan: 'Security you can prove.',
 };
 
-export default function Seo({ title, description, path, type = 'website', shareTitle, noindex = false, jsonLd = [] }) {
+// preloadImage: the page's first large picture, fetched early so it is not left waiting behind the scripts.
+export default function Seo({ title, description, path, type = 'website', shareTitle, noindex = false, jsonLd = [], preloadImage }) {
   const url = `${SITE}${path === '/' ? '/' : path}`;
   const blocks = (Array.isArray(jsonLd) ? jsonLd : [jsonLd]).filter(Boolean);
   return (
@@ -27,6 +28,7 @@ export default function Seo({ title, description, path, type = 'website', shareT
       <title>{title}</title>
       <meta name="description" content={description} />
       {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+      {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
       <meta property="og:site_name" content="Provant" />
       <meta property="og:locale" content="en_GB" />
       <meta property="og:type" content={type} />

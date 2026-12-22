@@ -4,8 +4,8 @@
 // "Provant homepage: office windows hero".
 //
 // Photographs are free-licence Unsplash images, regraded (desaturated, navy shadows, grain):
-//   hero-office.jpg    Bruno BD, images.unsplash.com/photo-1772059409102-86d89782265b (extended into a dark wall above and below)
-//   explainer-room.jpg Nastuh Abootalebi, images.unsplash.com/photo-1497366858526-0766cadbe8fa (shows faintly through the explainer's navy)
+//   hero-office.webp   Bruno BD, images.unsplash.com/photo-1772059409102-86d89782265b (extended into a dark wall above and below)
+//   explainer-room.webp Nastuh Abootalebi, images.unsplash.com/photo-1497366858526-0766cadbe8fa (shows faintly through the explainer's navy)
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { TICK, WRAP, Wordmark } from './parts';
@@ -33,7 +33,7 @@ export function HeroV3() {
       <svg ref={ph} className="hv3-ph" viewBox="0 70 2600 1690" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
         <defs><filter id="hv3soft" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="30" /></filter></defs>
         <g className="hv3-push">
-          <image href="/provant/photos/hero-office.jpg" width="2600" height="1760" />
+          <image href="/provant/photos/hero-office.webp" width="2600" height="1760" />
           {LAMPS.map(([x, y, w, h], i) => <rect key={`${x}-${y}`} className="hv3-lamp" x={x} y={y} width={w} height={h} fill="#051121" filter="url(#hv3soft)" style={{ animationDelay: `${0.45 + i * 0.6}s` }} />)}
         </g>
       </svg>
@@ -42,7 +42,7 @@ export function HeroV3() {
         <h1>Security you can <em>prove.</em></h1>
         <div className="hv3-row">
           <div><p>Security consultancy, training and a GRC platform from one UK firm.</p><small>Authorised CompTIA and CertNexus partner.</small></div>
-          <div className="hv3-cta"><a className="hv3-btn hv3-teal" href="#contact">Book a consultation</a><a className="hv3-btn hv3-line" href="#explainer">See what we do</a></div>
+          <div className="hv3-cta"><Link className="hv3-btn hv3-teal" to="/contact">Book a consultation</Link><a className="hv3-btn hv3-line" href="#explainer">See what we do</a></div>
         </div>
       </div></div>
     </header>
@@ -55,7 +55,7 @@ const BASE = [['Govern', 46, 78], ['Protect', 54, 86], ['Detect', 34, 72], ['Res
 const ROWS = [
   ['/consultancy', 'Consultancy', null, 'A virtual CISO for the ongoing job, and assessments that show where you stand.'],
   ['/training', 'Training', null, 'Training programmes for organisations and training providers. We write the curriculum, build the course and teach it.'],
-  ['/learn', 'Provant Learn', 'learn', 'Hands-on CompTIA exam preparation. It projects your score before exam day and shows the three domains to fix first.'],
+  ['/learn', 'Provant Learn', 'learn', 'Hands-on CompTIA exam preparation. Timed mock exams give you a score and the three domains to fix first.'],
   ['/grc', 'Provant GRC', 'grc', 'Where a small business runs its security: see where you stand, fix what matters first, and prove it.'],
 ];
 

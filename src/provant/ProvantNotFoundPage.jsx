@@ -11,7 +11,7 @@ const PLACES = [
   ['/consultancy', 'Consultancy', 'Virtual CISO and assessments'],
   ['/learn', 'Provant Learn', 'CompTIA exam practice'],
   ['/grc', 'Provant GRC', 'Run your security and prove it'],
-  ['/training', 'Training', 'CompTIA and CertNexus courses'],
+  ['/training', 'Training', 'Programmes designed, built and taught'],
 ];
 
 export default function ProvantNotFoundPage() {

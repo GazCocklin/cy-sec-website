@@ -55,9 +55,10 @@ const EXAM = {
   aplus_core1: '/logos/comptia-aplus.svg',
   aplus_core2: '/logos/comptia-aplus.svg',
 };
-const BY_NAME = [['SecurityX', '/logos/comptia-securityx.svg'], ['PenTest+', '/logos/comptia-pentest-plus.svg'], ['Project+', '/logos/comptia-project-plus.svg'], ['Network+', '/logos/comptia-network-plus.svg'], ['Security+', '/logos/comptia-security-plus.svg'], ['CySA+', '/logos/comptia-cysa-plus.svg'], ['Cloud+', '/logos/comptia-cloud-plus.svg'], ['AI Essentials', '/logos/comptia-ai-essentials.svg'], ['A+', '/logos/comptia-aplus.svg']];
+const BY_NAME = [['CFR-A', '/logos/certnexus-cfr-a.png'], ['(CFR)', '/logos/certnexus-cfr.png'], ['CyberSAFE', '/logos/certnexus-cybersafe.png'], ['SecurityX', '/logos/comptia-securityx.svg'], ['PenTest+', '/logos/comptia-pentest-plus.svg'], ['Project+', '/logos/comptia-project-plus.svg'], ['Network+', '/logos/comptia-network-plus.svg'], ['Security+', '/logos/comptia-security-plus.svg'], ['CySA+', '/logos/comptia-cysa-plus.svg'], ['Cloud+', '/logos/comptia-cloud-plus.svg'], ['AI Essentials', '/logos/comptia-ai-essentials.svg'], ['A+', '/logos/comptia-aplus.svg']];
 
-// The CompTIA exam roundel for a catalogue cert key, or for a course name.
+// The exam mark for a catalogue cert key, or for a course name: CompTIA roundels, and the three
+// CertNexus badges (from certnexus.com, 22 Dec 2026).
 // Decorative by default: the exam is always named in text beside it.
 export function ExamLogo({ cert, name, size = 56, style }) {
   const src = cert ? EXAM[cert] : (BY_NAME.find(([n]) => (name || '').includes(n)) || [])[1];

@@ -11,7 +11,7 @@ export const ORG = {
   '@type': 'Organization',
   '@id': `${SITE}/#organization`,
   name: 'Provant',
-  legalName: 'Cy-Sec Awareness and Consultancy Ltd',
+  legalName: 'Provant Security Ltd',
   url: `${SITE}/`,
   logo: { '@type': 'ImageObject', url: `${SITE}/provant/provant-logo.svg` },
   email: 'support@provant.co.uk',

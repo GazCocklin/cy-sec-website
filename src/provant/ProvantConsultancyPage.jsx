@@ -4,7 +4,8 @@ import { Link } from 'react-router-dom';
 import ProvantNav from './ProvantNav';
 import ProvantFooter from './ProvantFooter';
 import useProvantPage, { prefersStill } from './useProvantPage';
-import { ConsultStage, useRevealAll } from './homeV2';
+import { useRevealAll } from './homeV2';
+import ConsultJourney from './ConsultJourney';
 import Assessments from './Assessments';
 import CaseStudies from './CaseStudies';
 import RetainerStart from './RetainerStart';
@@ -114,7 +115,7 @@ export default function ProvantConsultancyPage() {
 <a href="#assessments" style={{"display": "flex", "flexWrap": "wrap", "alignItems": "baseline", "gap": "4px 20px", "borderTop": "1px solid #2B3D5C", "padding": "18px 0", "color": "#FFFFFF", "textDecoration": "none"}}><span style={{"flex": "0 0 96px", "color": "#35C3DE", "fontWeight": "700", "fontSize": "15px"}}>Fixed scope</span><span style={{"flex": "1 1 200px", "minWidth": "0", "fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "800", "fontSize": "clamp(24px, 2.3vw, 30px)", "lineHeight": "1.1", "letterSpacing": "-0.02em"}}>Assessments</span><span style={{"color": "#D5DEEB", "fontSize": "18px"}}>scoped to you</span></a>
 </div>
 </div>
-<ConsultStage />
+<ConsultJourney />
 </div>
 </section>
 

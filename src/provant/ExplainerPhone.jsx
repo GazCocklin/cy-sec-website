@@ -20,7 +20,7 @@ const ASKS = [
 ];
 // left %, top px, tilt deg, drop-in offset (x px, y px)
 const POS = [[0, 0, -3, -40, -60], [50, 22, 2.5, 50, -70], [3, 104, 2, -60, -30], [47, 132, -2.5, 60, -40], [-1, 210, -2, -50, 40], [51, 238, 3, 60, 30], [4, 316, 2.5, -40, 70], [46, 344, -3, 50, 80]];
-const LINES = [['Consultancy', 'vCISO and assessments'], ['Learn', 'Workforce training'], ['GRC', 'Risk and compliance']];
+const LINES = [['Consultancy', 'vCISO and assessments'], ['Training', 'Programmes and exam practice'], ['GRC', 'Risk and compliance']];
 const OUTS = [['Audit ready', 'Evidence in place before the date'], ['A board report', 'Risk in plain language'], ['A certified team', 'Passed, not just trained']];
 const SPRING = 'cubic-bezier(.2,1.4,.4,1)';
 
@@ -28,7 +28,7 @@ const ExplainerPhone = forwardRef(function ExplainerPhone({ t }, ref) {
   const gone = t >= 10;
   const head = t < 10 ? ['Everyone wants', 'proof.'] : t < 15 ? ['Provant steps', 'in.'] : ['Security you can', 'prove.'];
   return (
-    <div ref={ref} className="exm" role="img" aria-label="How Provant works. Demands for proof arrive from every direction: the auditor, the board, the regulator, customers, the insurer, procurement, the exam board and your own team. Provant steps in with Consultancy, Learn and GRC. The result is proof you can show: audit ready, a board report, and a certified team.">
+    <div ref={ref} className="exm" role="img" aria-label="How Provant works. Demands for proof arrive from every direction: the auditor, the board, the regulator, customers, the insurer, procurement, the exam board and your own team. Provant steps in with Consultancy, Training and GRC. The result is proof you can show: audit ready, a board report, and a certified team.">
       <div aria-hidden="true" className="exm-stage">
         <svg className="exm-tick" viewBox="-2 -742 701 742"><path fill="#16305A" d={TICK} /></svg>
         <div key={head[1]} className="exm-head" style={{ fontFamily: DISPLAY }}>{head[0]} <span style={{ color: '#35C3DE' }}>{head[1]}</span></div>

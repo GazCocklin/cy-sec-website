@@ -738,3 +738,47 @@
 .cvm-n b{display:block;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:900;font-size:clamp(44px,5vw,64px);line-height:.9;letter-spacing:-.04em;color:#35C3DE}
 .cvm-n span{display:block;font-size:13px;line-height:1.3;color:#D5DEEB;padding-top:8px}
 @media (max-width:640px){.case-vis.case-vis-fill svg{max-height:260px}.cvm svg{max-height:210px}.cvn-big{font-size:104px}.cvn-what{font-size:22px}.cvs-m strong{display:none}}
+
+/* ── Consultancy hero journey (ConsultJourney.jsx), 22-Dec-2026 ─────────────── */
+.cj{position:relative;height:600px;opacity:0;transform:translateY(24px);transition:opacity .8s .2s,transform .9s .2s cubic-bezier(.2,.8,.2,1)}
+.cj.cj-on{opacity:1;transform:none}
+.cj-route{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cj-route path{fill:none;stroke:#2B3D5C;stroke-width:2;stroke-dasharray:5 8;vector-effect:non-scaling-stroke}
+.cj-fill{transition:clip-path .65s linear}
+.cj-fill path{stroke:#35C3DE;stroke-width:3;stroke-dasharray:none}
+.cj-stop{position:absolute;display:flex;align-items:center;gap:16px;width:84%;transform:translateY(-50%)}
+.cj-1{left:9%;top:66px;margin-left:-22px}
+.cj-2{right:9%;top:270px;margin-right:-22px;flex-direction:row-reverse}
+.cj-3{left:9%;top:492px;margin-left:-22px}
+.cj-node{flex:none;width:44px;height:44px;border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#0B1D3A;border:2px solid #2B3D5C;color:#8FA1BD;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:16px;font-weight:700;transition:background-color .4s,border-color .4s,color .4s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.cj-lit .cj-node{background:#35C3DE;border-color:#35C3DE;color:#0B1D3A;transform:scale(1.08)}
+.cj-card{flex:1 1 0;min-width:0;border-radius:12px;padding:14px 20px 12px;opacity:.38;transform:translateY(6px);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 34px 70px -24px rgba(1,6,16,.85)}
+.cj-lit .cj-card{opacity:1;transform:none}
+.cj-white{background:#fff;color:#0B1D3A}
+.cj-dark{background:#071225;color:#fff;border:1px solid #2B3D5C}
+.cj-k{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#0E7490;padding-bottom:8px}
+.cj-dark .cj-k{color:#35C3DE}
+.cj-ask{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:21px;line-height:1.2;letter-spacing:-.01em;min-height:2.4em;display:flex;align-items:center;animation:cj-ask .5s cubic-bezier(.2,.8,.2,1)}
+.cj-note{font-size:14px;color:#33425C;padding-top:6px}
+.cj-row{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid #2B3D5C;padding:8px 0;font-size:15px}
+.cj-white .cj-row{border-top-color:#DCE4EE}
+.cj-row span{color:#B8C4D6}
+.cj-row b{font-weight:700;text-align:right;opacity:0;transform:translateX(8px);transition:opacity .4s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.cj-row.in b{opacity:1;transform:none}
+.cj-tick b{text-align:left;opacity:.35;transform:none}
+.cj-tick svg{flex:none;clip-path:inset(0 100% 0 0);transition:clip-path .4s cubic-bezier(.2,.7,.2,1)}
+.cj-tick.in svg{clip-path:inset(0 0 0 0)}
+.cj-proof{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:5px 12px;border-radius:999px;background:#35C3DE;color:#0B1D3A;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:14px;opacity:0;transform:scale(.9);transform-origin:left center;transition:opacity .4s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.cj-done .cj-proof{opacity:1;transform:none}
+@keyframes cj-ask{from{opacity:0;transform:translateY(8px)}}
+@media (max-width:1099px){
+  .cj{height:auto;max-width:520px;padding-left:22px;box-sizing:border-box}
+  .cj-route{display:none}
+  .cj > div{border-left:2px dashed #2B3D5C;display:flex;flex-direction:column;gap:18px;padding:4px 0}
+  .cj-stop,.cj-1,.cj-2,.cj-3{position:relative;left:auto;right:auto;top:auto;width:auto;margin:0 0 0 -23px;flex-direction:row;align-items:flex-start;transform:none}
+  .cj-ask{min-height:0;font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){.cj,.cj-fill,.cj-card,.cj-node,.cj-row b,.cj-tick svg,.cj-proof{transition:none}.cj-ask{animation:none}}
+/* Homepage Training visual */
+@media (max-width:620px){.lv-train{padding-bottom:0}.lv-train .lv-over-br{position:relative;right:auto;bottom:auto;width:auto;margin:-150px -12px 0 28px}}
+@media (max-width:620px){.lv-consult .lv-base{--pb:168px}}

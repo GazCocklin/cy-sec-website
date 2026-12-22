@@ -290,7 +290,7 @@ export function HeroV2() {
             <span className="hv-word" style={{ '--i': 1 }}>you can</span>{' '}
             <span className="hv-word" style={{ '--i': 2, color: '#35C3DE' }}>prove.</span>
           </h1>
-          <p className="hv-fade" style={{ '--i': 3, margin: 0, fontSize: 'clamp(19px, 1.6vw, 22px)', lineHeight: 1.4, color: '#D5DEEB', maxWidth: '500px' }}>Security consultancy, certification training and a GRC platform from one UK firm.</p>
+          <p className="hv-fade" style={{ '--i': 3, margin: 0, fontSize: 'clamp(19px, 1.6vw, 22px)', lineHeight: 1.4, color: '#D5DEEB', maxWidth: '500px' }}>Security consultancy, training and a GRC platform from one UK firm.</p>
           <div className="hv-fade" style={{ '--i': 4, display: 'flex', gap: '12px 28px', flexWrap: 'wrap', alignItems: 'center' }}>
             <a href="#contact" style={{ ...BTN_BRIGHT }}>Book a consultation</a>
             <a href="#advisory" style={{ ...LINK, color: '#FFFFFF' }}>See what we do</a>
@@ -337,7 +337,8 @@ export function Reveal({ children, className = '', style }) {
   return <div ref={ref} className={`rv${seen ? ' rv-on' : ''} ${className}`} style={style}>{children}</div>;
 }
 
-const OWNS = ['Security strategy and roadmap', 'Risk assessment and management', 'Compliance and governance', 'Board-level reporting'];
+// The six areas on the Consultancy page, in its order. Both levels (Lead, Embedded) cover all six.
+const OWNS = ['Security strategy and roadmap', 'Risk assessment and management', 'Compliance and governance', 'Incident response planning', 'Security team leadership', 'Board-level reporting'];
 
 export function ConsultVisual() {
   const ref = useRef(null);
@@ -345,22 +346,52 @@ export function ConsultVisual() {
   const n = useStepper(seen, OWNS.length, 380, 500);
   return (
     <div ref={ref} className={`lv lv-consult${seen ? ' lv-on' : ''}`}>
-      <div className="lv-base" style={{ background: '#0B1D3A', color: '#FFFFFF', padding: '48px 44px 168px', boxSizing: 'border-box', position: 'relative', overflow: 'hidden' }}>
+      <div className="lv-base" style={{ background: '#0B1D3A', color: '#FFFFFF', padding: '48px 44px var(--pb, 300px)', boxSizing: 'border-box', position: 'relative', overflow: 'hidden' }}>
         <svg aria-hidden="true" viewBox="-2 -742 701 742" style={{ position: 'absolute', right: '-30px', bottom: '-40px', height: '300px', width: 'auto' }}><path fill="#16305A" d={TICK} /></svg>
         <div style={{ position: 'relative', fontFamily: DISPLAY, fontWeight: 900, fontSize: 'clamp(30px, 3.4vw, 48px)', lineHeight: 1.08, letterSpacing: '-0.025em', display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <div>Strategy.</div><div>Governance.</div><div>Risk ownership.</div><div style={{ color: '#35C3DE' }}>Without a full-time hire.</div>
         </div>
       </div>
-      <div className="lv-over lv-over-br" role="img" aria-label="What your virtual CISO owns: security strategy and roadmap, risk assessment and management, compliance and governance, board-level reporting">
+      <div className="lv-over lv-over-br" role="img" aria-label="What a virtual CISO covers, at two levels, Lead or Embedded: security strategy and roadmap, risk assessment and management, compliance and governance, incident response planning, security team leadership, board-level reporting">
         <div aria-hidden="true" style={{ background: '#FFFFFF', color: '#0B1D3A', borderRadius: '10px', padding: '18px 22px 8px', boxShadow: '0 30px 60px -24px rgba(11,29,58,.55)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', alignItems: 'baseline', paddingBottom: '10px' }}>
-            <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '17px' }}>What your vCISO owns</div>
+            <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '17px' }}>What a vCISO covers</div>
             <div style={{ fontSize: '14px', color: '#33425C', fontVariantNumeric: 'tabular-nums' }}>{n} of {OWNS.length}</div>
           </div>
           {OWNS.map((o, i) => (
-            <div key={o} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '14px', borderTop: '1px solid #DCE4EE', padding: '11px 0', fontSize: '16px', fontWeight: 500 }}>
+            <div key={o} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '14px', borderTop: '1px solid #DCE4EE', padding: '9px 0', fontSize: '16px', fontWeight: 500 }}>
               <span>{o}</span>
               <Tick h={15} style={{ clipPath: i < n ? 'inset(0 0 0 0)' : 'inset(0 100% 0 0)', transition: 'clip-path .4s cubic-bezier(.2,.7,.2,1)' }} />
+            </div>
+          ))}
+          <div style={{ borderTop: '1px solid #DCE4EE', padding: '10px 0 6px', fontSize: '14px', color: '#33425C' }}>Two levels: Lead or Embedded</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Homepage Training section: the three things the Training page leads with, in type,
+// over the three figures from that page's hero and case studies.
+const TRAINED = [['1,000+', 'people trained'], ['12', 'cohorts on one hybrid programme'], ['+45', 'delegate NPS in 2026']];
+export function TrainingVisual() {
+  const ref = useRef(null);
+  const seen = useSeen(ref, 0.35);
+  const n = useStepper(seen, TRAINED.length, 420, 500);
+  return (
+    <div ref={ref} className={`lv lv-train${seen ? ' lv-on' : ''}`}>
+      <div className="lv-base" style={{ background: '#FFFFFF', color: '#0B1D3A', border: '1px solid #C5D0DE', padding: '48px 44px 190px', boxSizing: 'border-box', position: 'relative', overflow: 'hidden' }}>
+        <svg aria-hidden="true" viewBox="-2 -742 701 742" style={{ position: 'absolute', right: '-30px', top: '-50px', height: '280px', width: 'auto' }}><path fill="#F1F5F9" d={TICK} /></svg>
+        <div style={{ position: 'relative', fontFamily: DISPLAY, fontWeight: 900, fontSize: 'clamp(34px, 4vw, 56px)', lineHeight: 1.04, letterSpacing: '-0.03em', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <div>Designed.</div><div>Built.</div><div style={{ color: '#0891B2' }}>Taught.</div>
+        </div>
+      </div>
+      <div className="lv-over lv-over-br" role="img" aria-label="Training in figures: more than 1,000 people trained, 12 cohorts on one hybrid programme, and a delegate NPS of plus 45 in 2026">
+        <div aria-hidden="true" style={{ background: '#0B1D3A', color: '#FFFFFF', borderRadius: '10px', padding: '8px 24px', boxShadow: '0 30px 60px -24px rgba(11,29,58,.55)' }}>
+          {TRAINED.map(([v, l], i) => (
+            <div key={l} style={{ display: 'flex', alignItems: 'baseline', gap: '16px', borderTop: i ? '1px solid #2B3D5C' : 0, padding: '14px 0', opacity: i < n ? 1 : 0.25, transition: 'opacity .5s' }}>
+              <span style={{ flex: '0 0 104px', fontFamily: DISPLAY, fontWeight: 900, fontSize: '34px', lineHeight: 1, letterSpacing: '-0.03em', color: '#35C3DE', fontVariantNumeric: 'tabular-nums' }}>{v}</span>
+              <span style={{ fontSize: '16px', color: '#D5DEEB', lineHeight: 1.3 }}>{l}</span>
             </div>
           ))}
         </div>
@@ -486,68 +517,6 @@ export function useRevealAll() {
     blocks.forEach((b) => io.observe(b));
     return () => io.disconnect();
   }, []);
-}
-
-const PHASES = [['Step 1', 'Scope agreed'], ['Step 2', 'Evidence and interviews'], ['Step 3', 'Findings ranked'], ['Step 4', 'Prioritised plan']];
-
-// Consultancy hero: an assessment's four steps ticking through, the NIS2 reporting
-// clock running, and one deliverable. All wording is from the page below it.
-export function ConsultStage() {
-  const ref = useRef(null);
-  const on = useArrive();
-  useDrift(ref);
-  const [phase, setPhase] = useState(prefersStill() ? 2 : 0);
-  const [left, setLeft] = useState(24 * 3600 - 48);
-  useEffect(() => {
-    if (prefersStill()) return undefined;
-    const a = setInterval(() => setPhase((v) => (v + 1) % (PHASES.length + 1)), 1700);
-    const b = setInterval(() => setLeft((v) => (v > 0 ? v - 1 : 24 * 3600)), 1000);
-    return () => { clearInterval(a); clearInterval(b); };
-  }, []);
-  const hh = String(Math.floor(left / 3600)).padStart(2, '0');
-  const mm = String(Math.floor((left % 3600) / 60)).padStart(2, '0');
-  const ss = String(left % 60).padStart(2, '0');
-  return (
-    <div ref={ref} className={`cs${on ? ' hv-on' : ''}`}>
-      <div className="hv-in cs-a" style={{ '--i': 1 }}><div className="hv-l" style={{ '--d': 20 }}>
-        <div role="img" aria-label="An assessment in four steps: scope agreed, evidence and interviews, findings ranked, prioritised plan" style={{ background: '#FFFFFF', color: '#0B1D3A', borderRadius: '10px', padding: '20px 22px 8px', boxShadow: SHADOW_DARK }}>
-          <div aria-hidden="true">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px', paddingBottom: '12px' }}>
-              <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '18px' }}>Assessment</div>
-              <div style={{ fontSize: '14px', color: '#33425C' }}>Scoped to you</div>
-            </div>
-            {PHASES.map(([when, what], i) => (
-              <div key={what} style={{ display: 'flex', alignItems: 'center', gap: '14px', borderTop: '1px solid #DCE4EE', padding: '11px 0' }}>
-                <div style={{ flex: 'none', width: '10px', height: '10px', background: i <= phase ? '#0891B2' : '#DCE4EE', transition: 'background .35s' }} />
-                <div style={{ flex: '1 1 0', minWidth: 0 }}>
-                  <div style={{ fontSize: '13px', color: '#33425C' }}>{when}</div>
-                  <div style={{ fontWeight: 700, fontSize: '16px', lineHeight: 1.25 }}>{what}</div>
-                </div>
-                <Tick h={14} style={{ flex: 'none', clipPath: i < phase ? 'inset(0 0 0 0)' : 'inset(0 100% 0 0)', transition: 'clip-path .4s cubic-bezier(.2,.7,.2,1)' }} />
-              </div>
-            ))}
-          </div>
-        </div>
-      </div></div>
-      <div className="hv-in cs-b" style={{ '--i': 2 }}><div className="hv-l" style={{ '--d': 38 }}>
-        <div role="img" aria-label="NIS2 reporting clock: early warning within 24 hours, incident notification within 72 hours, final report within one month" style={{ background: '#071225', color: '#FFFFFF', border: '1px solid #2B3D5C', borderRadius: '10px', padding: '18px 22px 20px', boxShadow: SHADOW_DARK }}>
-          <div aria-hidden="true">
-            <div style={{ fontSize: '13px', fontWeight: 700, color: '#B8C4D6' }}>NIS2 early warning due in</div>
-            <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: '46px', lineHeight: 1.05, letterSpacing: '-0.03em', fontVariantNumeric: 'tabular-nums' }}>{hh}:{mm}:{ss}</div>
-            <div style={{ height: '6px', background: '#16305A', marginTop: '10px' }}><div style={{ height: '6px', background: '#35C3DE', width: `${(left / (24 * 3600)) * 100}%` }} /></div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', fontSize: '14px', color: '#B8C4D6', paddingTop: '12px' }}><span>Incident notification</span><span>72 hours</span></div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', fontSize: '14px', color: '#B8C4D6', paddingTop: '4px' }}><span>Final report</span><span>One month</span></div>
-          </div>
-        </div>
-      </div></div>
-      <div className="hv-in cs-c" style={{ '--i': 3 }}><div className="hv-l" style={{ '--d': 54 }}>
-        <div style={{ background: '#35C3DE', color: '#0B1D3A', borderRadius: '10px', padding: '14px 18px', boxShadow: SHADOW_DARK, display: 'flex', gap: '12px', alignItems: 'center' }}>
-          <Tick h={18} color="#0B1D3A" style={{ flex: 'none' }} />
-          <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '16px', lineHeight: 1.25 }}>Written, prioritised remediation roadmap</div>
-        </div>
-      </div></div>
-    </div>
-  );
 }
 
 // GRC hero: the page's questionnaire card (children) with the frameworks one answer

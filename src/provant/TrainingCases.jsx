@@ -5,13 +5,19 @@
 // the proposal, schedule and curriculum files on his Desktop). Rules kept from the
 // consultant case studies: no client names, nothing that names the end customer, and no
 // results or figures beyond the shape of the work (weeks, cohort size, course names).
-// Prices, pass-rate targets and feedback scores in those records are left out on purpose.
+// Prices and pass-rate targets in those records are left out on purpose.
+//
+// Confirmed by Gaz, 22 Dec 2026: every one of these was contracted with Cy-Sec (so the copy says
+// "we" and "our own clients", unlike the consultant case studies); twelve cohorts ran on the hybrid
+// programme; for the accelerated-training company he teaches CISM, CRISC and AAISM, and CompTIA
+// Security+, CySA+ and SecurityX, and wrote the AAISM lesson plan; and his 2026 delegate Net Promoter
+// Score (+45.36, from that company's year-end summary to him) may be used. The company's own overall
+// score, in the same summary, is not shown.
 //
 //   Live evening classes     an online training provider, 2021 to 2023
 //   Hybrid programme         a cyber range company and a regional training provider, 2025
 //   Courseware lab review    a certification body, 2023
-//   Accelerated courses      an accelerated-learning training company, ongoing (CRISC and AAISM are in his files;
-//                            CISM and the AAISM lesson plan authorship are for Gaz to confirm)
+//   Accelerated courses      an accelerated-learning training company, ongoing
 //   Academy curriculum       a talent academy provider, 2025 (curriculum design, not delivery)
 //
 // A sixth, skills mapping for a defence training organisation, is held back: no record of
@@ -86,13 +92,13 @@ function ReviewVisual() {
   );
 }
 
-// 4. Accelerated courses: the ISACA courses his Firebrand files show (CRISC, AAISM; add CISM if Gaz confirms it), one accredited instructor, three delivery regions.
+// 4. Accelerated courses: the three ISACA courses (Gaz confirmed CISM on 22 Dec 2026), one accredited instructor, three delivery regions.
 function AcceleratedVisual() {
-  const left = ['CRISC', 'AAISM'];
+  const left = ['CISM', 'CRISC', 'AAISM'];
   const y0 = 38 + (3 - left.length) * 23;
   const right = ['United Kingdom', 'Germany', 'Benelux'];
   return (
-    <svg viewBox="0 0 400 200" role="img" aria-label="Diagram: CRISC and AAISM courses delivered by an accredited instructor in the United Kingdom, Germany and the Benelux">
+    <svg viewBox="0 0 400 200" role="img" aria-label="Diagram: CISM, CRISC and AAISM courses delivered by an accredited instructor in the United Kingdom, Germany and the Benelux">
       {left.map((t, i) => (
         <g key={t}>
           <g className="cv-rise" style={{ '--d': `${i * 0.12}s` }}>
@@ -148,22 +154,22 @@ const CASES = [
     sector: 'Cyber range and training provider', Visual: HybridVisual,
     title: 'A hybrid CompTIA programme built on a cyber range',
     problem: 'A cyber range company and a regional training provider wanted to offer CompTIA certifications to adult learners studying around their jobs, on the range company\'s own platform.',
-    done: 'Course content for Network+, Security+, CySA+, Cloud+ and Project+ built on the platform, and a hybrid model designed around it: self-paced modules and labs, with a two-hour live evening session every week across an 18-week course. Cohorts are capped at 15 and staggered through the week, so a learner who misses a session can join another cohort\'s. Our instructors teach the live sessions.',
-    tags: ['Hybrid delivery', 'Course build', 'Five CompTIA courses'],
+    done: 'Course content for Network+, Security+, CySA+, Cloud+ and Project+ built on the platform, and a hybrid model designed around it: self-paced modules and labs, with a two-hour live evening session every week across an 18-week course. Cohorts are capped at 15 and staggered through the week, so a learner who misses a session can join another cohort\'s. Our instructors have taught twelve cohorts.',
+    tags: ['Hybrid delivery', 'Course build', '12 cohorts'],
   },
   {
     sector: 'Talent academy provider', Visual: CurriculumVisual,
     title: 'A 12-week academy curriculum for new network support engineers',
     problem: 'A company that runs talent academies had to take entry-level recruits to first-line network support engineers for an IT services client, in 12 weeks.',
-    done: 'A week-by-week curriculum written by one of our instructors, with learning outcomes for every module, each mapped to the Cisco CCST IT Support, CCST Networking and CCNA exams. It runs from service desk practice and ITIL through hardware, operating systems, addressing and infrastructure to SD-WAN, and ends in a scenario-based deployment exercise. The client\'s own tools and realistic incidents are built into the weeks.',
+    done: 'We wrote a week-by-week curriculum, with learning outcomes for every module, each mapped to the Cisco CCST IT Support, CCST Networking and CCNA exams. It runs from service desk practice and ITIL through hardware, operating systems, addressing and infrastructure to SD-WAN, and ends in a scenario-based deployment exercise. The client\'s own tools and realistic incidents are built into the weeks.',
     tags: ['Curriculum design', 'Cisco CCST and CCNA', '12 weeks'],
   },
   {
     sector: 'Accelerated training company', Visual: AcceleratedVisual,
-    title: 'Accelerated ISACA courses across the UK and Europe',
-    problem: 'An accelerated-learning training company needed accredited instructors for its ISACA certification courses, including a new certification in AI security management.',
-    done: 'CRISC and AAISM courses taught by one of our instructors, in the classroom and online, in the UK, Germany and the Benelux. For the two-day AAISM course, the scheme of work and lesson plan were written as well.',
-    tags: ['Instructor-led', 'CRISC and AAISM', 'UK and Europe'],
+    title: 'Accelerated ISACA and CompTIA courses across the UK and Europe',
+    problem: 'An accelerated-learning training company needed accredited instructors for its ISACA and CompTIA certification courses, including a new certification in AI security management.',
+    done: 'CISM, CRISC and AAISM for ISACA, and Security+, CySA+ and SecurityX for CompTIA, taught in the classroom and online. The ISACA courses run in the UK, Germany and the Benelux. We also wrote the scheme of work and lesson plan for the two-day AAISM course, and teach it. Delegates gave our 2026 courses a Net Promoter Score of +45.',
+    tags: ['Instructor-led', 'ISACA and CompTIA', 'NPS +45 in 2026'],
   },
   {
     sector: 'Online training provider', Visual: LiveVisual,
@@ -176,7 +182,7 @@ const CASES = [
     sector: 'Certification body', Visual: ReviewVisual,
     title: 'Lab review for official certification courseware',
     problem: 'A certification body was releasing new official learning content for an analyst-level security certification, and needed its hands-on labs checked by a practitioner before publication.',
-    done: 'An independent technical review of the labs by one of our instructors: each lab worked through in two review passes, its answer key checked, and a report returned to the authors.',
+    done: 'An independent technical review of the labs: each lab worked through in two review passes, its answer key checked, and a report returned to the authors.',
     tags: ['Courseware', 'Lab review', 'Key checking'],
   },
 ];
@@ -206,7 +212,7 @@ export default function TrainingCases() {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px 64px', alignItems: 'flex-end', justifyContent: 'space-between' }}>
           <h2 style={{ ...H2, fontSize: 'clamp(40px, 5.6vw, 76px)', flex: '1 1 420px', minWidth: 0 }}>Training case studies.</h2>
           <div style={{ flex: '1 1 320px', minWidth: 0, maxWidth: '460px' }}>
-            <p style={{ margin: 0, color: '#33425C' }}>Training our instructors have designed and delivered for other organisations. Names are withheld. The diagrams are illustrative.</p>
+            <p style={{ margin: 0, color: '#33425C' }}>Training we designed and delivered for our own clients. Names are withheld. The diagrams are illustrative.</p>
             <RowControls row={row} total={CASES.length} noun="case study" />
           </div>
         </div>

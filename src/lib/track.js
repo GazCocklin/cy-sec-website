@@ -10,7 +10,8 @@ import { lookup, basketTotal } from '@/lib/catalogue';
 
 // LinkedIn counts a conversion by the ID of a conversion rule made in Campaign
 // Manager (Measure > Conversion tracking). null means that event is not sent.
-const LINKEDIN_CONVERSIONS = { generate_lead: null, begin_checkout: null, add_to_cart: null, learn_click: null };
+// 33308586 = "Enquiry sent", 33308594 = "Checkout started" in ad account 514895049.
+const LINKEDIN_CONVERSIONS = { generate_lead: 33308586, begin_checkout: 33308594, add_to_cart: null, learn_click: null };
 
 // Meta's standard event for each of ours; learn_click has none, so it goes as a custom event.
 const META_EVENTS = { add_to_cart: 'AddToCart', begin_checkout: 'InitiateCheckout', generate_lead: 'Lead' };

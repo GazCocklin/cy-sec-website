@@ -20,6 +20,8 @@
 //   Accelerated courses      an accelerated-learning training company, ongoing
 //   Academy curriculum       a talent academy provider, 2025 (curriculum design, not delivery)
 //
+//   Authored course          a training provider, 2026 (written and built; not shown as taught)
+//
 //   In-house academy         a defence organisation (added 22 Dec 2026 from Gaz's CV at his request; not
 //                            Cy-Sec's work, and the card and the section intro both say so)
 //
@@ -182,6 +184,24 @@ function AcademyVisual() {
   );
 }
 
+// 7. Authored course: three days, one module a day, with the lesson counts the platform holds
+// (5, 7 and 7 on 22 Dec 2026). Which lesson is a reading, a scenario or a knowledge check is not drawn.
+function AuthoredVisual() {
+  const days = [['Day 1', 'Foundations and threats', 5], ['Day 2', 'Practice and people', 7], ['Day 3', 'Incidents and risk', 7]];
+  return (
+    <svg viewBox="0 0 400 200" role="img" aria-label="Diagram: a three-day course with one module a day, of five, seven and seven lessons">
+      {days.map(([d, t, n], i) => (
+        <g key={d}>
+          <text className="cv-rise" style={{ ...HEAD, '--d': `${i * 0.14}s` }} x="22" y={40 + i * 50}>{d}</text>
+          <text className="cv-rise" style={{ ...TXT, '--d': `${i * 0.14}s` }} x="72" y={40 + i * 50}>{t}</text>
+          {Array.from({ length: n }).map((_, k) => <rect key={k} className="cv-fill" style={{ '--d': `${0.4 + i * 0.14 + k * 0.06}s` }} x={22 + k * 38} y={50 + i * 50} width="28" height="14" rx="4" />)}
+        </g>
+      ))}
+      <text x="22" y="190" style={TXT}>Readings, scenarios and knowledge checks</text>
+    </svg>
+  );
+}
+
 // The courses a card covers, shown above its diagram: the official CompTIA exam roundel where the
 // site holds one (public/logos), and the course name on a pill where it does not. Project+, PenTest+
 // and SecurityX were added on 22 Dec 2026 from Gaz's own CompTIA logo pack (6 April 2026), the same set
@@ -227,6 +247,18 @@ const CASES = [
     problem: 'A company that runs talent academies had to take entry-level recruits to first-line network support engineers for an IT services client, in 12 weeks.',
     done: 'We wrote a week-by-week curriculum, with learning outcomes for every module, each mapped to the Cisco CCST IT Support, CCST Networking and CCNA exams. It runs from service desk practice and ITIL through hardware, operating systems, addressing and infrastructure to SD-WAN, and ends in a scenario-based deployment exercise. The client\'s own tools and realistic incidents are built into the weeks.',
     tags: ['Curriculum design', 'Cisco CCST and CCNA', '12 weeks'],
+  },
+  {
+    // Added 22 Dec 2026 at Gaz's suggestion ("LGC? course creation?"). Source: the course as it stands on
+    // the learning platform that day (three modules, 19 lessons of text, scenario and quiz; described
+    // there as a three-day instructor-led programme) and his June 2026 email thread with the provider.
+    // The records show the course written and built. They do not show it taught yet (one licence seat,
+    // no learners), so the card claims authoring only. No certification, so no course marks.
+    sector: 'Training provider', Visual: AuthoredVisual,
+    title: 'A three-day security fundamentals course, written and built',
+    problem: 'A training provider adding cyber security to its programmes needed an instructor-led fundamentals course, with the material behind it online under the provider\'s own name.',
+    done: 'We wrote the course as three days: foundations and the threat landscape, best practices and the human factor, then incident response and risk culture. Its nineteen lessons of readings, scenarios and knowledge checks are built on our learning platform, where the provider\'s learners sign in to a space that carries the provider\'s name and shows only their course and their progress.',
+    tags: ['Course authoring', 'Three days, 19 lessons', 'Hosted on our platform'],
   },
   {
     sector: 'Accelerated training company', Visual: AcceleratedVisual, courses: ['Security+', 'CySA+', 'SecurityX', 'CISM', 'CRISC', 'AAISM'],

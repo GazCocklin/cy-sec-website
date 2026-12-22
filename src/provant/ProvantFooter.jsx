@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { PartnerBadges } from './Logos';
 import { CERTS } from '@/lib/catalogue';
+import { SOCIALS } from './socials';
 
 // Site footer shared by every rebuilt Provant page.
 export default function ProvantFooter() {
@@ -16,7 +17,8 @@ export default function ProvantFooter() {
 <div style={{"flex": "1 1 150px", "minWidth": "0", "display": "flex", "flexDirection": "column"}}><div style={{"fontWeight": "700", "color": "#C9D3E2", "fontSize": "15px", "paddingBottom": "8px"}}>Exam practice</div>{CERTS.map((c) => <Link key={c.key} to={c.landingPage} style={{"color": "#FFFFFF", "fontSize": "16px", "padding": "8px 0", "textDecoration": "none"}}>{c.short} labs</Link>)}<Link to="/what-is-a-comptia-pbq" style={{"color": "#FFFFFF", "fontSize": "16px", "padding": "8px 0", "textDecoration": "none"}}>What is a PBQ?</Link></div>
 <div style={{"flex": "1 1 150px", "minWidth": "0", "display": "flex", "flexDirection": "column"}}><div style={{"fontWeight": "700", "color": "#C9D3E2", "fontSize": "15px", "paddingBottom": "8px"}}>Company</div><Link to="/contact" style={{"color": "#FFFFFF", "fontSize": "16px", "padding": "8px 0", "textDecoration": "none"}}>Contact</Link><Link to="/privacy-policy" style={{"color": "#FFFFFF", "fontSize": "16px", "padding": "8px 0", "textDecoration": "none"}}>Privacy</Link><Link to="/terms-of-service" style={{"color": "#FFFFFF", "fontSize": "16px", "padding": "8px 0", "textDecoration": "none"}}>Terms</Link><button type="button" onClick={() => window.dispatchEvent(new Event('provant:cookie-settings'))} style={{"color": "#FFFFFF", "fontSize": "16px", "padding": "8px 0", "background": "none", "border": "none", "textAlign": "left", "cursor": "pointer", "font": "inherit"}}>Cookie settings</button></div>
 </div>
-<div style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "0 40px", "boxSizing": "border-box", "paddingBottom": "36px"}}><div style={{"borderTop": "1px solid #2B3D5C", "paddingTop": "20px", "fontSize": "14px", "color": "#C9D3E2"}}>Provant is a trading name of Provant Security Ltd.</div></div>
+<div style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "0 40px", "boxSizing": "border-box", "paddingBottom": "36px"}}><div style={{"borderTop": "1px solid #2B3D5C", "paddingTop": "20px", "fontSize": "14px", "color": "#C9D3E2", "display": "flex", "justifyContent": "space-between", "alignItems": "center", "gap": "12px 32px", "flexWrap": "wrap"}}><div>Provant is a trading name of Provant Security Ltd.</div>
+<nav aria-label="Provant on social media" style={{"display": "flex", "gap": "28px", "flexWrap": "wrap"}}>{SOCIALS.map((s) => <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" style={{"color": "#FFFFFF", "fontSize": "15px", "fontWeight": "600", "textDecoration": "none", "padding": "6px 0"}}>{s.label}</a>)}</nav></div></div>
 </footer>
   );
 }

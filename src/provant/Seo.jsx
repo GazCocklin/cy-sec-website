@@ -16,6 +16,11 @@ export const ORG = {
   logo: { '@type': 'ImageObject', url: `${SITE}/provant/provant-logo.svg` },
   email: 'support@provant.co.uk',
   slogan: 'Security you can prove.',
+  sameAs: [
+    'https://www.linkedin.com/company/provant-security/',
+    'https://www.facebook.com/ProvantSecurity',
+    'https://www.youtube.com/@provantsecurity',
+  ],
 };
 
 // preloadImage: the page's first large picture, fetched early so it is not left waiting behind the scripts.

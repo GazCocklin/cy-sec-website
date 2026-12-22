@@ -11,6 +11,7 @@ import { Link } from 'react-router-dom';
 import { TICK, WRAP, Wordmark } from './parts';
 import { prefersStill } from './useProvantPage';
 import ProvantNav from './ProvantNav';
+import { SOCIALS } from './socials';
 import './provant.css';
 
 // Each lit bay of the hero photograph, in the photograph's own coordinates. A soft dark
@@ -41,7 +42,8 @@ export function HeroV3() {
         <div className="hv3-wm" role="img" aria-label="Provant"><Wordmark ink="#FFFFFF" tick="#35C3DE" style={{ height: 'clamp(30px, 3.6vw, 54px)' }} /></div>
         <h1>Security you can <em>prove.</em></h1>
         <div className="hv3-row">
-          <div><p>Security consultancy, training and a GRC platform from one UK firm.</p><small>Authorised CompTIA and CertNexus partner.</small></div>
+          <div><p>Security consultancy, training and a GRC platform from one UK firm.</p><small>Authorised CompTIA and CertNexus partner.</small>
+            <nav className="hv3-socs" aria-label="Provant on social media">{SOCIALS.map(({ label, href, Icon }) => <a key={label} className="hv3-soc" href={href} target="_blank" rel="noopener noreferrer" aria-label={`Provant on ${label}`}><Icon size={22} strokeWidth={1.75} aria-hidden="true" /></a>)}</nav></div>
           <div className="hv3-cta"><Link className="hv3-btn hv3-teal" to="/contact">Book a consultation</Link><a className="hv3-btn hv3-line" href="#explainer">See what we do</a></div>
         </div>
       </div></div>

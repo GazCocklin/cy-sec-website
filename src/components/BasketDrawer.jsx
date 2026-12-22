@@ -11,7 +11,7 @@ import React, { useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useBasket } from '@/hooks/useBasket';
-import { lookup, formatPrice } from '@/lib/catalogue';
+import { lookup, formatPrice, listTotal, bundleDiscount } from '@/lib/catalogue';
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
@@ -56,6 +56,8 @@ export default function BasketDrawer({ onCheckout }) {
   }, [isDrawerOpen]);
 
   const isEmpty = items.length === 0;
+  // Bundle pricing is applied at checkout; show the buyer the amount they will pay.
+  const discount = bundleDiscount(items);
 
   return (
     <AnimatePresence>
@@ -178,8 +180,9 @@ export default function BasketDrawer({ onCheckout }) {
                   }}
                 >
                   <p style={{ fontSize: 13, lineHeight: 1.55, color: '#0B1D3A', textWrap: 'pretty' }}>
-                    Add the <strong>Exam Engine</strong> and you have the full Exam Prep Bundle
-                    — for <strong>{formatPrice(upsell.saving)} less</strong> than buying separately.
+                    The full {upsell.certShort} <strong>Exam Prep Bundle</strong> is{' '}
+                    <strong>{formatPrice(upsell.extra)} more</strong> than this basket: all ten labs
+                    and the Exam Engine, {formatPrice(upsell.saving)} less than buying each part separately.
                   </p>
                   <button
                     type="button"
@@ -201,8 +204,18 @@ export default function BasketDrawer({ onCheckout }) {
               className="shrink-0"
               style={{ background: '#F1F5F9', borderTop: '1px solid #C5D0DE', padding: '20px 28px 24px' }}
             >
+              {discount > 0 && (
+                <div style={{ fontSize: 15, color: '#33425C', marginBottom: 10 }}>
+                  <div className="flex items-baseline justify-between">
+                    <span>Items</span><span>{formatPrice(listTotal(items))}</span>
+                  </div>
+                  <div className="flex items-baseline justify-between" style={{ color: '#0B1D3A', fontWeight: 700, marginTop: 4 }}>
+                    <span>Bundle price applied</span><span>&minus;{formatPrice(discount)}</span>
+                  </div>
+                </div>
+              )}
               <div className="flex items-baseline justify-between mb-4">
-                <span style={{ fontSize: 15, color: '#33425C' }}>Total</span>
+                <span style={{ fontSize: 15, color: '#33425C' }}>{discount > 0 ? 'You pay' : 'Total'}</span>
                 <span style={{ fontSize: 30, fontWeight: 900, letterSpacing: '-0.03em', color: '#0B1D3A', fontFamily: "'Red Hat Display', system-ui, sans-serif" }}>
                   {formatPrice(total)}
                 </span>

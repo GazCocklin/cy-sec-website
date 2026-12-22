@@ -12,6 +12,7 @@
 // - The score and domain figures are the ones in the readiness screenshot.
 // - The vCISO and questionnaire cards are illustrations of the services.
 import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import ProvantNav from './ProvantNav';
 import { prefersStill } from './useProvantPage';
 import { TICK, DISPLAY, WRAP, BTN_BRIGHT, LINK, Tick, useSeen, useEase, useStepper } from './parts';
@@ -118,9 +119,9 @@ function GrcCard({ run }) {
 function ScoreCard({ run }) {
   const e = useEase(run, 1700);
   return (
-    <div role="img" aria-label="Readiness projection: 746 out of 900, a pass, with the three weakest domains listed" style={{ background: '#FFFFFF', color: '#0B1D3A', borderRadius: '10px', padding: '20px 22px 22px', boxShadow: '0 34px 70px -24px rgba(1,6,16,.85)' }}>
+    <div role="img" aria-label="Mock exam score: 746 out of 900, with the three weakest domains listed" style={{ background: '#FFFFFF', color: '#0B1D3A', borderRadius: '10px', padding: '20px 22px 22px', boxShadow: '0 34px 70px -24px rgba(1,6,16,.85)' }}>
       <div aria-hidden="true">
-        <div style={{ fontSize: '13px', fontWeight: 700, color: '#33425C' }}>Readiness projection</div>
+        <div style={{ fontSize: '13px', fontWeight: 700, color: '#33425C' }}>Mock exam score</div>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' }}>
           <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: '64px', lineHeight: 1, letterSpacing: '-0.04em', fontVariantNumeric: 'tabular-nums' }}>{Math.round(746 * e)}</div>
           <div style={{ color: '#33425C', fontSize: '17px' }}>/ 900</div>
@@ -292,7 +293,7 @@ export function HeroV2() {
           </h1>
           <p className="hv-fade" style={{ '--i': 3, margin: 0, fontSize: 'clamp(19px, 1.6vw, 22px)', lineHeight: 1.4, color: '#D5DEEB', maxWidth: '500px' }}>Security consultancy, training and a GRC platform from one UK firm.</p>
           <div className="hv-fade" style={{ '--i': 4, display: 'flex', gap: '12px 28px', flexWrap: 'wrap', alignItems: 'center' }}>
-            <a href="#contact" style={{ ...BTN_BRIGHT }}>Book a consultation</a>
+            <Link to="/contact" style={{ ...BTN_BRIGHT }}>Book a consultation</Link>
             <a href="#advisory" style={{ ...LINK, color: '#FFFFFF' }}>See what we do</a>
           </div>
           <div className="hv-fade hv-stats" style={{ '--i': 5 }}>
@@ -406,13 +407,13 @@ export function LearnVisual({ dark = false }) {
   const e = useEase(seen, 1600);
   return (
     <div ref={ref} className={`lv lv-learn${seen ? ' lv-on' : ''}`}>
-      <img className="lv-base" src="/provant/learn-readiness.jpg" alt="Provant Learn readiness report showing a projected score of 746 out of 900 and the three weakest domains" style={{ width: '100%', height: 'auto', display: 'block', borderRadius: '10px', border: '1px solid #C5D0DE', boxShadow: '0 30px 60px -28px rgba(11,29,58,.45)' }} />
+      <img className="lv-base" src="/provant/learn-readiness.jpg" alt="Provant Learn mock exam report showing a score of 746 out of 900 and the three weakest domains" style={{ width: '100%', height: 'auto', display: 'block', borderRadius: '10px', border: '1px solid #C5D0DE', boxShadow: '0 30px 60px -28px rgba(11,29,58,.45)' }} />
       <div className="lv-over lv-over-bl">
         <img src="/screenshots/fl-netcap.png" width="914" height="589" loading="lazy" alt="A Provant Learn lab: a packet-capture tool tracing traffic that bypasses the firewall" style={{ width: '100%', height: 'auto', display: 'block', borderRadius: '10px', boxShadow: '0 30px 60px -22px rgba(11,29,58,.6)' }} />
       </div>
-      <div className="lv-over lv-over-tr" role="img" aria-label="Projected score 746 out of 900">
+      <div className="lv-over lv-over-tr" role="img" aria-label="Mock exam score 746 out of 900">
         <div aria-hidden="true" style={{ background: dark ? '#071225' : '#0B1D3A', border: dark ? '1px solid #2B3D5C' : 'none', color: '#FFFFFF', borderRadius: '10px', padding: '16px 22px 18px', boxShadow: dark ? '0 30px 60px -22px rgba(0,0,0,.7)' : '0 30px 60px -22px rgba(11,29,58,.6)' }}>
-          <div style={{ fontSize: '13px', fontWeight: 700, color: '#B8C4D6' }}>Projected score</div>
+          <div style={{ fontSize: '13px', fontWeight: 700, color: '#B8C4D6' }}>Mock exam score</div>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
             <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: '56px', lineHeight: 1, letterSpacing: '-0.04em', fontVariantNumeric: 'tabular-nums' }}>{Math.round(746 * e)}</div>
             <div style={{ color: '#B8C4D6' }}>/ 900</div>

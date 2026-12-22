@@ -252,9 +252,13 @@
 .sq-on .case-photo img,.case-on .case-photo img{transform:scale(1)}
 .case-vis{background:#0B1D3A;padding:10px 18px;margin:-72px 24px 0;border-radius:10px;position:relative;box-shadow:0 26px 44px -26px rgba(7,18,37,.75)}
 .case-vis svg{display:block;width:100%;height:auto;max-height:230px}
+/* A case study card with no photograph: the diagram sits on a full navy panel with a faint tick field. */
+.case-vis-fill{margin:0;border-radius:0;box-shadow:none;padding:26px 24px;overflow:hidden;isolation:isolate}
+.case-vis-fill::before{content:"";position:absolute;inset:0;z-index:-1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52'%3E%3Cpath transform='translate(16 38) scale(.03)' fill='%231A3359' d='M224 0 -2 -529H174L305 -205L522.12 -742H699L382 0Z'/%3E%3C/svg%3E");background-size:52px 52px;-webkit-mask-image:linear-gradient(to bottom,#000 0%,transparent 70%);mask-image:linear-gradient(to bottom,#000 0%,transparent 70%)}
 .case-body{padding:26px 28px 26px;display:flex;flex-direction:column;flex:1 1 auto}
 @media (max-width:820px){.cases{grid-template-columns:minmax(0,1fr);gap:20px}}
 @media (max-width:640px){.case-photo{height:180px}.case-vis{margin:-44px 14px 0;padding:8px 10px}}
+@media (max-width:640px){.case-vis.case-vis-fill{margin:0;padding:18px 14px}}
 @media (prefers-reduced-motion:reduce){.case-photo img{transform:none;transition:none}}
 /* Diagram parts animate once their card's block has been revealed */
 .cv-rise{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
@@ -397,6 +401,8 @@
   .crow > .case .case-photo{grid-column:1;grid-row:1;height:auto;min-height:100%}
   .crow > .case .case-vis{grid-column:1;grid-row:1;align-self:end;margin:0 22px 22px}
   .crow > .case .case-body{grid-column:2;grid-row:1;padding:30px 34px 28px}
+  .crow > .case .case-vis.case-vis-fill{align-self:stretch;margin:0;display:flex;align-items:center;padding:30px 32px}
+  .crow > .case .case-vis.case-vis-fill svg{max-height:none}
 }
 
 /* Virtual CISO levels (Consultancy): two cards, no prices. The chosen level drives the coverage card above. */

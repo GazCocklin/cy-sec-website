@@ -7,6 +7,7 @@ import useProvantPage from './useProvantPage';
 import { Band, Tick, DISPLAY, WRAP, H2, LINK, BTN_BRIGHT, useSeen, useStepper } from './parts';
 import { LayerStage, BackCard, FrontChip, useRevealAll } from './homeV2';
 import { ExamLogo, PartnerBadges } from './Logos';
+import TrainingCases from './TrainingCases';
 import './provant.css';
 
 // One training page in place of the five legacy ones. The reader picks a
@@ -122,6 +123,8 @@ export default function ProvantTrainingPage() {
           </div>
         </div>
       </section>
+
+      <TrainingCases />
 
       <section style={{ background: '#FFFFFF' }}>
         <div style={{ ...WRAP, display: 'flex', flexWrap: 'wrap', gap: '36px 64px', paddingTop: '88px', paddingBottom: '88px' }}>

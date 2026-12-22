@@ -58,14 +58,14 @@ export const certNexusCourses = [
   { name: "CyberSAFE", delivery: "self-study", features: ["End-User Security Awareness Training", "Interactive Modules", "Completion Certificate"], ctaSource: "cybersafe_self_study" },
   
   // Instructor-Led
-  { name: "CyberSec First Responder (CFR)", delivery: "instructor-led", features: ["Live Instructor-Led Sessions", "Interactive Q&A with Experts", "Structured Class Schedule", "All Self-Study Materials Included"], ctaSource: "cfr_instructor_led" },
-  { name: "CyberSec First Responder - Advanced (CFR-A)", delivery: "instructor-led", features: ["Live Instructor-Led Sessions", "Advanced Threat Scenarios", "Structured Class Schedule", "All Self-Study Materials Included"], ctaSource: "cfra_instructor_led" },
-  { name: "CyberSAFE", delivery: "instructor-led", features: ["Engaging Live Training for Staff", "Customizable Scenarios", "Q&A with Security Experts"], ctaSource: "cybersafe_instructor_led" },
+  { name: "CyberSec First Responder (CFR)", delivery: "instructor-led", features: ["Live Instructor-Led Sessions", "Interactive Q&A with Experts", "Structured Class Schedule", "All Self-Study Materials Included"], ctaSource: "cfr_instructor_led", line: "Live instructor-led sessions" },
+  { name: "CyberSec First Responder - Advanced (CFR-A)", delivery: "instructor-led", features: ["Live Instructor-Led Sessions", "Advanced Threat Scenarios", "Structured Class Schedule", "All Self-Study Materials Included"], ctaSource: "cfra_instructor_led", line: "Live sessions with advanced threat scenarios" },
+  { name: "CyberSAFE", delivery: "instructor-led", features: ["Engaging Live Training for Staff", "Customizable Scenarios", "Q&A with Security Experts"], ctaSource: "cybersafe_instructor_led", line: "Live awareness training for staff" },
 
   // Hybrid
-  { name: "CyberSec First Responder (CFR)", delivery: "hybrid", features: ["Self-Paced Learning with Instructor Support", "On-Demand Videos & Live Workshops", "Dedicated Mentor Access", "All Self-Study Materials Included"], ctaSource: "cfr_hybrid" },
-  { name: "CyberSec First Responder - Advanced (CFR-A)", delivery: "hybrid", features: ["Self-Paced Advanced Learning", "Live Expert-Led Workshops", "Dedicated Mentor Access", "All Self-Study Materials Included"], ctaSource: "cfra_hybrid" },
-  { name: "CyberSAFE", delivery: "hybrid", features: ["Flexible Online Modules", "Scheduled Live Q&A Sessions", "Ongoing Security Awareness Support"], ctaSource: "cybersafe_hybrid" },
+  { name: "CyberSec First Responder (CFR)", delivery: "hybrid", features: ["Self-Paced Learning with Instructor Support", "On-Demand Videos & Live Workshops", "Dedicated Mentor Access", "All Self-Study Materials Included"], ctaSource: "cfr_hybrid", line: "Self-paced, with live workshops" },
+  { name: "CyberSec First Responder - Advanced (CFR-A)", delivery: "hybrid", features: ["Self-Paced Advanced Learning", "Live Expert-Led Workshops", "Dedicated Mentor Access", "All Self-Study Materials Included"], ctaSource: "cfra_hybrid", line: "Self-paced, with live expert-led workshops" },
+  { name: "CyberSAFE", delivery: "hybrid", features: ["Flexible Online Modules", "Scheduled Live Q&A Sessions", "Ongoing Security Awareness Support"], ctaSource: "cybersafe_hybrid", line: "Online modules, with live Q&A sessions" },
 ];
 
 // Courses held off the site. Empty since 22 Dec 2026: Gaz asked for CySA+, PenTest+ and SecurityX
@@ -74,7 +74,10 @@ export const certNexusCourses = [
 // feature lines as the other CompTIA courses. Put a course name here to take it off the page.
 const HELD = [];
 const live = (courses) => courses.filter((c) => !HELD.includes(c.name));
+// One line per course for the compact tiles (22 Dec 2026). What every certification course includes is
+// said once above the tiles, on the page, so the long feature lists above are no longer shown there.
+const withLine = (courses, line) => courses.map((c) => ({ ...c, line: line(c) }));
 
-export const hybridModules = live(hybridModulesAll);
+export const hybridModules = withLine(live(hybridModulesAll), () => 'Self-paced, with a live session every week');
 export const selfStudyModules = live(selfStudyModulesAll);
-export const instructorLedModules = live(instructorLedModulesAll);
+export const instructorLedModules = withLine(live(instructorLedModulesAll), (c) => (c.name.includes('AI Essentials') ? 'Two-day live workshop' : 'Five-day live bootcamp'));

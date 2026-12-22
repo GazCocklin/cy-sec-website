@@ -1,13 +1,13 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import Seo from './Seo';
 import { Link } from 'react-router-dom';
 import { hybridModules, instructorLedModules, certNexusCourses } from './trainingData';
 import ProvantFooter from './ProvantFooter';
 import useProvantPage from './useProvantPage';
-import { Band, Tick, DISPLAY, WRAP, H2, LINK, BTN_BRIGHT, useSeen, useStepper } from './parts';
-import { LayerStage, BackCard, FrontChip, useRevealAll } from './homeV2';
+import { Band, Tick, DISPLAY, WRAP, H2, LINK, BTN_BRIGHT } from './parts';
+import { LayerStage, useRevealAll } from './homeV2';
 import { ExamLogo, PartnerBadges } from './Logos';
-import TrainingCases from './TrainingCases';
+import TrainingCases, { OTHER_MARK } from './TrainingCases';
 import './provant.css';
 
 // The Training page, rebuilt on 22 Dec 2026 at Gaz's request. It was a course catalogue ("Certification
@@ -16,18 +16,31 @@ import './provant.css';
 // providers. So the page now leads with that, puts the case studies straight under the hero, and
 // keeps the courses as one compact wall of marks.
 //
+// Later the same day Gaz cut the frameworks section ("I don't think it adds anything") and the closing
+// band, so the page ends on the course request band; the tiles lost their repeated feature lists; and the
+// hero card became the marks of the certifications taught and written for.
+//
 // Also decided on 22 Dec 2026: no prices on this page; the self-study format is gone from here,
 // because studying alone is what Provant Learn sells, and the page links there instead.
 //
 // Every figure in the hero is one Gaz confirmed: 1,000+ people trained (already on the homepage),
 // twelve cohorts on the hybrid programme, and a 2026 delegate Net Promoter Score of +45.
 const FORMATS = [
-  { key: 'instructor-led', label: 'Instructor-led', blurb: 'Structured live sessions with a practitioner, in the classroom or online, with questions throughout.', comptia: instructorLedModules },
-  { key: 'hybrid', label: 'Hybrid', blurb: 'Self-paced study with a live instructor session every week and a tutor who keeps each learner on track.', comptia: hybridModules },
+  { key: 'instructor-led', label: 'Instructor-led', blurb: 'Structured live sessions with a practitioner, in the classroom or online, with questions throughout.', comptia: instructorLedModules, last: 'Instructor support after the course' },
+  { key: 'hybrid', label: 'Hybrid', blurb: 'Self-paced study with a live instructor session every week and a tutor who keeps each learner on track.', comptia: hybridModules, last: 'A named tutor throughout' },
 ];
-const FRAMEWORKS = [['DoD 8140', 'US Department of Defense directive'], ['SFIA', 'Skills Framework for the Information Age'], ['UK Cyber Security Council', 'Skills and competency framework'], ['CompTIA Authorised', 'Official partner programme']];
+// Said once above the tiles in place of the same list on every tile. "Certification courses" on
+// purpose: AI Essentials and CyberSAFE have no exam voucher in the catalogue.
+const INCLUDED = ['Official courseware', 'Hands-on labs', 'Exam voucher'];
 const STATS = [['1,000+', 'people trained'], ['12', 'cohorts on one hybrid programme'], ['+45', 'delegate NPS in 2026']];
-const PROGRAMME = ['Training needs and curriculum', 'Course content built on your platform', 'An instructor for every live session', 'Progress tracked for each cohort'];
+// Hero card: the marks of the certifications in the case studies and the course list, by body. Cisco
+// is curriculum design only (the academy case study), and the card says so.
+const BODIES = [
+  ['CompTIA', 'Taught and built', ['Network+', 'Security+', 'CySA+', 'PenTest+', 'SecurityX']],
+  ['ISACA', 'Taught', ['CISM', 'CRISC', 'AAISM']],
+  ['CertNexus', 'Taught', ['CyberSec First Responder (CFR)', 'CyberSec First Responder - Advanced (CFR-A)', 'CyberSAFE']],
+  ['Cisco', 'Curriculum design', ['CCST IT Support', 'CCST Networking', 'CCNA']],
+];
 
 // What we do, each with the case study that shows it. The claims repeat what the case studies say.
 const SERVICES = [
@@ -38,17 +51,28 @@ const SERVICES = [
 
 const short = (name) => name.replace('CompTIA ', '').replace('CyberSec First Responder - Advanced', 'CFR Advanced').replace(/ \(.*\)/, '');
 
-// One course on the wall: its mark, its name, what the chosen format includes, and a way to ask.
+// One course on the wall: its mark, its name, one line on the format, and a way to ask.
 function CourseTile({ course }) {
   return (
     <div className="ct">
       <div className="ct-mark"><ExamLogo name={course.name} size={course.name.startsWith('CompTIA') ? 64 : 50} /></div>
-      <div style={{ minWidth: 0, flex: 1, display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'flex-start' }}>
-        <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '21px', lineHeight: 1.15, letterSpacing: '-0.015em' }}>{short(course.name)}</div>
-        <div style={{ color: '#C9D3E2', fontSize: '16px' }}>{course.features.join(' · ')}</div>
-        <Link to={`/contact?source=${course.ctaSource}`} style={{ ...LINK, color: '#FFFFFF', padding: '6px 0 0', marginTop: 'auto' }}>Enquire</Link>
+      <div style={{ minWidth: 0, flex: 1, display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'flex-start' }}>
+        <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '19px', lineHeight: 1.15, letterSpacing: '-0.015em' }}>{short(course.name)}</div>
+        <div style={{ color: '#C9D3E2', fontSize: '15px', lineHeight: 1.4 }}>{course.line}</div>
+        <Link to={`/contact?source=${course.ctaSource}`} aria-label={`Enquire about ${short(course.name)}`} style={{ ...LINK, color: '#FFFFFF', padding: '6px 0 0', marginTop: 'auto', fontSize: '15px' }}>Enquire</Link>
       </div>
     </div>
+  );
+}
+
+// A certification mark on a white disc: a CompTIA or CertNexus mark by course name, an ISACA or Cisco
+// one from the case studies' list.
+function Mark({ name }) {
+  const other = OTHER_MARK[name];
+  return (
+    <span className="hm" title={other ? other[1] : name}>
+      {other ? <img src={other[0]} alt={other[1]} style={{ width: '30px', height: '30px', objectFit: 'contain' }} /> : <ExamLogo name={name} size={/CFR|CyberSAFE/.test(name) ? 34 : 42} />}
+    </span>
   );
 }
 
@@ -57,10 +81,7 @@ export default function ProvantTrainingPage() {
   useRevealAll();
   const [fmt, setFmt] = useState('instructor-led');
   const format = FORMATS.find((f) => f.key === fmt);
-  const nexus = certNexusCourses.filter((c) => c.delivery === fmt);
-  const cardRef = useRef(null);
-  const seen = useSeen(cardRef);
-  const ticks = useStepper(seen, PROGRAMME.length, 380, 500);
+  const courses = [...format.comptia, ...certNexusCourses.filter((c) => c.delivery === fmt)];
 
   return (
     <div className="pv" style={{ background: '#F1F5F9', color: '#0B1D3A', fontFamily: "'Red Hat Text', system-ui, sans-serif", fontSize: '18px', lineHeight: 1.5 }}>
@@ -83,20 +104,19 @@ export default function ProvantTrainingPage() {
                 </div>
               ))}
             </div>
-            <PartnerBadges h={56} only={[0, 1]} />
           </div>
-          <div ref={cardRef} style={{ flex: '1 1 420px', minWidth: 0 }}>
-            <LayerStage back={<BackCard label="Courses we teach" items={['CompTIA', 'CertNexus']} />} front={<FrontChip small="Authorised partner">CompTIA and CertNexus</FrontChip>}>
+          <div style={{ flex: '1 1 420px', minWidth: 0 }}>
+            <LayerStage front={<PartnerBadges h={46} only={[0, 1]} style={{ boxShadow: '0 30px 50px -24px rgba(0,0,0,.6)' }} />}>
               <div style={{ background: '#061122', border: '1px solid #2B3D5C', borderRadius: '10px', overflow: 'hidden' }}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', padding: '16px 22px', borderBottom: '1px solid #2B3D5C', fontSize: '15px' }}>
-                  <div style={{ fontWeight: 700 }}>A programme, end to end</div>
-                  <div style={{ color: '#B8C4D6' }}>Design · Build · Teach</div>
-                </div>
-                <div style={{ padding: '6px 22px 10px' }}>
-                  {PROGRAMME.map((line, i) => (
-                    <div key={line} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', minHeight: '56px', borderTop: '1px solid #16305A' }}>
-                      <div style={{ fontWeight: 500, color: i < ticks ? '#FFFFFF' : '#8FA1BD', transition: 'color .3s' }}>{line}</div>
-                      <div style={{ flex: 'none', width: '26px', height: '26px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{i < ticks && <Tick className="tk" h={22} color="#35C3DE" />}</div>
+                <div style={{ padding: '16px 22px', borderBottom: '1px solid #2B3D5C', fontSize: '15px', fontWeight: 700 }}>Certifications we teach and write for</div>
+                <div style={{ padding: '4px 22px 46px' }}>
+                  {BODIES.map(([body, what, marks], i) => (
+                    <div key={body} className="hm-row" style={{ borderTop: i ? '1px solid #16305A' : 0 }}>
+                      <div style={{ flex: '0 0 104px' }}>
+                        <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: '17px' }}>{body}</div>
+                        <div style={{ fontSize: '13px', color: '#B8C4D6' }}>{what}</div>
+                      </div>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>{marks.map((mk) => <Mark key={mk} name={mk} />)}</div>
                     </div>
                   ))}
                 </div>
@@ -130,7 +150,7 @@ export default function ProvantTrainingPage() {
         </div>
       </section>
 
-      <section id="courses" style={{ background: '#0B1D3A', color: '#FFFFFF', position: 'relative', overflow: 'hidden' }}>
+      <section id="courses" style={{ background: '#0B1D3A', color: '#FFFFFF', position: 'relative', overflow: 'hidden', borderBottom: '1px solid #2B3D5C' }}>
         {/* Stock image from Unsplash (free licence), lightly graded: photo-1776512377708-6b4eb702505e by maks_d. */}
         <div className="pf pf-r pf-top" aria-hidden="true"><img src="/provant/photos/field-room.webp" alt="" width="2400" height="1056" loading="lazy" decoding="async" /></div>
         <div style={{ ...WRAP, position: 'relative', paddingTop: '88px', paddingBottom: '96px' }}>
@@ -151,12 +171,12 @@ export default function ProvantTrainingPage() {
               })}
             </div>
           </div>
-          <div key={fmt} className="sq-on-load">
-            <div className="ct-group">CompTIA</div>
-            <div className="ct-grid">{format.comptia.map((c) => <CourseTile key={c.ctaSource} course={c} />)}</div>
-            <div className="ct-group">CertNexus</div>
-            <div className="ct-grid ct-grid-3">{nexus.map((c) => <CourseTile key={c.ctaSource} course={c} />)}</div>
-          </div>
+          <ul className="ct-inc" aria-label="Certification courses include">
+            <li style={{ color: '#B8C4D6', fontWeight: 700 }}>Certification courses include</li>
+            {[...INCLUDED, format.last].map((t) => <li key={t}><Tick h={12} color="#35C3DE" />{t}</li>)}
+          </ul>
+          <div key={fmt} className="ct-grid">{courses.map((c) => <CourseTile key={c.ctaSource} course={c} />)}</div>
+          <p style={{ margin: '28px 0 0', color: '#C9D3E2' }}>Studying on your own? That is <Link to="/learn" style={{ color: '#FFFFFF', fontWeight: 700 }}>Provant Learn</Link>: labs, an exam engine and a projected score.</p>
           <div className="ct-more">
             <div style={{ flex: '1 1 380px', minWidth: 0 }}>
               <h3 style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, fontSize: '30px', lineHeight: 1.1, letterSpacing: '-0.025em' }}>Need a course that is not listed?</h3>
@@ -164,34 +184,9 @@ export default function ProvantTrainingPage() {
             </div>
             <Link to="/contact?source=training_course_request" style={BTN_BRIGHT}>Tell us what you need</Link>
           </div>
-          <p style={{ margin: '28px 0 0', color: '#C9D3E2' }}>Studying on your own? That is <Link to="/learn" style={{ color: '#FFFFFF', fontWeight: 700 }}>Provant Learn</Link>: labs, an exam engine and a projected score.</p>
         </div>
       </section>
 
-      <section style={{ background: '#FFFFFF' }}>
-        <div style={{ ...WRAP, display: 'flex', flexWrap: 'wrap', gap: '36px 64px', paddingTop: '88px', paddingBottom: '88px' }}>
-          <div style={{ flex: '1 1 340px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '20px', alignItems: 'flex-start' }}>
-            <h2 style={{ ...H2, fontSize: 'clamp(36px, 4.6vw, 60px)' }}>Mapped to the frameworks employers use.</h2>
-            <p style={{ margin: 0, color: '#33425C', maxWidth: '440px' }}>Roles and courses can be mapped to UK Cyber Security Council job roles.</p>
-          </div>
-          <div className="sq" style={{ flex: '1.4 1 420px', minWidth: 0, borderBottom: '1px solid #C5D0DE' }}>
-            {FRAMEWORKS.map(([a, b]) => (
-              <div key={a} style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 32px', borderTop: '1px solid #C5D0DE', padding: '18px 0' }}>
-                <div style={{ flex: '0 0 250px', fontFamily: DISPLAY, fontWeight: 800, fontSize: '20px' }}>{a}</div>
-                <div style={{ flex: '1 1 240px', minWidth: 0, color: '#33425C' }}>{b}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section style={{ background: '#0B1D3A', color: '#FFFFFF', position: 'relative', overflow: 'hidden', borderBottom: '1px solid #2B3D5C' }}>
-        <Tick h={300} color="#16305A" style={{ position: 'absolute', left: '-40px', bottom: '-70px' }} />
-        <div style={{ ...WRAP, position: 'relative', display: 'flex', flexWrap: 'wrap', gap: '28px 56px', alignItems: 'center', justifyContent: 'space-between', paddingTop: '80px', paddingBottom: '80px' }}>
-          <h2 style={{ ...H2, fontSize: 'clamp(36px, 4.6vw, 60px)', flex: '1 1 420px', minWidth: 0 }}>Tell us who you need to train.</h2>
-          <Link to="/contact?source=training_programme" style={BTN_BRIGHT}>Talk to us about a programme</Link>
-        </div>
-      </section>
       <ProvantFooter />
     </div>
   );

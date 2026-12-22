@@ -14,6 +14,7 @@ import Seo from './Seo';
 import { Tick, TickField, Wordmark } from './parts';
 import { signInAndHandOff, sendPasswordReset } from '@/lib/suiteSignIn';
 import './provant.css';
+import { LEARN_SIGN_IN } from '@/lib/learnUrl';
 
 const TICK = 'M224 0 -2 -529H174L305 -205L522.1203703703704 -742.0H698.9981096408318L382 0Z';
 const Arrow = () => (<svg aria-hidden="true" viewBox="0 0 20 12" width="20" height="12"><path d="M0 6h17M12 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" /></svg>);
@@ -186,7 +187,7 @@ export function ProvantLearnSignIn() {
               : <>Forgotten your password? <button type="button" className="si-link" onClick={() => { setMode('reset'); setError(''); }}>Reset it</button></>}
           </p>
           {mode === 'signin' && (
-            <a className="si-new" href="https://www.fortifylearn.co.uk/login">
+            <a className="si-new" href={LEARN_SIGN_IN}>
               <span className="si-new-k">New to Provant Learn?</span>
               <span className="si-new-t">Create a free account</span>
               <span className="si-new-s">Free labs straight away. No card needed.</span>

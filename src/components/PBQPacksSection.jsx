@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Terminal, Zap, CheckCircle2, BookOpen } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { LEARN_URL } from '@/lib/learnUrl';
 
 const packs = [
   {
@@ -236,7 +237,7 @@ const PBQPacksSection = () => {
             <p className="text-sm text-slate-500">Two Network+ tasters (CLI + visual) and two Security+ tasters (CLI + visual) — free. Just enter your email, no card needed.</p>
           </div>
           <a
-            href="https://fortifylearn.co.uk"
+            href={LEARN_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="flex-shrink-0 flex items-center gap-2 px-4 py-2 rounded-lg font-semibold text-sm transition-all"

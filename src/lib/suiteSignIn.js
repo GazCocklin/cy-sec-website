@@ -14,9 +14,10 @@
 //    session would fight over the refresh token and sign the visitor out.
 import { createClient } from '@supabase/supabase-js';
 import { supabaseUrl, supabaseAnonKey } from '@/lib/customSupabaseClient';
+import { LEARN_URL, LEARN_SIGN_IN } from '@/lib/learnUrl';
 
 export const PRODUCTS = {
-  learn: { name: 'Provant Learn', signIn: 'https://www.fortifylearn.co.uk/login', reset: 'https://fortifylearn.co.uk' },
+  learn: { name: 'Provant Learn', signIn: LEARN_SIGN_IN, reset: LEARN_URL },
 };
 
 let client = null;

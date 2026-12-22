@@ -13,6 +13,7 @@ import useProvantPage from './useProvantPage';
 import { Band, Tick, DISPLAY, WRAP, H2, LINK, BTN_BRIGHT } from './parts';
 import { ShotStage } from './homeV2';
 import './provant.css';
+import { LEARN_URL } from '@/lib/learnUrl';
 
 const FAQ = [
   {
@@ -180,7 +181,7 @@ export default function ProvantPbqPage() {
             <p style={{ margin: 0, color: '#D5DEEB', maxWidth: '560px' }}>Provant Learn is CompTIA preparation built around PBQ-style practice. Free taster labs are available for Network+, Security+, A+ Core 1 and A+ Core 2.</p>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px 28px', alignItems: 'center' }}>
-            <a href="https://fortifylearn.co.uk" style={BTN_BRIGHT}>Try a free taster lab</a>
+            <a href={LEARN_URL} style={BTN_BRIGHT}>Try a free taster lab</a>
             <Link to="/learn" style={{ ...LINK, color: '#FFFFFF' }}>See Provant Learn</Link>
           </div>
         </div>

@@ -11,7 +11,7 @@ export default function ProvantTermsPage() {
   useProvantPage();
   return (
     <div className="pv" style={{ background: '#FFFFFF', color: '#0B1D3A', fontFamily: "'Red Hat Text', system-ui, sans-serif", fontSize: '18px', lineHeight: 1.55 }}>
-      <Seo title="Terms of service - Provant" description="Terms of service for Cy-Sec Awareness and Consultancy Ltd, covering Provant Learn lab purchases, Provant GRC subscriptions, and use of the provant.co.uk website." path="/terms-of-service" />
+      <Seo title="Terms of service - Provant" description="Terms of service for Provant Security Ltd, covering Provant Learn lab purchases, Provant GRC subscriptions, and use of the provant.co.uk website." path="/terms-of-service" />
 
       <Band id="tf-provanttermspage">
         <div style={{ ...WRAP, position: 'relative', paddingTop: '56px', paddingBottom: '56px', display: 'flex', flexDirection: 'column', gap: '20px', alignItems: 'flex-start' }}>
@@ -26,7 +26,7 @@ export default function ProvantTermsPage() {
 
             <section>
               <p className="text-slate-600">
-                These terms form a binding agreement between you and Cy-Sec Awareness and Consultancy Ltd, a company registered in England and Wales (company no. 13176798, registered office Office 1 Izabella House, 24-26 Regent Place, Birmingham, England, B1 3NJ) trading as Provant ("Provant", "we", "us", "our"). By accessing provant.co.uk or purchasing any of our products or services, you agree to these terms. If you do not agree, do not use the site or buy our services.
+                These terms form a binding agreement between you and Provant Security Ltd (formerly Cy-Sec Awareness and Consultancy Ltd), a company registered in England and Wales (company no. 13176798, registered office Office 1 Izabella House, 24-26 Regent Place, Birmingham, England, B1 3NJ) trading as Provant ("Provant", "we", "us", "our"). By accessing provant.co.uk or purchasing any of our products or services, you agree to these terms. If you do not agree, do not use the site or buy our services.
               </p>
             </section>
 

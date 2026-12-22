@@ -1,10 +1,20 @@
-// One place for measurement. Every event goes to two destinations:
+// One place for measurement. Every event goes to:
 //   - Google Analytics / Google Ads through gtag, which honours the cookie choice
 //     (index.html sets consent to denied until the visitor accepts);
-//   - Vercel Web Analytics, which uses no cookies and counts every visit.
+//   - Vercel Web Analytics, which uses no cookies and counts every visit;
+//   - the LinkedIn Insight Tag and the Meta Pixel, but only once the visitor has
+//     accepted cookies, because index.html does not load either before then.
 // Never pass a name, email address or anything typed into a form.
 import { inject, track as vercelTrack } from '@vercel/analytics';
 import { lookup, basketTotal } from '@/lib/catalogue';
+
+// LinkedIn counts a conversion by the ID of a conversion rule made in Campaign
+// Manager (Measure > Conversion tracking). null means that event is not sent.
+// 33308586 = "Enquiry sent", 33308594 = "Checkout started" in ad account 514895049.
+const LINKEDIN_CONVERSIONS = { generate_lead: 33308586, begin_checkout: 33308594, add_to_cart: null, learn_click: null };
+
+// Meta's standard event for each of ours; learn_click has none, so it goes as a custom event.
+const META_EVENTS = { add_to_cart: 'AddToCart', begin_checkout: 'InitiateCheckout', generate_lead: 'Lead' };
 
 let started = false;
 
@@ -27,6 +37,15 @@ export function track(name, flat = {}, ga = flat) {
   if (typeof window === 'undefined') return;
   try { if (typeof window.gtag === 'function') window.gtag('event', name, ga); } catch { /* measurement must never break the page */ }
   try { vercelTrack(name, flat); } catch { /* as above */ }
+  // window.lintrk and window.fbq exist only after the visitor accepts cookies.
+  try { if (LINKEDIN_CONVERSIONS[name] && typeof window.lintrk === 'function') window.lintrk('track', { conversion_id: LINKEDIN_CONVERSIONS[name] }); } catch { /* as above */ }
+  try {
+    if (typeof window.fbq === 'function') {
+      const money = typeof flat.value === 'number' ? { value: flat.value, currency: 'GBP' } : {};
+      if (META_EVENTS[name]) window.fbq('track', META_EVENTS[name], money);
+      else window.fbq('trackCustom', name, {});
+    }
+  } catch { /* as above */ }
 }
 
 function gaItems(keys) {

@@ -1,13 +1,14 @@
 // Course lists for the Provant training page, moved from the legacy training
 // pages (HybridCoursesPage, SelfStudyModulesPage, InstructorLedPage,
-// CertNexusCertificationsPage). Prices are exactly as published there.
+// CertNexusCertificationsPage). No prices: the hybrid courses carried £1,200 and £600 until
+// 22 Dec 2026, when Gaz asked for them to be removed. Courses are enquired about, not priced.
 
 const hybridModulesAll = [
-  { name: "CompTIA Network+ (N10-009)", price: "£1200 exc VAT", features: ["CertMaster Platform Access", "eBook & Study Materials", "Interactive Labs", "Exam Voucher Included", "Weekly Live Instructor Sessions", "Dedicated Tutor Support"], ctaSource: "network_plus_hybrid" },
-  { name: "CompTIA Security+ (SY0-701)", price: "£1200 exc VAT", features: ["CertMaster Platform Access", "eBook & Study Materials", "Interactive Labs", "Exam Voucher Included", "Weekly Live Instructor Sessions", "Dedicated Tutor Support"], ctaSource: "security_plus_hybrid" },
-  { name: "CompTIA CySA+ (CS0-004)", price: "£1200 exc VAT", features: ["CertMaster Platform Access", "eBook & Study Materials", "Interactive Labs", "Exam Voucher Included", "Weekly Live Instructor Sessions", "Dedicated Tutor Support"], ctaSource: "cysa_plus_hybrid" },
-  { name: "CompTIA Cloud+ (CV0-004)", price: "£1200 exc VAT", features: ["CertMaster Platform Access", "eBook & Study Materials", "Interactive Labs", "Exam Voucher Included", "Weekly Live Instructor Sessions", "Dedicated Tutor Support"], ctaSource: "cloud_plus_hybrid" },
-  { name: "CompTIA AI Essentials", price: "£600 exc VAT", features: ["CertMaster Platform Access", "eBook & Study Materials", "Interactive Labs", "Weekly Live Instructor Sessions", "Dedicated Tutor Support"], ctaSource: "ai_essentials_hybrid" },
+  { name: "CompTIA Network+ (N10-009)", features: ["CertMaster Platform Access", "eBook & Study Materials", "Interactive Labs", "Exam Voucher Included", "Weekly Live Instructor Sessions", "Dedicated Tutor Support"], ctaSource: "network_plus_hybrid" },
+  { name: "CompTIA Security+ (SY0-701)", features: ["CertMaster Platform Access", "eBook & Study Materials", "Interactive Labs", "Exam Voucher Included", "Weekly Live Instructor Sessions", "Dedicated Tutor Support"], ctaSource: "security_plus_hybrid" },
+  { name: "CompTIA CySA+ (CS0-004)", features: ["CertMaster Platform Access", "eBook & Study Materials", "Interactive Labs", "Exam Voucher Included", "Weekly Live Instructor Sessions", "Dedicated Tutor Support"], ctaSource: "cysa_plus_hybrid" },
+  { name: "CompTIA Cloud+ (CV0-004)", features: ["CertMaster Platform Access", "eBook & Study Materials", "Interactive Labs", "Exam Voucher Included", "Weekly Live Instructor Sessions", "Dedicated Tutor Support"], ctaSource: "cloud_plus_hybrid" },
+  { name: "CompTIA AI Essentials", features: ["CertMaster Platform Access", "eBook & Study Materials", "Interactive Labs", "Weekly Live Instructor Sessions", "Dedicated Tutor Support"], ctaSource: "ai_essentials_hybrid" },
 ];
 
 const selfStudyModulesAll = [

@@ -13,6 +13,8 @@ import {
 
 // ─── Status helpers ────────────────────────────────────────────────────────────
 const LEAD_STAGES      = ['new', 'contacted', 'qualified', 'proposal', 'won', 'lost'];
+// Stage is stored as 'New' by the sign-up trigger and 'new' elsewhere; compare without regard to case.
+const normStage = (s) => (s || 'new').toString().toLowerCase().replace(/ /g, '_');
 const CONTACT_STATUSES = ['new', 'in_progress', 'resolved', 'archived'];
 const FEEDBACK_STATUSES = ['new', 'reviewing', 'in_progress', 'done', 'wont_fix'];
 
@@ -48,7 +50,9 @@ const StagePill = ({ label }) => (
 // ─── Detail Drawer ─────────────────────────────────────────────────────────────
 const DetailDrawer = ({ item, type, onClose, onUpdate, onDelete }) => {
   const [note, setNote] = useState('');
-  const [stage, setStage] = useState(item?.stage || item?.status || 'new');
+  const [stage, setStage] = useState(type === 'lead' ? normStage(item?.stage) : (item?.stage || item?.status || 'new'));
+  const [nextAction, setNextAction] = useState(item?.next_action || '');
+  const [nextActionDate, setNextActionDate] = useState(item?.next_action_date || '');
   const [saving, setSaving] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -66,6 +70,10 @@ const DetailDrawer = ({ item, type, onClose, onUpdate, onDelete }) => {
     if (type === 'contact' && note) {
       const existing = Array.isArray(item.admin_notes) ? item.admin_notes : [];
       updates.admin_notes = [...existing, { text: note, ts: new Date().toISOString() }];
+    }
+    if (type === 'lead') {
+      updates.next_action = nextAction.trim() || null;
+      updates.next_action_date = nextActionDate || null;
     }
     if (type === 'lead' && note) {
       updates.notes = (item.notes ? item.notes + '\n' : '') + `[${new Date().toLocaleDateString('en-GB')}] ${note}`;
@@ -166,6 +174,16 @@ const DetailDrawer = ({ item, type, onClose, onUpdate, onDelete }) => {
                 <option key={s} value={s}>{s.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}</option>
               ))}
             </select>
+            {type === 'lead' && (
+              <div className="space-y-2">
+                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Next action</p>
+                <input type="text" value={nextAction} onChange={e => setNextAction(e.target.value)}
+                  placeholder="e.g. Email James Pickard"
+                  className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                <input type="date" value={nextActionDate} onChange={e => setNextActionDate(e.target.value)}
+                  className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+            )}
             {type !== 'feedback' && (
               <textarea value={note} onChange={e => setNote(e.target.value)}
                 placeholder="Add a note…" rows={3}
@@ -329,7 +347,7 @@ const LeadsView = () => {
   useEffect(() => { load(); }, [load]);
 
   const filtered = leads.filter(l =>
-    (stageFilter === 'all' || l.stage === stageFilter) &&
+    (stageFilter === 'all' || normStage(l.stage) === stageFilter) &&
     (!search || [l.name, l.email, l.company].some(v => v?.toLowerCase().includes(search.toLowerCase())))
   );
   const handleUpdate = (id, updates) => {
@@ -342,7 +360,7 @@ const LeadsView = () => {
     setSelected(null);
   };
 
-  const stageCounts = LEAD_STAGES.reduce((acc, s) => { acc[s] = leads.filter(l => l.stage === s).length; return acc; }, {});
+  const stageCounts = LEAD_STAGES.reduce((acc, s) => { acc[s] = leads.filter(l => normStage(l.stage) === s).length; return acc; }, {});
   const stats = [
     { label: 'Total Leads', value: leads.length, icon: Users, color: 'text-blue-600', bgColor: 'bg-blue-50' },
     { label: 'New', value: stageCounts.new || 0, icon: Clock, color: 'text-cyan-600', bgColor: 'bg-cyan-50' },
@@ -352,7 +370,8 @@ const LeadsView = () => {
   const cols = [
     { key: 'name', label: 'Name', render: (v, r) => <div><p className="font-semibold text-slate-800">{v}</p><p className="text-xs text-slate-400">{r.email}</p></div> },
     { key: 'company', label: 'Company', render: v => <span className="text-slate-700">{v || '—'}</span> },
-    { key: 'stage', label: 'Stage', render: v => <StagePill label={v || 'new'} /> },
+    { key: 'stage', label: 'Stage', render: v => <StagePill label={normStage(v)} /> },
+    { key: 'next_action', label: 'Next action', render: (v, r) => v ? <div><p className="text-slate-700">{v}</p>{r.next_action_date && <p className="text-xs text-slate-400">{fmt(r.next_action_date)}</p>}</div> : <span className="text-slate-400">—</span> },
     { key: 'deal_value', label: 'Value', render: v => v ? <span className="font-bold text-slate-700">£{Number(v).toLocaleString()}</span> : '—' },
     { key: 'created_at', label: 'Received', render: fmt },
   ];
@@ -530,7 +549,7 @@ const DashboardView = ({ setView }) => {
     setStats({
       leads: leads.data?.length || 0, contacts: contacts.data?.length || 0,
       issues: issues.data?.length || 0, features: features.data?.length || 0,
-      newLeads: (leads.data || []).filter(l => l.stage === 'new').length,
+      newLeads: (leads.data || []).filter(l => normStage(l.stage) === 'new').length,
       openIssues: (issues.data || []).filter(i => ['new', 'in_progress'].includes(i.status)).length,
       recentActivity: allActivity,
     });

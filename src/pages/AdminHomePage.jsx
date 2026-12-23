@@ -56,6 +56,15 @@ const LEAD_SEGMENTS = [
   { value: 'consulting-regional', label: 'Consulting, regional' },
   { value: 'consulting-telford', label: 'Consulting, Telford' },
 ];
+const LEAD_ROUTES = [
+  { value: 'direct', label: 'Direct' },
+  { value: 'partner', label: 'Partner' },
+  { value: 'associate', label: 'Associate' },
+  { value: 'subcontract', label: 'Subcontract' },
+  { value: 'referral', label: 'Referral' },
+  { value: 'licence', label: 'Licence' },
+];
+const routeLabel = (v) => (LEAD_ROUTES.find(r => r.value === v) || {}).label || null;
 const segmentLabel = (v) => (LEAD_SEGMENTS.find(s => s.value === v) || {}).label || (v ? v : 'Sign-up or enquiry');
 const byLikelihood = (a, b) =>
   ((b.sale_likelihood ?? -1) - (a.sale_likelihood ?? -1)) ||
@@ -86,6 +95,7 @@ const DetailDrawer = ({ item, type, onClose, onUpdate, onDelete }) => {
   const [nextAction, setNextAction] = useState(item?.next_action || '');
   const [nextActionDate, setNextActionDate] = useState(item?.next_action_date || '');
   const [override, setOverride] = useState(item?.likelihood_override ?? '');
+  const [route, setRoute] = useState(item?.route || '');
   const [saving, setSaving] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -109,6 +119,7 @@ const DetailDrawer = ({ item, type, onClose, onUpdate, onDelete }) => {
       updates.next_action_date = nextActionDate || null;
       const o = override === '' ? null : Math.round(Number(override));
       updates.likelihood_override = (o != null && o >= 0 && o <= 100) ? o : null;
+      updates.route = route || null;
     }
     if (type === 'lead' && note) {
       updates.notes = (item.notes ? item.notes + '\n' : '') + `[${new Date().toLocaleDateString('en-GB')}] ${note}`;
@@ -176,6 +187,7 @@ const DetailDrawer = ({ item, type, onClose, onUpdate, onDelete }) => {
               ['Sale likelihood', type === 'lead' && item.sale_likelihood != null ? `${item.sale_likelihood}%${item.likelihood_override != null ? ' (set by hand)' : ''}` : null],
               ['Research score', type === 'lead' && item.research_score != null ? `${item.research_score} of 100 (need ${item.need_score}, reply ${item.reply_score})` : null],
               ['List', type === 'lead' && item.segment ? segmentLabel(item.segment) : null],
+              ['Route', type === 'lead' ? routeLabel(item.route) : null],
               ['Buyer type', item.buyer_type], ['Area', item.location || item.area],
               ['Sector', item.sector], ['Staff', item.staff],
               ['Company number', item.company_number],
@@ -247,6 +259,12 @@ const DetailDrawer = ({ item, type, onClose, onUpdate, onDelete }) => {
                   className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
                 <input type="date" value={nextActionDate} onChange={e => setNextActionDate(e.target.value)}
                   className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest pt-1">Route to a sale</p>
+                <select value={route} onChange={e => setRoute(e.target.value)} aria-label="Route to a sale"
+                  className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option value="">Not set</option>
+                  {LEAD_ROUTES.map(r => <option key={r.value} value={r.value}>{r.label}</option>)}
+                </select>
                 <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest pt-1">Sale likelihood, per cent</p>
                 <input type="number" min="0" max="100" step="1" value={override} onChange={e => setOverride(e.target.value)}
                   placeholder="Leave blank to work it out from the stage"
@@ -407,6 +425,7 @@ const LeadsView = () => {
   const [search, setSearch] = useState('');
   const [stageFilter, setStageFilter] = useState('all');
   const [segment, setSegment] = useState('all');
+  const [routeFilter, setRouteFilter] = useState('all');
   const [selected, setSelected] = useState(null);
 
   const load = useCallback(async () => {
@@ -419,6 +438,7 @@ const LeadsView = () => {
   const filtered = leads.filter(l =>
     (stageFilter === 'all' || normStage(l.stage) === stageFilter) &&
     (segment === 'all' || (segment === 'none' ? !l.segment : l.segment === segment)) &&
+    (routeFilter === 'all' || l.route === routeFilter) &&
     (!search || [l.name, l.email, l.company, l.area, l.sector, l.contact_role].some(v => v?.toLowerCase().includes(search.toLowerCase())))
   );
   const handleUpdate = async (id, updates) => {
@@ -446,7 +466,7 @@ const LeadsView = () => {
   ];
   const cols = [
     { key: 'name', label: 'Name', render: (v, r) => <div><p className="font-semibold text-slate-800">{v}</p><p className="text-xs text-slate-400">{r.email || r.phone || 'No contact route yet'}</p></div> },
-    { key: 'company', label: 'Company', render: (v, r) => <div><p className="text-slate-700">{v || '—'}</p>{(r.area || r.sector) && <p className="text-xs text-slate-400">{[r.area, r.sector].filter(Boolean).join(' · ')}</p>}</div> },
+    { key: 'company', label: 'Company', render: (v, r) => <div><p className="text-slate-700">{v || '—'}</p>{(r.area || r.sector || r.route) && <p className="text-xs text-slate-400">{[r.area, r.sector, r.route && r.route !== 'direct' ? routeLabel(r.route) : null].filter(Boolean).join(' · ')}</p>}</div> },
     { key: 'sale_likelihood', label: 'Likelihood', render: (_, r) => <LikelihoodCell row={r} /> },
     { key: 'stage', label: 'Stage', render: v => <StagePill label={normStage(v)} /> },
     { key: 'next_action', label: 'Next action', render: (v, r) => v ? <div><p className="text-slate-700">{v}</p>{r.next_action_date && <p className="text-xs text-slate-400">{fmt(r.next_action_date)}</p>}</div> : <span className="text-slate-400">—</span> },
@@ -471,6 +491,12 @@ const LeadsView = () => {
             <option value="all">All lists ({leads.length})</option>
             {LEAD_SEGMENTS.map(s => <option key={s.value} value={s.value}>{s.label} ({leads.filter(l => l.segment === s.value).length})</option>)}
             <option value="none">Sign-ups and enquiries ({leads.filter(l => !l.segment).length})</option>
+          </select>
+          <label htmlFor="lead-route" className="text-xs font-semibold text-slate-500">Route</label>
+          <select id="lead-route" value={routeFilter} onChange={e => setRouteFilter(e.target.value)}
+            className="border border-slate-200 rounded-lg px-2 py-1 text-sm text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="all">All routes</option>
+            {LEAD_ROUTES.map(r => <option key={r.value} value={r.value}>{r.label} ({leads.filter(l => l.route === r.value).length})</option>)}
           </select>
           <span className="text-xs text-slate-400">Showing {filtered.length}, most likely first. Likelihood is an estimate from the stage and the research ratings.</span>
         </div>

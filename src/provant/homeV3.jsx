@@ -42,8 +42,8 @@ export function HeroV3() {
         <div className="hv3-wm" role="img" aria-label="Provant"><Wordmark ink="#FFFFFF" tick="#35C3DE" style={{ height: 'clamp(30px, 3.6vw, 54px)' }} /></div>
         <h1>Security you can <em>prove.</em></h1>
         <div className="hv3-row">
-          <div><p>Security consultancy, training and a GRC platform from one UK firm.</p><small>Authorised CompTIA and CertNexus partner.</small>
-            <nav className="hv3-socs" aria-label="Provant on social media">{SOCIALS.map(({ label, href, Icon }) => <a key={label} className="hv3-soc" href={href} target="_blank" rel="noopener noreferrer" aria-label={`Provant on ${label}`}><Icon size={22} strokeWidth={1.75} aria-hidden="true" /></a>)}</nav></div>
+          <div><p>Security consultancy and training from one UK firm, with a GRC platform in development.</p><small>Authorised CompTIA and CertNexus partner.</small>
+            <nav className="hv3-socs" aria-label="Provant on social media">{SOCIALS.filter((s) => s.label === 'LinkedIn').map(({ label, href, Icon }) => <a key={label} className="hv3-soc" href={href} target="_blank" rel="noopener noreferrer" aria-label={`Provant on ${label}`}><Icon size={22} strokeWidth={1.75} aria-hidden="true" /></a>)}</nav></div>
           <div className="hv3-cta"><Link className="hv3-btn hv3-teal" to="/contact">Book a consultation</Link><a className="hv3-btn hv3-line" href="#explainer">See what we do</a></div>
         </div>
       </div></div>
@@ -55,26 +55,26 @@ const ARROW = <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.4" strokeLinec
 // Example figures, the same ones the previous homepage's assessment card used.
 const BASE = [['Govern', 46, 78], ['Protect', 54, 86], ['Detect', 34, 72], ['Respond', 42, 80]];
 const ROWS = [
-  ['/consultancy', 'Consultancy', null, 'A virtual CISO for the ongoing job, and assessments that show where you stand.'],
+  ['/consultancy', 'Consultancy', null, 'A virtual CISO for the ongoing job, and assessments that show where you stand, including DORA, NIS2 and CAF.'],
   ['/training', 'Training', null, 'Training programmes for organisations and training providers. We write the curriculum, build the course and teach it.'],
-  ['/learn', 'Provant Learn', 'learn', 'Hands-on CompTIA exam preparation. Timed mock exams give you a score and the three domains to fix first.'],
-  ['/grc', 'Provant GRC', 'grc', 'Where a small business runs its security: see where you stand, fix what matters first, and prove it.'],
+  ['/learn', 'Provant Learn', 'learn', 'CompTIA exam preparation with PBQ simulations, hands-on labs and timed mock exams. You get a score and the three domains to fix first.'],
+  ['/grc', 'Provant GRC', 'grc', 'Where a small business runs its security: see where you stand, fix what matters first, and prove it.', 'In development'],
 ];
 
-// The four lines of work as ruled rows, names set large. On a wide screen one panel beside
+// The four lines of work as ruled rows, names set large. A fifth entry in a row is its status
+// (Provant GRC is not built yet, and the panel that says so is hidden on narrow screens). On a wide screen one panel beside
 // them shows the row under the pointer or with focus; narrower screens get the rows alone.
 export function WhatWeDo() {
   const [on, setOn] = useState(0);
   return (
-    <section className="ix" id="advisory"><div className="ix-wrap" style={{ ...WRAP, maxWidth: '1280px' }}>
-      <p className="ix-intro">Consultancy, training and tooling from one UK firm.</p>
+    <section className="ix" id="advisory" aria-label="What we do"><div className="ix-wrap" style={{ ...WRAP, maxWidth: '1280px' }}>
       <div className="ix-rows">
-        {ROWS.map(([to, name, product, line], i) => (
+        {ROWS.map(([to, name, product, line, state], i) => (
           <Link key={to} to={to} onPointerEnter={() => setOn(i)} onFocus={() => setOn(i)}>
             {product
               ? <h3 className="ix-lock" aria-label={name}><Wordmark ink="currentColor" style={{ height: '.93em', alignSelf: 'center', marginTop: '.06em' }} /><span aria-hidden="true">{product}</span></h3>
               : <h3>{name}</h3>}
-            <p>{line}</p>
+            <p>{state && <span className="ix-state">{state}</span>}{line}</p>
             <span className="ix-go" aria-hidden="true">{ARROW}</span>
           </Link>
         ))}
@@ -108,7 +108,7 @@ export function WhatWeDo() {
 export function ExperienceStrip() {
   return (
     <section className="st3" id="experience"><div className="st3-wrap" style={{ ...WRAP, maxWidth: '1280px' }}>
-      <h2>The experience behind it.</h2>
+      <h2>The expertise behind Provant.</h2>
       <div><b>18 years</b><p>in security, across defence and commercial consulting.</p></div>
       <div><b>Six senior certifications</b><p>CISSP-ISSAP, CISM, CRISC, CGEIT, CCSP and AAISM.</p></div>
       <div><b>Accredited trainer</b><p>APMG-accredited for CISM and CRISC, and a BCS end-point assessor.</p></div>

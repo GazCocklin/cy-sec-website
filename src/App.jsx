@@ -1,4 +1,4 @@
-import React, { useEffect, useCallback } from 'react';
+import React, { lazy, Suspense, useEffect, useCallback } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { Toaster } from '@/components/ui/toaster';
 import { AuthProvider, useAuth } from '@/contexts/SupabaseAuthContext';
@@ -9,8 +9,6 @@ import BasketDrawer from '@/components/BasketDrawer';
 import CheckoutModal from '@/components/CheckoutModal';
 import { triggerStripe } from '@/lib/checkout';
 
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
 import ProvantNotFoundPage from '@/provant/ProvantNotFoundPage';
 import ProvantLoginPage, { ProvantLearnSignIn, ProvantGrcSignIn } from '@/provant/ProvantLoginPage';
 import ProvantConsultancyPage from '@/provant/ProvantConsultancyPage';
@@ -24,26 +22,27 @@ import ProvantContactPage from '@/provant/ProvantContactPage';
 import ProvantPbqPage from '@/provant/ProvantPbqPage';
 import ProvantFooter from '@/provant/ProvantFooter';
 import { Band } from '@/provant/parts';
-import LeadMagnetPage from '@/pages/LeadMagnetPage';
 import ProvantPrivacyPage from '@/provant/ProvantPrivacyPage';
 import ProvantTermsPage from '@/provant/ProvantTermsPage';
-import PreLaunchChecklist from '@/pages/PreLaunchChecklist';
-import MarketingInsights from '@/pages/MarketingInsights';
-import PlanLogicGuide from '@/pages/PlanLogicGuide';
-import LinkedinMarketingGenerator from '@/pages/LinkedinMarketingGenerator';
 import CookieConsentBanner from '@/components/CookieConsentBanner';
 import usePageTracking from '@/hooks/usePageTracking';
 
 import ProtectedRoute from '@/components/ProtectedRoute';
 import AuthErrorInterceptor from '@/components/AuthErrorInterceptor';
 
-import AdminHomePage from '@/pages/AdminHomePage';
-import AdminLogin from '@/pages/AdminLogin';
+// The admin screens are only needed at /admin, so they are fetched there and kept out of what every visitor downloads.
+const PreLaunchChecklist = lazy(() => import('@/pages/PreLaunchChecklist'));
+const MarketingInsights = lazy(() => import('@/pages/MarketingInsights'));
+const PlanLogicGuide = lazy(() => import('@/pages/PlanLogicGuide'));
+const LinkedinMarketingGenerator = lazy(() => import('@/pages/LinkedinMarketingGenerator'));
+const AdminHomePage = lazy(() => import('@/pages/AdminHomePage'));
+const AdminLogin = lazy(() => import('@/pages/AdminLogin'));
+const AdminPlatformPage = lazy(() => import('@/pages/AdminPlatformPage'));
+const AdminPagesList = lazy(() => import('@/pages/AdminPagesList'));
+const StrategicRoadmap = lazy(() => import('@/pages/StrategicRoadmap'));
+const FullAdminDashboard = lazy(() => import('@/pages/FullAdminDashboard'));
 
-import AdminPlatformPage from '@/pages/AdminPlatformPage';
-import AdminPagesList from '@/pages/AdminPagesList';
-import StrategicRoadmap from '@/pages/StrategicRoadmap';
-import FullAdminDashboard from '@/pages/FullAdminDashboard';
+
 
 // The retired FortifyOne sign-in and sign-up addresses go to the Provant sign-in page.
 function ToLearnSignIn() {
@@ -92,11 +91,11 @@ function AppContent() {
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
-      {!isAdminPage && isLegacyApp && <Navbar />}
       {isFramedPage && <Band id="tf-frame" />}
       
       <div className={`flex-grow ${mainPaddingClass}${isFramedPage ? ' pvl' : ''}`}>
         <main>
+          <Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<ProvantHomeV2Page />} />
             <Route path="/home-v1" element={<Navigate to="/" replace />} />
@@ -159,10 +158,10 @@ function AppContent() {
             <Route path="/admin/linkedin-marketing" element={<ProtectedRoute adminOnly={true}><LinkedinMarketingGenerator /></ProtectedRoute>} />
             <Route path="*" element={<ProvantNotFoundPage />} />
           </Routes>
+          </Suspense>
         </main>
       </div>
 
-      {!isAdminPage && isLegacyApp && <Footer />}
       {isFramedPage && <ProvantFooter />}
       <CookieConsentBanner />
       <Toaster />

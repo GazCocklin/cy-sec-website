@@ -17,7 +17,9 @@ const PROVANT_ADMIN_TO = 'support@provant.co.uk'
 
 // Enquiries sent from a Provant address get Provant emails; enquiries from cy-sec.co.uk
 // keep the Cy-Sec ones. Nothing needs changing here when the site moves.
-const PROVANT_FROM   = 'Provant <noreply@provant.co.uk>'
+// 23-Dec-2026: sender is a real mailbox (info@ is an address on the Provant Support
+// shared mailbox), so a reply to the confirmation reaches someone.
+const PROVANT_FROM   = 'Provant <info@provant.co.uk>'
 const isProvant = (origin: string | null) => !!origin && ALLOWED_ORIGINS.includes(origin) && origin.includes('provant.co.uk')
 
 function cors(origin: string | null) {
@@ -72,15 +74,16 @@ serve(async (req) => {
     const firstName      = name.trim().split(' ')[0]
     const messagePreview = message.length > 200 ? message.substring(0, 197) + '...' : message
     const provant = isProvant(origin)
-    const sendEmail = (to: string, subject: string, html: string) =>
+    // replyTo is set on the internal notice so that Reply goes to the person who wrote in.
+    const sendEmail = (to: string, subject: string, html: string, replyTo?: string) =>
       fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from: provant ? PROVANT_FROM : FROM, to: [to], subject, html }),
+        body: JSON.stringify({ from: provant ? PROVANT_FROM : FROM, to: [to], subject, html, ...(replyTo ? { reply_to: replyTo } : {}) }),
       })
     await Promise.all([
       sendEmail(email, `We've received your message, ${firstName}`, provant ? provantConfirmationHtml(firstName, messagePreview) : confirmationHtml(firstName, messagePreview)),
-      sendEmail(provant ? PROVANT_ADMIN_TO : ADMIN_TO, `New contact form submission - ${name}`, provant ? provantAdminHtml(origin as string, name, email, company||null, phone||null, interest||null, message) : adminHtml(name, email, company||null, phone||null, interest||null, message)),
+      sendEmail(provant ? PROVANT_ADMIN_TO : ADMIN_TO, provant ? `New contact form message: ${name}` : `New contact form submission - ${name}`, provant ? provantAdminHtml(name, email, company||null, phone||null, interest||null, message) : adminHtml(name, email, company||null, phone||null, interest||null, message), provant ? email : undefined),
     ])
     return new Response(JSON.stringify({ success: true }), { headers: { ...CORS, 'Content-Type': 'application/json' } })
   } catch (err) {

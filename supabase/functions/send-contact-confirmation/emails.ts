@@ -1,72 +1,39 @@
+import { button, kv, quote, sectionHead, shell } from './provant-email.ts'
+
 // Email templates for send-contact-confirmation. No logic and no secrets: only HTML.
 // Split out of index.ts on 21-Dec-2026 so the handler stays short.
 export const esc = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-const PF = "font-family:'Red Hat Text','Segoe UI',Arial,sans-serif;"
-const PD = "font-family:'Red Hat Display','Segoe UI',Arial,sans-serif;"
-const WORDMARK = `<span style="${PD}font-size:30px;font-weight:900;letter-spacing:-1px;color:#ffffff;">pro<span style="color:#35C3DE;">v</span>ant</span>`
 
+// Provant versions, on the shared layout in ./provant-email.ts (approved by Gaz 20-Dec-2026,
+// built in 23-Dec-2026). ./provant-email.ts is a copy of the master in the fortify-learn
+// repo (supabase/functions/_shared/provant-email.ts); keep the two the same.
 export function provantConfirmationHtml(firstName: string, messagePreview: string): string {
-  const year = new Date().getFullYear()
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/></head>
-<body style="margin:0;padding:0;background-color:#F1F5F9;">
-  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#F1F5F9;padding:36px 16px;"><tr><td align="center">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" style="max-width:600px;width:100%;">
-      <tr><td style="background:#0B1D3A;border-radius:10px 10px 0 0;padding:36px 44px 44px;">
-        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-bottom:36px;"><tr>
-          <td>${WORDMARK}</td>
-          <td align="right"><a href="https://provant.co.uk" style="${PF}font-size:12px;color:#B8C4D6;text-decoration:none;">provant.co.uk</a></td>
-        </tr></table>
-        <h1 style="${PD}font-size:36px;font-weight:900;color:#ffffff;margin:0 0 14px;line-height:1.08;letter-spacing:-1.2px;">Thanks for getting in touch, <span style="color:#35C3DE;">${esc(firstName)}.</span></h1>
-        <p style="${PF}font-size:17px;color:#D5DEEB;margin:0;line-height:1.5;">We have your message and will reply within one business day.</p>
-      </td></tr>
-      <tr><td style="background:#ffffff;padding:36px 44px 40px;">
-        <p style="${PF}font-size:14px;font-weight:700;color:#0E7490;margin:0 0 12px;">Your message</p>
-        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
-          <td style="background:#F1F5F9;border-left:4px solid #0891B2;padding:16px 20px;">
-            <p style="${PF}font-size:16px;color:#33425C;margin:0;line-height:1.6;">${esc(messagePreview)}</p>
-          </td>
-        </tr></table>
-      </td></tr>
-      <tr><td style="background:#0B1D3A;border-radius:0 0 10px 10px;padding:24px 44px;">
-        <p style="${PD}font-size:15px;font-weight:800;color:#ffffff;margin:0 0 8px;">Security you can prove.</p>
-        <p style="${PF}font-size:12px;color:#B8C4D6;margin:0;line-height:1.6;">&copy; ${year} Provant, a trading name of Cy-Sec Awareness and Consultancy Ltd.<br/>You are receiving this because you sent an enquiry at provant.co.uk.</p>
-      </td></tr>
-    </table>
-  </td></tr></table>
-</body></html>`
+  return shell({
+    title: "We've received your message",
+    preheader: "We'll reply within one business day.",
+    logo: 'provant',
+    headline: `Thanks for getting in touch, ${esc(firstName)}.`,
+    sub: "We'll reply within one business day.",
+    footer: 'contact',
+    body: sectionHead('Your message') + quote(esc(messagePreview)),
+  })
 }
 
-export function provantAdminHtml(site: string, name: string, email: string, company: string | null, phone: string | null, interest: string | null, message: string): string {
-  const rows = [
-    ['Name', esc(name)],
-    ['Email', `<a href="mailto:${esc(email)}" style="color:#0E7490;">${esc(email)}</a>`],
-    company  ? ['Company',  esc(company)]  : null,
-    phone    ? ['Phone',    esc(phone)]    : null,
-    interest ? ['Interest', esc(interest)] : null,
-  ].filter(Boolean) as [string, string][]
-  return `<!DOCTYPE html><html><head><meta charset="UTF-8"/></head>
-<body style="margin:0;padding:0;background:#F1F5F9;">
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="padding:36px 16px;background:#F1F5F9;"><tr><td align="center">
-  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="560" style="max-width:560px;width:100%;">
-    <tr><td style="background:#0B1D3A;border-radius:10px 10px 0 0;padding:24px 36px;">
-      <p style="${PD}font-size:15px;color:#ffffff;font-weight:800;margin:0;">Provant: new enquiry</p>
-    </td></tr>
-    <tr><td style="background:#ffffff;padding:30px 36px;">
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-bottom:22px;">
-        ${rows.map(([label, value]) => `<tr><td style="${PF}font-size:13px;font-weight:700;color:#33425C;padding:8px 16px 8px 0;width:90px;vertical-align:top;">${label}</td><td style="${PF}font-size:15px;color:#0B1D3A;padding:8px 0;">${value}</td></tr>`).join('')}
-      </table>
-      <p style="${PF}font-size:13px;font-weight:700;color:#0E7490;margin:0 0 10px;">Message</p>
-      <div style="background:#F1F5F9;border-left:4px solid #0891B2;padding:16px 20px;">
-        <p style="${PF}font-size:15px;color:#33425C;margin:0;line-height:1.6;">${esc(message).replace(/\n/g, '<br/>')}</p>
-      </div>
-      <div style="margin-top:24px;"><a href="mailto:${esc(email)}" style="${PF}display:inline-block;padding:13px 24px;background:#0B1D3A;color:#ffffff;border-radius:8px;font-size:15px;font-weight:700;text-decoration:none;">Reply to ${esc(name)}</a></div>
-    </td></tr>
-    <tr><td style="background:#0B1D3A;border-radius:0 0 10px 10px;padding:18px 36px;">
-      <p style="${PF}font-size:12px;color:#B8C4D6;margin:0;">Sent from ${site}/contact. <a href="${site}/admin" style="color:#B8C4D6;">View in the admin panel</a></p>
-    </td></tr>
-  </table>
-</td></tr></table>
-</body></html>`
+export function provantAdminHtml(name: string, email: string, company: string | null, phone: string | null, interest: string | null, message: string): string {
+  const rows: [string, string][] = [['Name', esc(name)], ['Email', esc(email)]]
+  if (company) rows.push(['Company', esc(company)])
+  if (phone) rows.push(['Phone', esc(phone)])
+  if (interest) rows.push(['Interest', esc(interest)])
+  rows.push(['Message', esc(message)])
+  return shell({
+    title: 'New contact form message',
+    preheader: esc(name),
+    logo: 'provant',
+    headline: 'New contact form message.',
+    sub: 'Sent from the website contact form.',
+    footer: 'internal',
+    body: kv(rows) + button(`mailto:${encodeURIComponent(email).replace(/%40/g, '@')}`, `Reply to ${esc(name)}`),
+  })
 }
 
 export function confirmationHtml(firstName: string, messagePreview: string): string {

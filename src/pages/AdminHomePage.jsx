@@ -47,12 +47,45 @@ const StagePill = ({ label }) => (
   </span>
 );
 
+// ─── Lead ranking helpers ──────────────────────────────────────────────────────
+// sale_likelihood is worked out in the database (generated column on public.leads):
+// a hand-set override wins, otherwise the stage plus up to ten points from the
+// research ratings. It is an estimate for ordering, not a forecast.
+const LEAD_SEGMENTS = [
+  { value: 'training', label: 'Training' },
+  { value: 'consulting-regional', label: 'Consulting, regional' },
+  { value: 'consulting-telford', label: 'Consulting, Telford' },
+];
+const segmentLabel = (v) => (LEAD_SEGMENTS.find(s => s.value === v) || {}).label || (v ? v : 'Sign-up or enquiry');
+const byLikelihood = (a, b) =>
+  ((b.sale_likelihood ?? -1) - (a.sale_likelihood ?? -1)) ||
+  ((b.research_score ?? -1) - (a.research_score ?? -1)) ||
+  (new Date(b.created_at) - new Date(a.created_at));
+const safeUrl = (u) => (typeof u === 'string' && /^https:\/\//i.test(u) ? u : null);
+const LikelihoodCell = ({ row }) => {
+  const v = row.sale_likelihood;
+  if (v == null) return <span className="text-slate-400">—</span>;
+  return (
+    <div className="min-w-[84px]" title={row.likelihood_override != null ? 'Set by hand' : 'Worked out from stage and research ratings'}>
+      <p className="font-bold text-slate-800 tabular-nums">{v}%{row.likelihood_override != null && <span className="ml-1 text-[10px] font-semibold text-slate-400">set</span>}</p>
+      <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden mt-1"><div className="h-full bg-[#0891B2]" style={{ width: `${Math.max(2, Math.min(100, v))}%` }} /></div>
+    </div>
+  );
+};
+const LeadBlock = ({ label, children }) => (
+  <div>
+    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">{label}</p>
+    <div className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 leading-relaxed">{children}</div>
+  </div>
+);
+
 // ─── Detail Drawer ─────────────────────────────────────────────────────────────
 const DetailDrawer = ({ item, type, onClose, onUpdate, onDelete }) => {
   const [note, setNote] = useState('');
   const [stage, setStage] = useState(type === 'lead' ? normStage(item?.stage) : (item?.stage || item?.status || 'new'));
   const [nextAction, setNextAction] = useState(item?.next_action || '');
   const [nextActionDate, setNextActionDate] = useState(item?.next_action_date || '');
+  const [override, setOverride] = useState(item?.likelihood_override ?? '');
   const [saving, setSaving] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -74,6 +107,8 @@ const DetailDrawer = ({ item, type, onClose, onUpdate, onDelete }) => {
     if (type === 'lead') {
       updates.next_action = nextAction.trim() || null;
       updates.next_action_date = nextActionDate || null;
+      const o = override === '' ? null : Math.round(Number(override));
+      updates.likelihood_override = (o != null && o >= 0 && o <= 100) ? o : null;
     }
     if (type === 'lead' && note) {
       updates.notes = (item.notes ? item.notes + '\n' : '') + `[${new Date().toLocaleDateString('en-GB')}] ${note}`;
@@ -102,6 +137,8 @@ const DetailDrawer = ({ item, type, onClose, onUpdate, onDelete }) => {
         <div className="px-6 py-5 border-b border-gray-100 flex justify-between items-start bg-gradient-to-r from-slate-50 to-blue-50">
           <div>
             <p className="text-lg font-bold text-slate-800">{item.name || item.user_email || 'Unknown'}</p>
+            {type === 'lead' && item.company && item.company !== item.name && <p className="text-sm font-semibold text-slate-600 mt-0.5">{item.company}</p>}
+            {type === 'lead' && item.contact_role && <p className="text-xs text-slate-500 mt-0.5">{item.contact_role}</p>}
             <p className="text-sm text-slate-500 mt-0.5">{fmt(item.created_at)}</p>
             {type === 'contact' && (
               <div className="mt-2">
@@ -136,6 +173,12 @@ const DetailDrawer = ({ item, type, onClose, onUpdate, onDelete }) => {
               ['Phone', item.phone], ['Source', item.source],
               ['Interest', Array.isArray(item.interest) ? item.interest.join(', ') : item.interest],
               ['Deal Value', item.deal_value ? `£${Number(item.deal_value).toLocaleString()}` : null],
+              ['Sale likelihood', type === 'lead' && item.sale_likelihood != null ? `${item.sale_likelihood}%${item.likelihood_override != null ? ' (set by hand)' : ''}` : null],
+              ['Research score', type === 'lead' && item.research_score != null ? `${item.research_score} of 100 (need ${item.need_score}, reply ${item.reply_score})` : null],
+              ['List', type === 'lead' && item.segment ? segmentLabel(item.segment) : null],
+              ['Buyer type', item.buyer_type], ['Area', item.location || item.area],
+              ['Sector', item.sector], ['Staff', item.staff],
+              ['Company number', item.company_number],
               ['Page', item.page_url], ['Browser', item.browser],
             ].filter(([, v]) => v).map(([label, value]) => (
               <div key={label}>
@@ -144,6 +187,28 @@ const DetailDrawer = ({ item, type, onClose, onUpdate, onDelete }) => {
               </div>
             ))}
           </div>
+          {type === 'lead' && safeUrl(item.website) && (
+            <a href={safeUrl(item.website)} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#0E7490] underline underline-offset-2 break-all">{item.website.replace(/^https:\/\//i, '')}</a>
+          )}
+          {type === 'lead' && item.opening_question && <LeadBlock label="First question">{item.opening_question}</LeadBlock>}
+          {type === 'lead' && item.offer && <LeadBlock label="What we could deliver">{item.offer}</LeadBlock>}
+          {type === 'lead' && item.qualify && <LeadBlock label="Check before proposing">{item.qualify}</LeadBlock>}
+          {type === 'lead' && item.evidence && <LeadBlock label="Evidence">{item.evidence}{item.need_text ? ` ${item.need_text}` : ''}</LeadBlock>}
+          {type === 'lead' && item.outlook && <LeadBlock label="Why they might reply or decline">{item.outlook}</LeadBlock>}
+          {type === 'lead' && Array.isArray(item.sources) && item.sources.length > 0 && (
+            <div>
+              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Sources</p>
+              <ul className="space-y-1">
+                {item.sources.map((src, i) => (
+                  <li key={i} className="text-sm">
+                    {safeUrl(src.url)
+                      ? <a href={safeUrl(src.url)} target="_blank" rel="noopener noreferrer" className="text-[#0E7490] underline underline-offset-2">{src.label}</a>
+                      : <span className="text-slate-600">{src.label}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           {item.message && (
             <div>
               <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Message</p>
@@ -181,6 +246,10 @@ const DetailDrawer = ({ item, type, onClose, onUpdate, onDelete }) => {
                   placeholder="e.g. Email James Pickard"
                   className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
                 <input type="date" value={nextActionDate} onChange={e => setNextActionDate(e.target.value)}
+                  className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest pt-1">Sale likelihood, per cent</p>
+                <input type="number" min="0" max="100" step="1" value={override} onChange={e => setOverride(e.target.value)}
+                  placeholder="Leave blank to work it out from the stage"
                   className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
               </div>
             )}
@@ -337,22 +406,30 @@ const LeadsView = () => {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [stageFilter, setStageFilter] = useState('all');
+  const [segment, setSegment] = useState('all');
   const [selected, setSelected] = useState(null);
 
   const load = useCallback(async () => {
     setLoading(true);
     const { data } = await supabase.from('leads').select('*').order('created_at', { ascending: false });
-    setLeads(data || []); setLoading(false);
+    setLeads((data || []).slice().sort(byLikelihood)); setLoading(false);
   }, []);
   useEffect(() => { load(); }, [load]);
 
   const filtered = leads.filter(l =>
     (stageFilter === 'all' || normStage(l.stage) === stageFilter) &&
-    (!search || [l.name, l.email, l.company].some(v => v?.toLowerCase().includes(search.toLowerCase())))
+    (segment === 'all' || (segment === 'none' ? !l.segment : l.segment === segment)) &&
+    (!search || [l.name, l.email, l.company, l.area, l.sector, l.contact_role].some(v => v?.toLowerCase().includes(search.toLowerCase())))
   );
-  const handleUpdate = (id, updates) => {
+  const handleUpdate = async (id, updates) => {
     setLeads(p => p.map(l => l.id === id ? { ...l, ...updates } : l));
     setSelected(p => p?.id === id ? { ...p, ...updates } : p);
+    // The likelihood is worked out in the database, so read the saved row back.
+    const { data } = await supabase.from('leads').select('*').eq('id', id).maybeSingle();
+    if (data) {
+      setLeads(p => p.map(l => l.id === id ? data : l).sort(byLikelihood));
+      setSelected(p => p?.id === id ? data : p);
+    }
   };
   const handleDelete = async (id) => {
     await supabase.rpc('admin_delete_lead', { p_id: id });
@@ -368,8 +445,9 @@ const LeadsView = () => {
     { label: 'Won', value: stageCounts.won || 0, icon: CheckCircle2, color: 'text-green-600', bgColor: 'bg-green-50' },
   ];
   const cols = [
-    { key: 'name', label: 'Name', render: (v, r) => <div><p className="font-semibold text-slate-800">{v}</p><p className="text-xs text-slate-400">{r.email}</p></div> },
-    { key: 'company', label: 'Company', render: v => <span className="text-slate-700">{v || '—'}</span> },
+    { key: 'name', label: 'Name', render: (v, r) => <div><p className="font-semibold text-slate-800">{v}</p><p className="text-xs text-slate-400">{r.email || r.phone || 'No contact route yet'}</p></div> },
+    { key: 'company', label: 'Company', render: (v, r) => <div><p className="text-slate-700">{v || '—'}</p>{(r.area || r.sector) && <p className="text-xs text-slate-400">{[r.area, r.sector].filter(Boolean).join(' · ')}</p>}</div> },
+    { key: 'sale_likelihood', label: 'Likelihood', render: (_, r) => <LikelihoodCell row={r} /> },
     { key: 'stage', label: 'Stage', render: v => <StagePill label={normStage(v)} /> },
     { key: 'next_action', label: 'Next action', render: (v, r) => v ? <div><p className="text-slate-700">{v}</p>{r.next_action_date && <p className="text-xs text-slate-400">{fmt(r.next_action_date)}</p>}</div> : <span className="text-slate-400">—</span> },
     { key: 'deal_value', label: 'Value', render: v => v ? <span className="font-bold text-slate-700">£{Number(v).toLocaleString()}</span> : '—' },
@@ -386,6 +464,16 @@ const LeadsView = () => {
       <StatRow stats={stats} />
       <Card className="border border-gray-200 shadow-sm overflow-hidden">
         <FilterBar search={search} onSearch={setSearch} filters={filterOptions} activeFilter={stageFilter} onFilter={setStageFilter} placeholder="Search leads…" />
+        <div className="flex flex-wrap items-center gap-3 px-4 py-2 border-b border-gray-100 bg-white text-sm">
+          <label htmlFor="lead-segment" className="text-xs font-semibold text-slate-500">List</label>
+          <select id="lead-segment" value={segment} onChange={e => setSegment(e.target.value)}
+            className="border border-slate-200 rounded-lg px-2 py-1 text-sm text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="all">All lists ({leads.length})</option>
+            {LEAD_SEGMENTS.map(s => <option key={s.value} value={s.value}>{s.label} ({leads.filter(l => l.segment === s.value).length})</option>)}
+            <option value="none">Sign-ups and enquiries ({leads.filter(l => !l.segment).length})</option>
+          </select>
+          <span className="text-xs text-slate-400">Showing {filtered.length}, most likely first. Likelihood is an estimate from the stage and the research ratings.</span>
+        </div>
         <DataTable columns={cols} rows={filtered} onRowClick={setSelected} />
       </Card>
       {selected && <DetailDrawer item={selected} type="lead" onClose={() => setSelected(null)} onUpdate={handleUpdate} onDelete={handleDelete} />}

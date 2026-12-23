@@ -17,7 +17,7 @@ export default function ProvantPrivacyPage() {
         <div style={{ ...WRAP, position: 'relative', paddingTop: '56px', paddingBottom: '56px', display: 'flex', flexDirection: 'column', gap: '20px', alignItems: 'flex-start' }}>
           <div style={{ fontWeight: 700, fontSize: '16px', color: '#35C3DE' }}>Legal</div>
           <h1 style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, lineHeight: 0.94, letterSpacing: '-0.045em', fontSize: 'clamp(44px, 6vw, 84px)' }}>Privacy policy</h1>
-          <p style={{ margin: 0, fontSize: '18px', color: '#D5DEEB' }}>Last updated: 20 April 2026</p>
+          <p style={{ margin: 0, fontSize: '18px', color: '#D5DEEB' }}>Last updated: 23 December 2026</p>
         </div>
       </Band>
 
@@ -37,7 +37,7 @@ export default function ProvantPrivacyPage() {
                 <li>Registered in England and Wales, company no. 13176798</li>
                 <li>Registered office: Office 1 Izabella House, 24-26 Regent Place, Birmingham, England, B1 3NJ</li>
                 <li>ICO registration number: ZC127066</li>
-                <li>Contact: <a href="mailto:support@provant.co.uk" className="text-[#0891B2] hover:underline font-medium">support@provant.co.uk</a> (please include &ldquo;Privacy&rdquo; in the subject line)</li>
+                <li>Contact: <a href="mailto:privacy@provant.co.uk" className="text-[#0891B2] hover:underline font-medium">privacy@provant.co.uk</a></li>
               </ul>
             </section>
 
@@ -151,7 +151,7 @@ export default function ProvantPrivacyPage() {
                 <li><strong className="text-slate-900">Not be subject to solely automated decisions</strong> that produce legal or similarly significant effects on you. We do not carry out such automated decision-making.</li>
                 <li><strong className="text-slate-900">Withdraw consent</strong> at any time where we rely on consent as our lawful basis.</li>
               </ul>
-              <p className="mt-3">To exercise any of these rights, email <a href="mailto:support@provant.co.uk" className="text-[#0891B2] hover:underline font-medium">support@provant.co.uk</a> with &ldquo;Privacy&rdquo; in the subject line. We will respond within one month.</p>
+              <p className="mt-3">To exercise any of these rights, email <a href="mailto:privacy@provant.co.uk" className="text-[#0891B2] hover:underline font-medium">privacy@provant.co.uk</a>. We will respond within one month.</p>
               <p className="mt-3">If you are not satisfied with how we have handled your data, you have the right to lodge a complaint with the Information Commissioner's Office (ICO) at <a href="https://ico.org.uk" target="_blank" rel="noopener noreferrer" className="text-[#0891B2] hover:underline font-medium">ico.org.uk</a> or on 0303 123 1113. We would appreciate the chance to address your concerns first, so please consider contacting us before going to the ICO.</p>
             </section>
 
@@ -184,7 +184,7 @@ export default function ProvantPrivacyPage() {
 
             <section>
               <h2 className="text-2xl font-bold text-slate-900 mb-3">12. Contact us</h2>
-              <p>Questions, concerns or requests about privacy? Email <a href="mailto:support@provant.co.uk" className="text-[#0891B2] hover:underline font-medium">support@provant.co.uk</a> with &ldquo;Privacy&rdquo; in the subject line, or write to us at the registered office above.</p>
+              <p>Questions, concerns or requests about privacy? Email <a href="mailto:privacy@provant.co.uk" className="text-[#0891B2] hover:underline font-medium">privacy@provant.co.uk</a>, or write to us at the registered office above.</p>
             </section>
       </article>
 

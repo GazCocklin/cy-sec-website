@@ -34,6 +34,23 @@ const NEXT = [
   'Prefer a call? Say when, and we will ring you.',
 ];
 
+// Length limits, checked again by send-contact-confirmation before it sends anything.
+// The saved message is the "Regarding" line plus the typed text, and is capped at 5000.
+const MAX = { name: 120, email: 254, company: 160, phone: 40, about: 160, message: 4500 };
+
+// The enquiry's id is made in the browser so the page can show its reference at once.
+const newId = () => {
+  const c = window.crypto;
+  if (c && c.randomUUID) return c.randomUUID();
+  const b = c.getRandomValues(new Uint8Array(16));
+  b[6] = (b[6] & 0x0f) | 0x40; b[8] = (b[8] & 0x3f) | 0x80;
+  const h = Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+};
+// The reference shown to the enquirer, in both emails and in the admin: the same short
+// form of the id everywhere (see enquiryRef in the email function).
+export const enquiryRef = (id) => `PV-${id.replace(/-/g, '').slice(0, 8).toUpperCase()}`;
+
 function Field({ id, label, optional, error, children }) {
   return (
     <div className={`cb-field${error ? ' bad' : ''}`}>
@@ -79,6 +96,8 @@ function contextFromSource() {
     const interest = id === 'dora' || id === 'nis2' ? id : 'assessment';
     return { ...known, interest, about: ASSESSMENT_NAMES[id] || '', source: !id || ASSESSMENT_NAMES[id] ? src : 'other' };
   }
+  // The "Has a customer asked you to prove your security?" block on the Consultancy page.
+  if (src === 'customer_assurance') return { ...known, interest: 'assessment', about: 'Customer security assurance' };
   if (src === 'grc_early_access') return { ...known, interest: 'fortifyone', about: 'Early access to Provant GRC', waitlist: true };
   if (src.startsWith('grc')) return { ...known, interest: 'fortifyone', about: '', source: PLAIN_SOURCES.includes(src) ? src : 'other' };
   if (src.startsWith('vciso')) return { ...known, interest: 'vciso', about: '', source: PLAIN_SOURCES.includes(src) ? src : 'other' };
@@ -97,6 +116,10 @@ export default function ProvantContactPage() {
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [ref, setRef] = useState('');
+  // A field people never see. Software that fills in every field on a page fills this
+  // one too, and what it sends is dropped without being saved.
+  const [trap, setTrap] = useState('');
   const set = (k, v) => { setForm((f) => ({ ...f, [k]: v })); if (errors[k]) setErrors((e) => ({ ...e, [k]: '' })); };
 
   const validate = () => {
@@ -112,6 +135,7 @@ export default function ProvantContactPage() {
     ev.preventDefault();
     const errs = validate();
     if (Object.keys(errs).length) { setErrors(errs); return; }
+    if (trap) { setSubmitted(true); return; }
     setSubmitting(true);
     const payload = {
       name: form.name.trim(), email: form.email.trim(), company: form.company.trim() || null,
@@ -121,14 +145,16 @@ export default function ProvantContactPage() {
       message: [form.about.trim() && `Regarding: ${form.about.trim()}`, form.message.trim()].filter(Boolean).join('\n\n'),
     };
     try {
-      // The row's id is made here so the email function can record, against this
-      // enquiry, whether each of its two emails was accepted for sending.
-      const id = window.crypto && window.crypto.randomUUID ? window.crypto.randomUUID() : undefined;
-      const { error } = await supabase.from('contact_submissions').insert([{ ...(id ? { id } : {}), ...payload, status: 'new' }]);
+      // The row's id is made here: it gives the reference shown on this page, and it is
+      // all the email function is told. The function reads the saved enquiry itself and
+      // records against it whether each of its two emails was accepted for sending.
+      const id = newId();
+      const { error } = await supabase.from('contact_submissions').insert([{ id, ...payload, status: 'new' }]);
       if (error) throw error;
+      setRef(enquiryRef(id));
       // Non-blocking: the enquiry is saved whether or not an email goes out, which is
       // why the thank-you promises a reply and not a confirmation email.
-      supabase.functions.invoke('send-contact-confirmation', { headers: { 'x-contact-secret': CONTACT_FORM_SECRET }, body: { ...payload, id } })
+      supabase.functions.invoke('send-contact-confirmation', { headers: { 'x-contact-secret': CONTACT_FORM_SECRET }, body: { id, email: payload.email } })
         .catch((emailErr) => { console.warn('Contact email failed to send:', emailErr); });
       // Fixed values only. "Regarding" can be edited, so analytics is told whether it
       // was pre-filled, never what it says.
@@ -166,9 +192,12 @@ export default function ProvantContactPage() {
               <div role="status" className="cb-thanks">
                 <p className="cb-thanks-h">Thanks{firstName ? `, ${firstName}` : ''}. {context.waitlist ? 'You are on the early access list.' : 'We have your enquiry.'}</p>
                 <p>{context.waitlist ? `We will write to ${form.email.trim()} when early access opens.` : `We will reply to ${form.email.trim()} within one business day.`}</p>
+                {ref && <p className="cb-thanks-ref">Your reference is <b>{ref}</b>.</p>}
+                {!context.waitlist && <p className="cb-thanks-next">If a call would help, we will suggest a time. Anything to add before then? Email <a href={`mailto:support@provant.co.uk?subject=${encodeURIComponent(`Enquiry ${ref}`)}`}>support@provant.co.uk</a>{ref ? ' and quote your reference.' : '.'}</p>}
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="cb-form">
+                <div className="cb-trap" aria-hidden="true"><label htmlFor="c-pv-extra">Leave this empty</label><input id="c-pv-extra" name="pv_extra_field" type="text" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} /></div>
                 <p className="cb-lede">{context.waitlist ? 'Leave your name and email and we will tell you when early access opens.' : 'An audit date, a board question or an exam. Start with a conversation.'}</p>
                 {/* Early access: the visitor has already said what it is about by pressing the button. */}
                 {!context.waitlist && <fieldset className="cb-about">
@@ -186,27 +215,27 @@ export default function ProvantContactPage() {
                 </fieldset>}
                 <div className="cb-two">
                   <Field id="c-name" label="Your name" error={errors.name}>
-                    <input id="c-name" type="text" autoComplete="name" value={form.name} onChange={(e) => set('name', e.target.value)} aria-required="true" aria-invalid={!!errors.name} aria-describedby={errors.name ? 'c-name-err' : undefined} />
+                    <input id="c-name" type="text" autoComplete="name" maxLength={MAX.name} value={form.name} onChange={(e) => set('name', e.target.value)} aria-required="true" aria-invalid={!!errors.name} aria-describedby={errors.name ? 'c-name-err' : undefined} />
                   </Field>
                   <Field id="c-email" label="Email" error={errors.email}>
-                    <input id="c-email" type="email" autoComplete="email" inputMode="email" value={form.email} onChange={(e) => set('email', e.target.value)} aria-required="true" aria-invalid={!!errors.email} aria-describedby={errors.email ? 'c-email-err' : undefined} />
+                    <input id="c-email" type="email" autoComplete="email" inputMode="email" maxLength={MAX.email} value={form.email} onChange={(e) => set('email', e.target.value)} aria-required="true" aria-invalid={!!errors.email} aria-describedby={errors.email ? 'c-email-err' : undefined} />
                   </Field>
                 </div>
                 <div className="cb-two">
                   <Field id="c-company" label="Organisation" optional>
-                    <input id="c-company" type="text" autoComplete="organization" value={form.company} onChange={(e) => set('company', e.target.value)} />
+                    <input id="c-company" type="text" autoComplete="organization" maxLength={MAX.company} value={form.company} onChange={(e) => set('company', e.target.value)} />
                   </Field>
                   {!context.waitlist && <Field id="c-phone" label="Phone" optional>
-                    <input id="c-phone" type="tel" autoComplete="tel" value={form.phone} onChange={(e) => set('phone', e.target.value)} />
+                    <input id="c-phone" type="tel" autoComplete="tel" maxLength={MAX.phone} value={form.phone} onChange={(e) => set('phone', e.target.value)} />
                   </Field>}
                 </div>
                 {context.about && !context.waitlist && (
                   <Field id="c-about" label="Regarding" optional>
-                    <input id="c-about" type="text" value={form.about} onChange={(e) => set('about', e.target.value)} />
+                    <input id="c-about" type="text" maxLength={MAX.about} value={form.about} onChange={(e) => set('about', e.target.value)} />
                   </Field>
                 )}
                 {!context.waitlist && <Field id="c-message" label="What do you need?" error={errors.message}>
-                  <textarea id="c-message" rows={5} value={form.message} onChange={(e) => set('message', e.target.value)} aria-required="true" aria-invalid={!!errors.message} aria-describedby={errors.message ? 'c-message-err' : undefined} />
+                  <textarea id="c-message" rows={5} maxLength={MAX.message} value={form.message} onChange={(e) => set('message', e.target.value)} aria-required="true" aria-invalid={!!errors.message} aria-describedby={errors.message ? 'c-message-err' : undefined} />
                 </Field>}
                 {errors._global && <p role="alert" className="cb-global">{errors._global}</p>}
                 <div className="cb-send">
@@ -223,14 +252,14 @@ export default function ProvantContactPage() {
             <div className="cb-paper">
               <div className="cb-paper-top">
                 <Wordmark h={20} />
-                <div className="cb-ref">{submitted ? 'Brief · sent' : 'Brief · draft'}</div>
+                <div className="cb-ref">{submitted ? `Brief · sent${ref ? ` · ${ref}` : ''}` : 'Brief · draft'}</div>
               </div>
               <div className="cb-paper-h">{context.waitlist ? 'Early access request' : 'Consultation brief'}</div>
               <BriefRow label="From" value={form.name.trim()} placeholder="Your name" done={need[0]} needed />
               <BriefRow label="Reply to" value={form.email.trim()} placeholder="Your email" done={need[1]} needed />
               <BriefRow label="Organisation" value={form.company.trim()} placeholder="Optional" done={!!form.company.trim()} />
               <BriefRow label="About" value={[interestLabel, form.about.trim()].filter(Boolean).join(': ')} placeholder="Optional" done={!!interestLabel || !!form.about.trim()} />
-              {!context.waitlist && <BriefRow label="What you need" value={form.message.trim().slice(0, 160)} placeholder="A sentence or two is enough" done={need[2]} needed />}
+              {!context.waitlist && <BriefRow label="What you need" value={submitted ? form.message.trim() : form.message.trim().slice(0, 160)} placeholder="A sentence or two is enough" done={need[2]} needed />}
               <div className="cb-meter">
                 <div className="cb-meter-bar">{need.map((ok, i) => <span key={i} className={ok ? 'on' : ''} />)}</div>
                 <div className="cb-meter-t">{submitted ? 'Sent to Provant' : ready === need.length ? 'Ready to send' : `${ready} of ${need.length} needed`}</div>

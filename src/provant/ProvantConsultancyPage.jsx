@@ -7,6 +7,7 @@ import useProvantPage, { prefersStill } from './useProvantPage';
 import { useRevealAll } from './homeV2';
 import ConsultJourney from './ConsultJourney';
 import Assessments from './Assessments';
+import AssuranceAsk from './AssuranceAsk';
 import CaseStudies from './CaseStudies';
 import RetainerStart from './RetainerStart';
 import './provant.css';
@@ -121,6 +122,8 @@ export default function ProvantConsultancyPage() {
 <ConsultJourney />
 </div>
 </section>
+
+<AssuranceAsk />
 
 <section className="pb pb-tf" id="vciso" style={{"background": "#F1F5F9"}}><div style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "0 40px", "boxSizing": "border-box", "paddingTop": "88px", "paddingBottom": "88px"}}>
 <div style={{"display": "flex", "flexWrap": "wrap", "gap": "44px 64px", "alignItems": "center"}}>

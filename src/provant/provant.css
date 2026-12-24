@@ -579,6 +579,14 @@
 .cb-thanks{padding-top:30px;max-width:34ch;animation:cb-in .6s cubic-bezier(.2,.8,.2,1) backwards}
 .cb-thanks .cb-thanks-h{margin:0 0 14px;color:#FFFFFF;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:30px;line-height:1.1;letter-spacing:-.02em}
 .cb-thanks p{margin:0;color:#D5DEEB}
+.cb-thanks p + p{margin-top:14px}
+.cb-thanks .cb-thanks-ref b{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:500;color:#FFFFFF;letter-spacing:.02em;white-space:nowrap}
+.cb-thanks .cb-thanks-next{font-size:16px;color:#B8C4D6}
+.cb-thanks a{color:#FFFFFF;text-underline-offset:4px}
+/* Kept off screen, not display:none: form-filling software skips hidden fields. */
+.cb-trap{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+/* Once sent, the brief shows the whole message, as a record of what was sent. */
+.cb-brief.sent .cb-row-v{display:block;-webkit-line-clamp:unset;white-space:pre-wrap;max-height:42vh;overflow:auto}
 .cb-brief{position:sticky;top:20px;padding-top:30px}
 .cb-paper{position:relative;overflow:hidden;background:#FFFFFF;color:#0B1D3A;border-radius:12px;padding:26px 28px 24px;transform:rotate(1.4deg);transform-origin:60% 40%;box-shadow:0 44px 80px -36px rgba(0,0,0,.7);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .cb-brief.sent .cb-paper{transform:rotate(0deg)}
@@ -612,6 +620,7 @@
 @media (max-width:980px){
   .cb-stage{grid-template-columns:minmax(0,1fr);gap:40px;padding:24px 40px 72px}
   .cb-brief{position:static;padding-top:0}
+  .cb-brief.sent .cb-row-v{max-height:none;overflow:visible}
   .cb-paper{transform:rotate(.8deg)}
 }
 @media (max-width:560px){
@@ -898,3 +907,26 @@
 .exm .pa{transform:scale(.62);margin:-18px -12px}
 @media (prefers-reduced-motion:reduce){.ex .navy::before{animation:none}}
 @media (max-width:720px){.pv .exsec{padding:0 16px !important}}
+
+/* Consultancy: "Has a customer asked you to prove your security?" (AssuranceAsk.jsx).
+   White, ruled top and bottom in navy, so it reads as its own band between the navy hero
+   and the grey Virtual CISO section. */
+.aq{background:#FFFFFF;color:#0B1D3A;border-bottom:2px solid #0B1D3A}
+.aq-in{max-width:1200px;margin:0 auto;padding:72px 40px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:44px 72px;align-items:flex-start}
+.aq-l{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.aq-asked{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 0;width:100%;color:#0E7490;font-weight:700;font-size:16px;line-height:1.35}
+.aq-asked li + li::before{content:'·';padding:0 10px;color:#8FA1BD}
+.aq-h{margin:0;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:900;letter-spacing:-.03em;line-height:1;font-size:clamp(36px,4.4vw,60px);max-width:14ch}
+.aq-h span{color:#0891B2}
+.aq-p{margin:0;color:#33425C;max-width:46ch}
+.pv .aq-cta{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 26px;background:#0B1D3A;color:#FFFFFF;font-weight:700;font-size:16px;text-decoration:none;border-radius:8px}
+.pv .aq-cta:hover{background:#16305A}
+.aq-cta:focus-visible{outline:3px solid #35C3DE;outline-offset:3px}
+.aq-steps{flex:1 1 440px;min-width:0;list-style:none;margin:0;padding:0;border-bottom:1px solid #C5D0DE}
+.aq-steps li{display:flex;gap:20px;align-items:flex-start;border-top:1px solid #C5D0DE;padding:22px 0}
+.aq-steps li:first-child{border-top:2px solid #0B1D3A}
+.aq-n{flex:0 0 34px;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:900;font-size:34px;line-height:1;color:#0B1D3A;font-variant-numeric:tabular-nums}
+.aq-steps li > div{flex:1 1 auto;min-width:0}
+.aq-steps h3{margin:0 0 6px;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:23px;line-height:1.15;letter-spacing:-.015em}
+.aq-steps p{margin:0;color:#33425C;font-size:17px}
+@media (max-width:640px){.aq-asked{display:block}.aq-asked li{display:inline}.aq-in{padding:52px 16px;gap:36px}.aq-steps li{gap:14px;padding:18px 0}.aq-n{flex-basis:26px;font-size:28px}.aq-steps h3{font-size:21px}}

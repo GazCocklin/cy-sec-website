@@ -1,4 +1,4 @@
-import { button, kv, quote, sectionHead, shell } from './provant-email.ts'
+import { button, kv, quote, sectionHead, shell, steps } from './provant-email.ts'
 
 // Email templates for send-contact-confirmation. No logic and no secrets: only HTML.
 // Split out of index.ts on 21-Dec-2026 so the handler stays short.
@@ -7,24 +7,59 @@ export const esc = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 // Provant versions, on the shared layout in ./provant-email.ts (approved by Gaz 20-Dec-2026,
 // built in 23-Dec-2026). ./provant-email.ts is a copy of the master in the fortify-learn
 // repo (supabase/functions/_shared/provant-email.ts); keep the two the same.
-export function provantConfirmationHtml(firstName: string, messagePreview: string): string {
+// A short reference for an enquiry, taken from its saved id, so the website, both emails
+// and the admin all show the same one without a new column. Mirrors enquiryRef in
+// src/provant/ProvantContactPage.jsx and src/components/admin/contact/EmailStatus.jsx.
+export const enquiryRef = (id: string): string => `PV-${id.replace(/-/g, '').slice(0, 8).toUpperCase()}`
+
+// The names the form shows for each topic value (src/provant/ProvantContactPage.jsx, INTERESTS).
+const TOPICS: Record<string, string> = {
+  vciso: 'Virtual CISO', assessment: 'Assessment', dora: 'DORA readiness', nis2: 'NIS2 readiness',
+  training: 'Training', fortifyone: 'Provant GRC', fortifylearn: 'Provant Learn', other: 'General enquiry',
+}
+// The form saves "Regarding: <course or assessment>" as the first line of the message.
+// Split it back out so the email can show it as its own field.
+function splitMessage(message: string): { about: string; text: string } {
+  const m = /^Regarding: ([^\n]+)(?:\n\n([\s\S]*))?$/.exec(message)
+  return m ? { about: m[1].trim(), text: (m[2] || '').trim() } : { about: '', text: message.trim() }
+}
+// Typed text, made safe and with its line breaks kept.
+const lines = (v: string) => esc(v).replace(/\r?\n/g, '<br/>')
+
+// 24-Dec-2026: the confirmation carries the whole message (it used to stop at 200
+// characters), the enquiry's details as separate fields, a reference, and what happens next.
+export function provantConfirmationHtml(o: { firstName: string; ref: string; company: string | null; interest: string | null; message: string }): string {
+  const { about, text } = splitMessage(o.message)
+  const topic = o.interest ? TOPICS[o.interest] || '' : ''
+  const rows: [string, string][] = [['Reference', esc(o.ref)]]
+  if (topic || about) rows.push(['About', esc([topic, about].filter(Boolean).join(': '))])
+  if (o.company) rows.push(['Organisation', esc(o.company)])
   return shell({
     title: "We've received your message",
-    preheader: "We'll reply within one business day.",
+    preheader: `We'll reply within one business day. Reference ${esc(o.ref)}.`,
     logo: 'provant',
-    headline: `Thanks for getting in touch, ${esc(firstName)}.`,
-    sub: "We'll reply within one business day.",
+    headline: `Thanks for getting in touch, ${esc(o.firstName)}.`,
+    sub: "We have your enquiry and will reply within one business day.",
     footer: 'contact',
-    body: sectionHead('Your message') + quote(esc(messagePreview)),
+    body: sectionHead('Your enquiry') + kv(rows)
+      + (text ? sectionHead('Your message') + quote(lines(text)) : '')
+      + sectionHead('What happens next')
+      + steps([
+        'We read what you have sent and reply within one business day.',
+        'If a call would help, we will suggest a time to talk through your priorities and timescales.',
+        'Anything to add before then? Reply to this email and it reaches us.',
+      ]),
   })
 }
 
-export function provantAdminHtml(name: string, email: string, company: string | null, phone: string | null, interest: string | null, message: string): string {
-  const rows: [string, string][] = [['Name', esc(name)], ['Email', esc(email)]]
+export function provantAdminHtml(name: string, email: string, company: string | null, phone: string | null, interest: string | null, message: string, ref = ''): string {
+  const rows: [string, string][] = []
+  if (ref) rows.push(['Reference', esc(ref)])
+  rows.push(['Name', esc(name)], ['Email', esc(email)])
   if (company) rows.push(['Company', esc(company)])
   if (phone) rows.push(['Phone', esc(phone)])
-  if (interest) rows.push(['Interest', esc(interest)])
-  rows.push(['Message', esc(message)])
+  if (interest) rows.push(['Interest', esc(TOPICS[interest] || interest)])
+  rows.push(['Message', lines(message)])
   return shell({
     title: 'New contact form message',
     preheader: esc(name),
@@ -36,6 +71,7 @@ export function provantAdminHtml(name: string, email: string, company: string | 
   })
 }
 
+// Cy-Sec versions, kept for a call that does not come from a Provant address. Pass escaped text.
 export function confirmationHtml(firstName: string, messagePreview: string): string {
   const year = new Date().getFullYear()
   return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/>

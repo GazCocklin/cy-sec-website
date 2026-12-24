@@ -44,9 +44,9 @@ const BODIES = [
 
 // What we do, each with the case study that shows it. The claims repeat what the case studies say.
 const SERVICES = [
-  { verb: 'Design it', text: 'We work out what your people need to be able to do, then write the curriculum to get them there.', points: ['Training needs analysis', 'Week-by-week curricula', 'Learning outcomes mapped to exams', 'Schemes of work and lesson plans'], seen: 'A 12-week academy curriculum' },
-  { verb: 'Build it', text: 'We turn the curriculum into a course your learners can open, on your platform or ours.', points: ['Course content and labs', 'Self-paced modules', 'Built on your own platform', 'Courseware and lab review'], seen: 'A hybrid CompTIA programme built on a cyber range' },
-  { verb: 'Teach it', text: 'Our instructors teach it, in a classroom, live online, or as the weekly session in a hybrid course.', points: ['Accredited instructors', 'Classroom and live online', 'Evening cohorts for people in work', 'UK and Europe'], seen: 'Accelerated ISACA and CompTIA courses' },
+  { verb: 'Design it', text: 'We work out what your people need to be able to do, then write the curriculum to get them there.', points: ['Training needs analysis', 'Week-by-week curricula', 'Learning outcomes mapped to exams', 'Schemes of work and lesson plans'], seen: 'A 12-week academy curriculum', caseId: 'case-academy-curriculum' },
+  { verb: 'Build it', text: 'We turn the curriculum into a course your learners can open, on your platform or ours.', points: ['Course content and labs', 'Self-paced modules', 'Built on your own platform', 'Courseware and lab review'], seen: 'A hybrid CompTIA programme built on a cyber range', caseId: 'case-hybrid-programme' },
+  { verb: 'Teach it', text: 'Our instructors teach it, in a classroom, live online, or as the weekly session in a hybrid course.', points: ['Accredited instructors', 'Classroom and live online', 'Evening cohorts for people in work', 'UK and Europe'], seen: 'Accelerated ISACA and CompTIA courses', caseId: 'case-accelerated-courses' },
 ];
 
 const short = (name) => name.replace('CompTIA ', '').replace('CyberSec First Responder - Advanced', 'CFR Advanced').replace(/ \(.*\)/, '');
@@ -143,7 +143,7 @@ export default function ProvantTrainingPage() {
                 <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
                   {s.points.map((p) => <li key={p} style={{ display: 'flex', gap: '12px', alignItems: 'center', borderTop: '1px solid #C5D0DE', padding: '12px 0', fontWeight: 500 }}><Tick h={14} color="#0891B2" style={{ flex: 'none' }} />{p}</li>)}
                 </ul>
-                <a href="#case-studies" className="sv-seen"><span style={{ color: '#0E7490', fontWeight: 700, fontSize: '13px', display: 'block', paddingBottom: '2px' }}>Case study</span>{s.seen}</a>
+                <a href={`#${s.caseId}`} className="sv-seen"><span style={{ color: '#0E7490', fontWeight: 700, fontSize: '13px', display: 'block', paddingBottom: '2px' }}>Case study</span>{s.seen}</a>
               </div>
             ))}
           </div>

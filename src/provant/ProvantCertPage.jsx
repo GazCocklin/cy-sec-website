@@ -16,6 +16,12 @@ import './provant.css';
 const SOON = SOON_NOTE;
 const num = (v) => Number(v).toLocaleString('en-GB');
 
+// A free taster's own address on Provant Learn (learnPath in certData.js; lab ids checked
+// against the labs table 24 Dec 2026). Learn keeps the address through sign-in or a new
+// account, so the visitor lands on the lab they picked. Without one the link opens Learn's
+// front door.
+const tasterUrl = (lab) => `${LEARN_URL}${lab.learnPath || ''}`;
+
 function LabList({ labs, code }) {
   return (
     <ul className="sq" style={{ listStyle: 'none', margin: 0, padding: 0, borderBottom: '1px solid #C5D0DE' }}>
@@ -28,7 +34,7 @@ function LabList({ labs, code }) {
             </div>
           </div>
           {lab.free
-            ? <a href={LEARN_URL} aria-label={`Try the free taster lab: ${lab.title}. Opens Provant Learn, where a free account starts it.`} style={{ flex: 'none', fontSize: '15px', fontWeight: 700, color: '#0E7490', textDecoration: 'underline', textUnderlineOffset: '4px', padding: '10px 0' }}>Try it free</a>
+            ? <a href={tasterUrl(lab)} aria-label={`Try the free taster lab: ${lab.title}. Opens Provant Learn, where a free account starts it.`} style={{ flex: 'none', fontSize: '15px', fontWeight: 700, color: '#0E7490', textDecoration: 'underline', textUnderlineOffset: '4px', padding: '10px 0' }}>Try it free</a>
             : <div style={{ flex: 'none', fontSize: '15px', fontWeight: 700, color: '#0E7490' }}>{lab.diff}</div>}
         </li>
       ))}

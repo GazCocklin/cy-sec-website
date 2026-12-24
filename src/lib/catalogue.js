@@ -308,7 +308,7 @@ export const APLUS_MEGA = {
     key: 'aplus_complete',
     label: 'A+ Complete (Core 1 + Core 2)',
     cardTitle: 'A+ Complete (both Cores)',
-    sub: 'Both Cores · 20 labs + 2 Exam Engines',
+    sub: 'Both Cores · 20 labs + 2 Exam Engines (Core 2 timed Exam Mode to follow)',
     countChip: '20 labs · 2 Exam Engines',
     price: 64.99,
     rrp: 129.94,

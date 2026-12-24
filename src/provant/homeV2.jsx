@@ -293,7 +293,7 @@ export function HeroV2() {
           </h1>
           <p className="hv-fade" style={{ '--i': 3, margin: 0, fontSize: 'clamp(19px, 1.6vw, 22px)', lineHeight: 1.4, color: '#D5DEEB', maxWidth: '500px' }}>Security consultancy, training and a GRC platform from one UK firm.</p>
           <div className="hv-fade" style={{ '--i': 4, display: 'flex', gap: '12px 28px', flexWrap: 'wrap', alignItems: 'center' }}>
-            <Link to="/contact" style={{ ...BTN_BRIGHT }}>Book a consultation</Link>
+            <Link to="/contact" style={{ ...BTN_BRIGHT }}>Request a consultation</Link>
             <a href="#advisory" style={{ ...LINK, color: '#FFFFFF' }}>See what we do</a>
           </div>
           <div className="hv-fade hv-stats" style={{ '--i': 5 }}>

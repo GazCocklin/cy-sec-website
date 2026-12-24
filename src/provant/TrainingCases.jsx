@@ -235,17 +235,19 @@ function Courses({ list }) {
   );
 }
 
+// Each card has an id so a link can open that one study (the "Case study" links under
+// Design it, Build it and Teach it on the Training page, and links sent to prospects).
 const CASES = [
   {
     sector: 'Cyber range and training provider', Visual: CohortsVisual, panel: 'teal', courses: ['Network+', 'Security+', 'CySA+', 'Cloud+', 'Project+'],
-    title: 'A hybrid CompTIA programme built on a cyber range',
+    id: 'case-hybrid-programme', title: 'A hybrid CompTIA programme built on a cyber range',
     problem: 'A cyber range company and a regional training provider wanted to offer CompTIA certifications to adult learners studying around their jobs, on the range company\'s own platform.',
     done: 'Course content for Network+, Security+, CySA+, Cloud+ and Project+ built on the platform, and a hybrid model designed around it: self-paced modules and labs, with a two-hour live evening session every week across an 18-week course. Cohorts are capped at 15 and staggered through the week, so a learner who misses a session can join another cohort\'s. Our instructors have taught twelve cohorts.',
     tags: ['Hybrid delivery', 'Course build', '12 cohorts'],
   },
   {
     sector: 'Talent academy provider', Visual: CurriculumVisual, courses: ['CCST IT Support', 'CCST Networking', 'CCNA'],
-    title: 'A 12-week academy curriculum for new network support engineers',
+    id: 'case-academy-curriculum', title: 'A 12-week academy curriculum for new network support engineers',
     problem: 'A company that runs talent academies had to take entry-level recruits to first-line network support engineers for an IT services client, in 12 weeks.',
     done: 'We wrote a week-by-week curriculum, with learning outcomes for every module, each mapped to the Cisco CCST IT Support, CCST Networking and CCNA exams. It runs from service desk practice and ITIL through hardware, operating systems, addressing and infrastructure to SD-WAN, and ends in a scenario-based deployment exercise. The client\'s own tools and realistic incidents are built into the weeks.',
     tags: ['Curriculum design', 'Cisco CCST and CCNA', '12 weeks'],
@@ -258,28 +260,28 @@ const CASES = [
     // platform shows no learner accounts, so the card says it was taught and gives no numbers or dates.
     // No certification, so no course marks.
     sector: 'Training provider', Visual: ScreenVisual,
-    title: 'A three-day security fundamentals course, written, built and taught',
+    id: 'case-authored-course', title: 'A three-day security fundamentals course, written, built and taught',
     problem: 'A training provider adding cyber security to its programmes needed an instructor-led fundamentals course, with the material behind it online under the provider\'s own name.',
     done: 'We wrote the course as three days: foundations and the threat landscape, best practices and the human factor, then incident response and risk culture. Its nineteen lessons of readings, scenarios and knowledge checks are built on our learning platform, where the provider\'s learners sign in to a space that carries the provider\'s name and shows only their course and their progress. Our instructor then taught it.',
     tags: ['Course authoring', 'Instructor-led', 'Three days, 19 lessons'],
   },
   {
     sector: 'Accelerated training company', Visual: MapVisual, courses: ['Security+', 'CySA+', 'SecurityX', 'CISM', 'CRISC', 'AAISM'],
-    title: 'Accelerated ISACA and CompTIA courses across the UK and Europe',
+    id: 'case-accelerated-courses', title: 'Accelerated ISACA and CompTIA courses across the UK and Europe',
     problem: 'An accelerated-learning training company needed accredited instructors for its ISACA and CompTIA certification courses, including a new certification in AI security management.',
     done: 'CISM, CRISC and AAISM for ISACA, and Security+, CySA+ and SecurityX for CompTIA, taught in the classroom and online. The ISACA courses run in the UK, Germany and the Benelux. We also wrote the scheme of work and lesson plan for the two-day AAISM course, and teach it. Delegates gave our 2026 courses a Net Promoter Score of +45.',
     tags: ['Instructor-led', 'ISACA and CompTIA', 'NPS +45 in 2026'],
   },
   {
     sector: 'Online training provider', Visual: WeekVisual, courses: ['A+', 'Network+', 'Security+', 'PenTest+'],
-    title: 'Live evening classes for self-paced learners',
+    id: 'case-evening-classes', title: 'Live evening classes for self-paced learners',
     problem: 'An online training provider\'s learners were studying CompTIA certifications at their own pace. The provider wanted them to have live time with an instructor as well.',
     done: 'A live online classroom run on weekday evenings: each course taught as a series of sessions that follow the exam domains, with recordings for anyone who missed one. Delivered for A+, Network+, Security+ and PenTest+ between 2021 and 2023.',
     tags: ['Live online', 'Evening classes', 'Four CompTIA courses'],
   },
   {
     sector: 'Certification body', Visual: PageVisual,
-    title: 'Lab review for official certification courseware',
+    id: 'case-lab-review', title: 'Lab review for official certification courseware',
     problem: 'A certification body was releasing new official learning content for an analyst-level security certification, and needed its hands-on labs checked by a practitioner before publication.',
     done: 'An independent technical review of the labs: each lab worked through in two review passes, its answer key checked, and a report returned to the authors.',
     tags: ['Courseware', 'Lab review', 'Key checking'],
@@ -290,7 +292,7 @@ const CASES = [
     // CompTIA Academy and ISACA-aligned training programs". The CV has nothing on skills mapping, so
     // the card does not claim it. The organisation is not named.
     sector: 'Defence organisation', Visual: TiersVisual, courses: ['Security+', 'CySA+', 'CISM'], own: false,
-    title: 'An in-house certification academy for a defence workforce',
+    id: 'case-in-house-academy', title: 'An in-house certification academy for a defence workforce',
     problem: 'A defence organisation needed to build cyber security skills across its own workforce, from new practitioners to the people leading them, without sending everyone out to commercial courses.',
     done: 'Cyber practitioner and leadership courses launched, and an in-house academy directed for CompTIA certifications alongside ISACA-aligned programmes. Led by one of our instructors in a defence role. This one was not a Provant engagement.',
     tags: ['Workforce development', 'In-house academy', 'Practitioner to leadership'],
@@ -329,7 +331,7 @@ export default function TrainingCases() {
       </div>
       <div ref={row.ref} className="crow" tabIndex={0} role="region" aria-label="Training case studies. Use the arrow keys to move along the row.">
         {CASES.map((c, i) => (
-          <article key={c.title} className="case" aria-label={`${i + 1} of ${CASES.length}: ${c.title}`}>
+          <article key={c.title} id={c.id} className="case" aria-label={`${i + 1} of ${CASES.length}: ${c.title}`}>
             <div className={`case-vis case-vis-fill${c.panel ? ` case-vis-${c.panel}` : ''}`}><Courses list={c.courses} /><c.Visual /></div>
             <div className="case-body">
               <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '12px' }}>

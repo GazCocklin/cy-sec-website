@@ -6,8 +6,8 @@ import { priceOf, savingOf, lookup, formatPrice } from '@/lib/catalogue';
 
 const secplus = (() => {
   const PACK1_LABS = [
-    { num: 'F', title: 'Firewall rule review — unauthorised remote access',                          diff: 'Easy',         obj: '3.2',                          tool: 'FORTIGUARD Auditor', free: true },
-    { num: 'F', title: 'SSH hardening: root login vulnerability',                                    diff: 'Easy',         obj: '3.2 / 4.1',                    tool: 'Linux CLI', free: true },
+    { num: 'F', title: 'Firewall rule review — unauthorised remote access',                          diff: 'Easy',         obj: '3.2',                          tool: 'FORTIGUARD Auditor', free: true, learnPath: '/pbq-lab/comptia-security-plus/lab/bd52d4ae-b8fa-49a8-b8c3-6d6b13fe720a' },
+    { num: 'F', title: 'SSH hardening: root login vulnerability',                                    diff: 'Easy',         obj: '3.2 / 4.1',                    tool: 'Linux CLI', free: true, learnPath: '/pbq-lab/comptia-security-plus/lab/2e5a8b1f-3c4d-4f6a-9b7c-1d2e3f4a5b6c' },
     { num: 1, title: 'Firewall rule misconfiguration',                                           diff: 'Easy',         time: 8,  obj: '1.1 / 3.2',       tool: 'Linux CLI' },
     { num: 2, title: 'Sensitive file permission misconfiguration',                               diff: 'Easy',         time: 8,  obj: '1.1 / 3.3',       tool: 'Linux CLI' },
     { num: 3, title: 'Insecure legacy services: Telnet and FTP exposure',                       diff: 'Intermediate', time: 30, obj: '1.1 / 3.2',       tool: 'Linux CLI' },
@@ -66,8 +66,8 @@ const secplus = (() => {
 
 const netplus = (() => {
   const PACK1_LABS = [
-    { num: 'F', title: 'Port down — finance workstation offline',                                 diff: 'Easy',         obj: '2.3 / 5.3',                    tool: 'FL-NETSIM', free: true },
-    { num: 'F', title: 'Static IP gateway misconfiguration',                                      diff: 'Easy',         obj: '1.4 / 5.3',                    tool: 'Cisco IOS', free: true },
+    { num: 'F', title: 'Port down — finance workstation offline',                                 diff: 'Easy',         obj: '2.3 / 5.3',                    tool: 'FL-NETSIM', free: true, learnPath: '/pbq-lab/comptia-network-plus/lab/7290f083-9e6f-4947-a032-a817eb518a8a' },
+    { num: 'F', title: 'Static IP gateway misconfiguration',                                      diff: 'Easy',         obj: '1.4 / 5.3',                    tool: 'Cisco IOS', free: true, learnPath: '/pbq-lab/comptia-network-plus/lab/7951a1a5-0d23-4ed9-a18c-29c62f1edd91' },
     { num: 1, title: 'DNS server misconfiguration',                                                diff: 'Easy',         time: 8,  obj: '1.6 / 5.3 / 5.5',             tool: 'Cisco IOS' },
     { num: 2, title: 'Default gateway fault diagnosis',                                           diff: 'Easy',         time: 8,  obj: '1.4 / 5.3',                    tool: 'Cisco IOS' },
     { num: 3, title: 'DMZ configuration and ACL troubleshooting',                                diff: 'Intermediate', time: 30, obj: '3.5 / 2.4 / 3.2',              tool: 'FL-NETSIM' },

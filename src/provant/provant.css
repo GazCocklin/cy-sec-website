@@ -499,6 +499,13 @@
 @media (max-width:1100px){.vx{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr)}.vx-card{padding:16px 16px 12px}}
 @media (max-width:860px){.vx{display:flex;flex-direction:column;align-items:stretch;gap:0}.vx-v1{order:1}.vx-c1{order:2}.vx-l1{order:3}.vx-v2{order:4}.vx-c2{order:5}.vx-l2{order:6}.vx-v3{order:7}.vx-c3{order:8}.vx-cap{border-top:0;padding:18px 0 0}.vx-l{height:44px;margin:14px 0;justify-content:center}.vx-l .h{display:none}.vx-l .v{display:block;width:4px;height:44px}.vx-v{max-width:420px;width:100%;align-self:center}.vx-cap{max-width:420px;width:100%;align-self:center}.vx-tilt{transform:rotate(-1.5deg)}}
 @media (prefers-reduced-motion:reduce){.vx *{transition:none!important;animation:none!important}}
+.vs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 40px}
+.vs3 > div{border-top:1px solid #2B3D5C;padding-top:16px}
+.vs3-n{color:#35C3DE;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.vs3-t{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.015em;padding:4px 0 6px}
+.vs3 p{margin:0;color:#D5DEEB;font-size:16px;line-height:1.45}
+.vs3 a{color:#FFFFFF;font-weight:700;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+@media (max-width:860px){.vs3{grid-template-columns:minmax(0,1fr);gap:22px}}
 .vs-cta{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;background:#35C3DE;color:#0B1D3A;font-weight:700;font-size:17px;border-radius:6px;text-decoration:none}
 /* Coverage card: level switch and per-area state */
 .vl-seg{display:flex;margin:0 26px 6px;border:1px solid #2B3D5C;border-radius:8px;overflow:hidden}

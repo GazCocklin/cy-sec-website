@@ -7,6 +7,7 @@ import { useToast } from '@/components/ui/use-toast';
 import { supabase } from '@/lib/customSupabaseClient';
 import { Badge } from '@/components/ui/badge';
 import DeleteSubmissionDialog from './DeleteSubmissionDialog';
+import EmailStatus from './EmailStatus';
 
 const ContactSubmissionDetails = ({ 
   selectedSubmission, 
@@ -93,6 +94,10 @@ const ContactSubmissionDetails = ({
                   {selectedSubmission.company && <div className="flex items-center"><Building className="h-4 w-4 text-gray-400 mr-3" /><span>{selectedSubmission.company}</span></div>}
                   <div className="flex items-center"><Calendar className="h-4 w-4 text-gray-400 mr-3" /><span>{new Date(selectedSubmission.created_at).toLocaleString()}</span></div>
                 </CardContent>
+              </Card>
+              <Card>
+                <CardHeader><CardTitle className="text-lg">Emails</CardTitle></CardHeader>
+                <CardContent><EmailStatus submission={selectedSubmission} /></CardContent>
               </Card>
               <Card>
                 <CardHeader><CardTitle className="text-lg">Message</CardTitle></CardHeader>

@@ -17,7 +17,7 @@ export default function ProvantPrivacyPage() {
         <div style={{ ...WRAP, position: 'relative', paddingTop: '56px', paddingBottom: '56px', display: 'flex', flexDirection: 'column', gap: '20px', alignItems: 'flex-start' }}>
           <div style={{ fontWeight: 700, fontSize: '16px', color: '#35C3DE' }}>Legal</div>
           <h1 style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, lineHeight: 0.94, letterSpacing: '-0.045em', fontSize: 'clamp(44px, 6vw, 84px)' }}>Privacy policy</h1>
-          <p style={{ margin: 0, fontSize: '18px', color: '#D5DEEB' }}>Last updated: 23 December 2026</p>
+          <p style={{ margin: 0, fontSize: '18px', color: '#D5DEEB' }}>Last updated: 24 December 2026</p>
         </div>
       </Band>
 
@@ -48,11 +48,11 @@ export default function ProvantPrivacyPage() {
                 <li><strong className="text-slate-900">Account data</strong> — name, email address, password hash, and the products you have purchased.</li>
                 <li><strong className="text-slate-900">Contact data</strong> — name, email, phone number, company name and job title when you submit a contact form or engage us for consultancy.</li>
                 <li><strong className="text-slate-900">Purchase data</strong> — records of your transactions. Card details are handled by Stripe and never stored on our servers.</li>
-                <li><strong className="text-slate-900">Usage data</strong> — labs attempted, scores, progress and feedback within Provant Learn, and equivalent platform activity within Provant GRC.</li>
-                <li><strong className="text-slate-900">Assessment data</strong> — where you use Provant GRC, the risk, compliance and vendor data you enter into the platform (note: this is usually personal data about your own organisation rather than yourself).</li>
+                <li><strong className="text-slate-900">Usage data</strong> — labs attempted, scores, progress and feedback within Provant Learn.</li>
                 <li><strong className="text-slate-900">Technical data</strong> — IP address, browser type, device type, operating system, pages visited and timestamps.</li>
                 <li><strong className="text-slate-900">Marketing data</strong> — your preferences in receiving marketing from us.</li>
               </ul>
+              <p className="mt-3">Provant GRC is in development and not yet open. If you join its early access list, we hold the contact details you give us so we can tell you when it is available. We will update this policy before the platform opens.</p>
             </section>
 
             <section>
@@ -109,7 +109,7 @@ export default function ProvantPrivacyPage() {
               <p>We do not sell your personal data. We share it only with the processors and partners needed to run our business:</p>
               <ul className="list-disc pl-6 mt-3 space-y-2">
                 <li><strong className="text-slate-900">Stripe</strong> — payment processing. Stripe receives the data needed to take your payment and is an independent controller for fraud-prevention purposes.</li>
-                <li><strong className="text-slate-900">Supabase</strong> — authentication and database hosting for Provant Learn, Provant GRC and provant.co.uk.</li>
+                <li><strong className="text-slate-900">Supabase</strong> — authentication and database hosting for Provant Learn and provant.co.uk.</li>
                 <li><strong className="text-slate-900">Vercel</strong> — website hosting and delivery.</li>
                 <li><strong className="text-slate-900">Google Analytics</strong> — anonymous website usage analytics, loaded only if you accept analytics cookies.</li>
                 <li><strong className="text-slate-900">LinkedIn (Insight Tag)</strong> — measures the effectiveness of LinkedIn advertising campaigns and provides anonymised website demographics. Loaded only if you accept marketing cookies.</li>

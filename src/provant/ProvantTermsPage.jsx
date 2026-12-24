@@ -48,12 +48,12 @@ export default function ProvantTermsPage() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-slate-900 mb-3">3. Provant Learn lab packs</h2>
-              <p>Lab packs are one-off digital purchases, not subscriptions. When you buy a pack:</p>
+              <h2 className="text-2xl font-bold text-slate-900 mb-3">3. Provant Learn purchases</h2>
+              <p>Lab packs, Exam Engines and bundles are one-off digital purchases, not subscriptions. When you buy one:</p>
               <ul className="list-disc pl-6 mt-3 space-y-2">
                 <li>Access is delivered immediately to the Provant Learn account linked to the email address used at checkout.</li>
-                <li>The licence is personal, non-transferable, and granted for your individual exam preparation only. You may not share your account, resell access, or provide pack content to third parties.</li>
-                <li>Access is perpetual in the sense that we do not time-limit it at point of sale. We may retire or replace individual labs as exam objectives change; where a lab is retired we will aim to provide a comparable replacement.</li>
+                <li>The licence is personal, non-transferable, and granted for your individual exam preparation only. You may not share your account, resell access, or provide the content to third parties.</li>
+                <li>Access is perpetual in the sense that we do not time-limit it at point of sale. We may retire or replace individual labs and questions as exam objectives change; where content is retired we will aim to provide a comparable replacement. An Exam Engine covers the exam version named at the point of sale.</li>
                 <li>Free taster labs are provided "as is" for evaluation purposes and may be withdrawn at any time.</li>
               </ul>
             </section>
@@ -66,12 +66,12 @@ export default function ProvantTermsPage() {
             <section>
               <h2 className="text-2xl font-bold text-slate-900 mb-3">5. Consumer rights and refunds</h2>
               <p>If you are a consumer based in the UK or EU, you normally have 14 days from purchase to cancel a distance contract for digital content under the Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013.</p>
-              <p className="mt-3">Because Provant Learn lab packs are digital content delivered immediately on purchase, by completing checkout and starting any lab in the pack you:</p>
+              <p className="mt-3">Because Provant Learn lab packs, Exam Engines and bundles are digital content delivered immediately on purchase, by completing checkout and starting any lab or exam session in what you bought you:</p>
               <ul className="list-disc pl-6 mt-3 space-y-2">
                 <li>expressly consent to immediate performance, and</li>
                 <li>acknowledge that you lose your 14-day right of withdrawal once performance begins.</li>
               </ul>
-              <p className="mt-3">If you have purchased a pack but not yet accessed any lab in it, contact support@provant.co.uk within 14 days and we will refund the purchase. Nothing in these terms affects your statutory rights under the Consumer Rights Act 2015 where the digital content supplied is faulty, not as described, or not fit for purpose.</p>
+              <p className="mt-3">If you have made a purchase but not yet started any lab or exam session in it, contact support@provant.co.uk within 14 days and we will refund it. For a bundle, starting any part of it counts as starting the bundle. Nothing in these terms affects your statutory rights under the Consumer Rights Act 2015 where the digital content supplied is faulty, not as described, or not fit for purpose.</p>
             </section>
 
             <section>

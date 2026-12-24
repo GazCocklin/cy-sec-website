@@ -61,7 +61,7 @@ function BriefRow({ label, value, placeholder, done, needed }) {
 // the short early-access form. An unknown or missing source gives the plain form.
 const ASSESSMENT_NAMES = {
   maturity: 'Security maturity assessment', caf: 'NCSC CAF assessment', architecture: 'Security architecture review',
-  threat: 'Threat modelling and attack paths', dora: 'DORA readiness', nis2: 'NIS2 readiness',
+  threat: 'Threat modelling and attack paths', ai: 'AI risk assessment', dora: 'DORA readiness', nis2: 'NIS2 readiness',
 };
 function contextFromSource() {
   const none = { interest: '', about: '', waitlist: false };

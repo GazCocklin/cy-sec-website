@@ -55,7 +55,7 @@ const ARROW = <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.4" strokeLinec
 // Example figures, the same ones the previous homepage's assessment card used.
 const BASE = [['Govern', 46, 78], ['Protect', 54, 86], ['Detect', 34, 72], ['Respond', 42, 80]];
 const ROWS = [
-  ['/consultancy', 'Consultancy', null, 'A virtual CISO for the ongoing job, and assessments that show where you stand, including DORA, NIS2 and CAF.'],
+  ['/consultancy', 'Consultancy', null, 'A virtual CISO for the ongoing job, and assessments that show where you stand, from DORA, NIS2 and CAF to how you are using AI.'],
   ['/training', 'Training', null, 'Training programmes for organisations and training providers. We write the curriculum, build the course and teach it.'],
   ['/learn', 'Provant Learn', 'learn', 'CompTIA exam preparation with PBQ simulations, hands-on labs and timed mock exams. You get a score and the three domains to fix first.'],
   ['/grc', 'Provant GRC', 'grc', 'Where a small business runs its security: see where you stand, fix what matters first, and prove it.', 'In development'],

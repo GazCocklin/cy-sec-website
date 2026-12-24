@@ -4,7 +4,7 @@
 // earlier or concurrent roles. They are NOT Provant client engagements, and the
 // section says so. Rules agreed with Gaz (20 Dec 2026): no client names, nothing
 // that identifies the organisation, and no results or figures unless he supplies
-// them. A defence-sector entry was left out on purpose pending clearance.
+// them.
 //
 // 21 Dec 2026: Gaz supplied the NIS2 (food manufacturing), biopharmaceutical and
 // aviation entries. Sector only, no dates (he said the dates in his notes were
@@ -29,6 +29,9 @@
 //   food-manufacturing.jpg photo-1645026362029-fa8a3a9dba21 Sina Reinartz
 //   life-sciences.jpg    photo-1766297247072-93fd815afef3  Chidera Faustina Okeke
 //   aviation.jpg         photo-1684778014130-92eac779d4a1  Niklas Jonasson
+//   ai-governance.jpg    photo-1782406747294-10dd7e3bec06  Madeline Liu
+//   ai-risk.jpg          photo-1771758249853-415175dc29b9  Camilo Rueda López
+//   ai-soc.jpg           photo-1700049775359-6f53cd16114e  Igor Omilaev (a 3D render, not a photograph)
 import React, { useEffect } from 'react';
 import { useRow, RowControls } from './Row';
 import { DISPLAY, WRAP, H2, Tick, TICK } from './parts';
@@ -196,6 +199,111 @@ function CsfVisual() {
   );
 }
 
+// 8. AI governance: each proposed use of AI goes through intake and triage to a named owner; below, the responsibility matrix.
+function GovVisual() {
+  const raci = [['R', 'Responsible'], ['A', 'Accountable'], ['C', 'Consulted'], ['I', 'Informed']];
+  return (
+    <svg viewBox="0 0 400 200" role="img" aria-label="Diagram: each proposed use of AI goes through intake and triage to a named owner who decides, with a responsibility matrix of who is responsible, accountable, consulted and informed">
+      {[22, 52, 82].map((y, i) => (
+        <g key={y}>
+          <g className="cv-rise" style={{ '--d': `${i * 0.12}s` }}>
+            <rect x="8" y={y} width="130" height="24" rx="12" fill="#071225" stroke="#8FA1BD" />
+            <text x="73" y={y + 16} textAnchor="middle" style={TXT}>Proposed use of AI</text>
+          </g>
+          <line className="cv-draw" style={{ '--d': `${0.4 + i * 0.1}s` }} x1="138" y1={y + 12} x2="166" y2="64" stroke="#8FA1BD" strokeWidth="1.5" pathLength="1" />
+        </g>
+      ))}
+      <g className="cv-rise" style={{ '--d': '.7s' }}>
+        <rect x="166" y="42" width="104" height="44" rx="8" fill="#35C3DE" />
+        <text x="218" y="61" textAnchor="middle" style={{ ...HEAD, fontSize: 12, fill: '#0B1D3A' }}>Intake</text>
+        <text x="218" y="76" textAnchor="middle" style={{ ...HEAD, fontSize: 12, fill: '#0B1D3A' }}>and triage</text>
+      </g>
+      <line className="cv-draw" style={{ '--d': '1s' }} x1="270" y1="64" x2="292" y2="64" stroke="#35C3DE" strokeWidth="2" pathLength="1" />
+      <g className="cv-rise" style={{ '--d': '1.1s' }}>
+        <rect x="292" y="42" width="100" height="44" rx="8" fill="#071225" stroke="#2B3D5C" />
+        <text x="342" y="61" textAnchor="middle" style={{ ...HEAD, fontSize: 12 }}>Named owner</text>
+        <text x="342" y="76" textAnchor="middle" style={{ ...HEAD, fontSize: 12 }}>decides</text>
+      </g>
+      <line x1="8" y1="124" x2="392" y2="124" stroke="#2B3D5C" strokeWidth="1" />
+      {raci.map(([l, w], i) => (
+        <g key={l} className="cv-rise" style={{ '--d': `${1.3 + i * 0.12}s` }}>
+          <rect x={8 + i * 98} y="138" width="90" height="24" rx="5" fill={i === 0 ? '#35C3DE' : i === 1 ? '#FFFFFF' : i === 2 ? '#16305A' : 'none'} stroke={i === 3 ? '#8FA1BD' : 'none'} strokeDasharray={i === 3 ? '4 4' : undefined} />
+          <text x={53 + i * 98} y="155" textAnchor="middle" style={{ ...HEAD, fontSize: 14, fill: i < 2 ? '#0B1D3A' : '#FFFFFF' }}>{l}</text>
+          <text x={53 + i * 98} y="182" textAnchor="middle" style={{ ...TXT, fontSize: 11 }}>{w}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+// 9. AI risk assessment: data in, a system boundary round the workflow and the AI model, data out; below, each risk with its treatment.
+function AiRiskVisual() {
+  return (
+    <svg viewBox="0 0 400 200" role="img" aria-label="Diagram: invoices enter a system boundary that holds the workflow and the AI model, and data leaves it; below, each risk is recorded with its treatment">
+      <rect className="cv-draw" style={{ '--d': '.2s', '--t': '1.2s' }} x="100" y="20" width="200" height="84" rx="10" fill="none" stroke="#8FA1BD" strokeWidth="1" pathLength="1" />
+      <text x="112" y="38" style={{ ...TXT, fontSize: 11 }}>System boundary</text>
+      <g className="cv-rise" style={{ '--d': '0s' }}>
+        <rect x="6" y="57" width="78" height="24" rx="12" fill="#071225" stroke="#8FA1BD" />
+        <text x="45" y="73" textAnchor="middle" style={TXT}>Invoices in</text>
+      </g>
+      <line className="cv-draw" style={{ '--d': '.4s' }} x1="84" y1="69" x2="112" y2="69" stroke="#35C3DE" strokeWidth="2" pathLength="1" />
+      <g className="cv-rise" style={{ '--d': '.5s' }}>
+        <rect x="112" y="50" width="80" height="38" rx="8" fill="#071225" stroke="#2B3D5C" />
+        <text x="152" y="73" textAnchor="middle" style={{ ...HEAD, fontSize: 12 }}>Workflow</text>
+      </g>
+      <line className="cv-draw" style={{ '--d': '.7s' }} x1="192" y1="69" x2="208" y2="69" stroke="#35C3DE" strokeWidth="2" pathLength="1" />
+      <g className="cv-rise" style={{ '--d': '.8s' }}>
+        <rect x="208" y="50" width="80" height="38" rx="8" fill="#35C3DE" />
+        <text x="248" y="73" textAnchor="middle" style={{ ...HEAD, fontSize: 12, fill: '#0B1D3A' }}>AI model</text>
+      </g>
+      <line className="cv-draw" style={{ '--d': '1s' }} x1="288" y1="69" x2="320" y2="69" stroke="#35C3DE" strokeWidth="2" pathLength="1" />
+      <g className="cv-rise" style={{ '--d': '1.1s' }}>
+        <rect x="320" y="57" width="74" height="24" rx="12" fill="#071225" stroke="#8FA1BD" />
+        <text x="357" y="73" textAnchor="middle" style={TXT}>Data out</text>
+      </g>
+      <text x="8" y="132" style={{ ...TXT, fontSize: 11 }}>Risk</text>
+      <text x="236" y="132" style={{ ...TXT, fontSize: 11 }}>Treatment</text>
+      {[142, 160, 178].map((y, i) => (
+        <g key={y}>
+          <rect className="cv-fill" style={{ '--d': `${1.3 + i * 0.15}s` }} x="8" y={y} width="216" height="10" rx="3" />
+          <rect x="236" y={y} width="156" height="10" rx="3" fill="#16305A" stroke="#2B3D5C" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+// 10. Out-of-hours SOC: the day as 24 blocks, AI-assisted monitoring outside the working day, tested continuously.
+function SocVisual() {
+  return (
+    <svg viewBox="0 0 400 200" role="img" aria-label="Diagram: a day in 24 blocks, with AI-assisted monitoring covering the hours outside the working day, tested continuously by an assurance harness">
+      {Array.from({ length: 24 }).map((_, i) => (i >= 8 && i < 16
+        ? <rect key={i} x={8 + i * 16} y="30" width="13" height="30" rx="3" fill="none" stroke="#8FA1BD" />
+        : <rect key={i} className="cv-fill" style={{ '--d': `${0.2 + (i < 8 ? i : i - 8) * 0.05}s` }} x={8 + i * 16} y="30" width="13" height="30" rx="3" />))}
+      <text x="8" y="80" style={{ ...TXT, fontSize: 11 }}>Out of hours</text>
+      <text x="200" y="80" textAnchor="middle" style={{ ...TXT, fontSize: 11 }}>Working day</text>
+      <text x="390" y="80" textAnchor="end" style={{ ...TXT, fontSize: 11 }}>Out of hours</text>
+      <line x1="8" y1="104" x2="392" y2="104" stroke="#2B3D5C" strokeWidth="1" />
+      <g className="cv-rise" style={{ '--d': '1.1s' }}>
+        <rect x="8" y="124" width="166" height="46" rx="8" fill="#35C3DE" />
+        <text x="91" y="151" textAnchor="middle" style={{ ...HEAD, fontSize: 12, fill: '#0B1D3A' }}>AI-assisted monitoring</text>
+      </g>
+      <line className="cv-draw" style={{ '--d': '1.4s' }} x1="174" y1="138" x2="226" y2="138" stroke="#35C3DE" strokeWidth="2" pathLength="1" />
+      <line className="cv-draw" style={{ '--d': '1.6s' }} x1="226" y1="158" x2="174" y2="158" stroke="#8FA1BD" strokeWidth="2" pathLength="1" />
+      <text x="200" y="152" textAnchor="middle" style={{ ...TXT, fontSize: 10 }}>tested</text>
+      <g className="cv-rise" style={{ '--d': '1.5s' }}>
+        <rect x="226" y="124" width="166" height="46" rx="8" fill="#071225" stroke="#2B3D5C" />
+        <text x="309" y="151" textAnchor="middle" style={{ ...HEAD, fontSize: 12 }}>Continuous assurance</text>
+      </g>
+    </svg>
+  );
+}
+
+// 24 Dec 2026: three AI entries added at Gaz's request and approved by him from a mock-up. Sector
+// labels are kept general on purpose (his ruling the same day), and policy, network and product
+// names are left out. The 'problem' lines were drafted from what was produced and approved as
+// mocked up. The governance entry is third so an AI entry is on screen early. The same day he
+// gave the threat modelling entry its industry (automotive).
 // Order: the three with a delivered programme or scale first, because only the
 // first two or three are on screen before the reader moves the row (Gaz, 21 Dec 2026).
 const CASES = [
@@ -212,6 +320,13 @@ const CASES = [
     problem: 'A biopharmaceutical company had an independent maturity assessment and needed to decide what to do with it: which priorities were right, whether to certify to ISO 27001 or align with it, and who would own what.',
     done: 'A discovery phase led by a virtual CISO, with a GRC advisor in support, validated the priorities and settled the ISO 27001 direction, the operating model and responsibilities. A 12-month vCISO retainer then delivered the plan.',
     tags: ['Virtual CISO', 'ISO 27001', 'Life sciences'],
+  },
+  {
+    sector: 'Software engineering', Visual: GovVisual, photo: 'ai-governance',
+    title: 'Governing how AI is adopted in a software organisation',
+    problem: 'A software organisation had teams wanting to use AI and no single route for deciding what could go ahead, on what terms, and who was accountable.',
+    done: 'An AI governance framework led by one of our consultants: a governance pack, an intake and triage form for each proposed use of AI, and a responsibility matrix setting out who decides, who is consulted and who is told. Briefings took it to senior leadership.',
+    tags: ['AI governance', 'Intake and triage', 'Responsibility matrix'],
   },
   {
     sector: 'Private equity', Visual: ProgrammeVisual, photo: 'private-equity',
@@ -242,11 +357,25 @@ const CASES = [
     tags: ['Architecture review', 'Cloud platform'],
   },
   {
-    sector: 'Threat modelling', Visual: PathVisual, photo: 'threat-modelling',
+    sector: 'Automotive', Visual: PathVisual, photo: 'threat-modelling',
     title: 'Attack paths mapped before a test was run',
-    problem: 'An organisation wanted to see how an attacker could move through its estate, starting from its own asset and threat list and not from penetration test findings.',
+    problem: 'An automotive company wanted to see how an attacker could move through its estate, starting from its own asset and threat list and not from penetration test findings.',
     done: 'Attack path maps built from threat modelling, with each step mapped to MITRE ATT&CK, the CIS Controls and MITRE ATLAS.',
     tags: ['Threat modelling', 'MITRE ATT&CK', 'CIS', 'ATLAS'],
+  },
+  {
+    sector: 'Software engineering', Visual: AiRiskVisual, photo: 'ai-risk',
+    title: 'Security risk assessment of an AI document-processing workflow',
+    problem: 'A team had built a low-code workflow that used an AI model to read incoming invoices. It needed a security view before the workflow could run on an internal network.',
+    done: 'A NIST-aligned security risk assessment led by one of our consultants. It drew the system boundary, followed the data into the AI model and out again, and recorded each risk with its treatment in a tracker the team could work from.',
+    tags: ['AI risk assessment', 'NIST', 'Low-code'],
+  },
+  {
+    sector: 'Security operations', Visual: SocVisual, photo: 'ai-soc',
+    title: 'An AI-assisted out-of-hours SOC, with assurance built in',
+    problem: 'An organisation wanted AI to cover security monitoring outside working hours, and needed to be able to show that it was doing the job properly.',
+    done: 'A NIST-aligned architecture for an AI out-of-hours security operations capability, designed by one of our consultants, with a continuous assurance harness that keeps testing how the AI behaves. A specification and a short summary took it to executives for endorsement.',
+    tags: ['Security architecture', 'AI in the SOC', 'Continuous assurance'],
   },
 ];
 
@@ -288,12 +417,12 @@ export default function CaseStudies() {
       <div ref={row.ref} className="crow" tabIndex={0} role="region" aria-label="Case studies. Use the arrow keys to move along the row.">
         {CASES.map((c, i) => (
           <article key={c.title} className="case" aria-label={`${i + 1} of ${CASES.length}: ${c.title}`}>
-            <div className="case-photo"><img src={`/provant/cases/${c.photo}.jpg`} alt="" width="1280" height="480" loading="lazy" decoding="async" /></div>
-            <div className="case-vis"><c.Visual /></div>
+            {c.photo && <div className="case-photo"><img src={`/provant/cases/${c.photo}.jpg`} alt="" width="1280" height="480" loading="lazy" decoding="async" /></div>}
+            <div className={c.photo ? 'case-vis' : 'case-vis case-vis-fill'}><c.Visual /></div>
             <div className="case-body">
               <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '12px' }}>
                 <div style={{ fontWeight: 700, fontSize: '15px', color: '#0E7490' }}>{c.sector}</div>
-                <div aria-hidden="true" style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: '15px', color: '#8FA1BD', fontVariantNumeric: 'tabular-nums' }}>0{i + 1}</div>
+                <div aria-hidden="true" style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: '15px', color: '#8FA1BD', fontVariantNumeric: 'tabular-nums' }}>{String(i + 1).padStart(2, '0')}</div>
               </div>
               <h3 style={{ margin: '12px 0 20px', fontFamily: DISPLAY, fontWeight: 800, fontSize: '26px', lineHeight: 1.14, letterSpacing: '-0.02em' }}>{c.title}</h3>
               <div style={{ borderTop: '1px solid #C5D0DE', padding: '14px 0' }}>

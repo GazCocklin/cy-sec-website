@@ -7,10 +7,10 @@
 // the product exists. They show example data. The page says so under the hero
 // and the product is described as in development. Replace them with real
 // screenshots when there are some; do not present them as a shipped product.
-import React, { useRef } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { DISPLAY, WRAP, H2, LINK, BTN_BRIGHT, Tick } from './parts';
-import { useArrive, useDrift } from './homeV2';
+import BeforeAfter from './BeforeAfter';
 import './provant.css';
 
 const G = '/provant/grc/';
@@ -30,9 +30,6 @@ function Shot({ name, phone, alt, w, h, tone = 'light' }) {
 }
 
 export function GrcHero() {
-  const ref = useRef(null);
-  const on = useArrive();
-  useDrift(ref);
   return (
     <div style={{ ...WRAP, position: 'relative', paddingTop: '44px' }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '24px 64px', alignItems: 'flex-end', justifyContent: 'space-between' }}>
@@ -45,14 +42,8 @@ export function GrcHero() {
           </div>
         </div>
       </div>
-      <div ref={ref} className={`gh-stage${on ? ' hv-on' : ''}`}>
-        <div className="hv-in gh-a" style={{ '--i': 1 }}><div className="hv-l" style={{ '--d': 10 }}>
-          <Shot tone="dark" name="home" phone="home-phone" w="2880" h="1366" alt="Provant GRC home screen: 22 of 36 controls in place today, up from 14 in October, with a grid showing each control by area as in place, partly, not in place or not assessed" />
-        </div></div>
-        <div className="hv-in gh-b" style={{ '--i': 3 }}><div className="hv-l" style={{ '--d': 34 }}>
-          <img className="gshot gshot-light" src={`${G}fix-first.webp`} alt="Fix first: three actions in priority order, each with an owner, a due date and the requirements it meets" width="950" height="976" loading="lazy" />
-        </div></div>
-      </div>
+      {/* 24 Dec 2026: the before-and-after stage replaced the two product shots that sat here (home and Fix first). */}
+      <BeforeAfter />
     </div>
   );
 }

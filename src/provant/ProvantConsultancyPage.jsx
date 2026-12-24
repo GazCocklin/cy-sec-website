@@ -122,7 +122,7 @@ export default function ProvantConsultancyPage() {
 <ConsultJourney />
 </div>
 {/* 24 Dec 2026: at 900px and wider the journey above gives way to the photographic explainer Gaz chose from the mock-ups. Narrower screens keep the journey. */}
-<div className="cx-stage" style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "0 40px 40px", "boxSizing": "border-box", "position": "relative"}}><Stage show="consultancy" dark label="How a piece of consultancy work runs. It starts with what you have to prove: the board asks whether you are secure, an audit date is set, a customer questionnaire arrives, DORA or NIS2 applies, and customers ask how you govern your use of AI. The work is then scoped to you: an assessment first, then a virtual CISO at the Lead or Embedded level, with the days set to your organisation. Delivery is proof that it works: findings ranked, a prioritised plan, and progress reported to your board." /></div>
+<div className="cx-stage" style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "0 40px 40px", "boxSizing": "border-box", "position": "relative"}}><Stage show="consultancy" dark cta={{ to: '/contact?source=vciso_explainer', label: 'Request a consultation' }} label="How a piece of consultancy work runs. It starts with what you have to prove: the board asks whether you are secure, an audit date is set, a customer questionnaire arrives, DORA or NIS2 applies, and customers ask how you govern your use of AI. The work is then scoped to you: an assessment first, then a virtual CISO at the Lead or Embedded level, with the days set to your organisation. Delivery is proof that it works: findings ranked, a prioritised plan, and progress reported to your board." /></div>
 </section>
 
 <AssuranceAsk />

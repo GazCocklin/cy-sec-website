@@ -81,7 +81,7 @@ const ASSESSMENT_NAMES = {
   threat: 'Threat modelling and attack paths', ai: 'AI risk assessment', dora: 'DORA readiness', nis2: 'NIS2 readiness',
 };
 // Sources the site's own links use that carry no course or assessment of their own.
-const PLAIN_SOURCES = ['assessment', 'vciso', 'grc_signin', 'fortify_learn', 'prof_cert_page_cta'];
+const PLAIN_SOURCES = ['assessment', 'vciso', 'vciso_explainer', 'grc_signin', 'fortify_learn', 'prof_cert_page_cta'];
 function contextFromSource() {
   // `source` is what goes to analytics: one of the site's own link names, 'other' for
   // anything else in the address, 'direct' for none. The address can be typed or edited

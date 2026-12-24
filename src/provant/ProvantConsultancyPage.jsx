@@ -164,16 +164,6 @@ export default function ProvantConsultancyPage() {
 </div>
 ))}
 </div>
-<div className="vs sq">
-<div className="vs-head"><div className="vs-kick">How a retainer starts</div><h3 className="vs-h">Scoped to you. Priced on enquiry.</h3></div>
-{/* 24 Dec 2026: the animated "How a retainer starts" scene was removed at Gaz's request, now that the hero carries the explainer. Its three captions stay as plain text: the three-month minimum is stated nowhere else on the page. */}
-<div className="vs3">
-<div><div className="vs3-n">01</div><div className="vs3-t">Assessment first</div><p>We measure where you stand, so the work begins from a baseline and not a guess. <a href="#assessments">See assessments</a></p></div>
-<div><div className="vs3-n">02</div><div className="vs3-t">Scoped to you</div><p>The level and the days are set to your organisation, and so is the price.</p></div>
-<div><div className="vs3-n">03</div><div className="vs3-t">Three months minimum</div><p>Long enough for the plan to show progress before anyone decides what comes next.</p></div>
-</div>
-<div><Link to="/contact?source=vciso" className="vs-cta">Tell us what you need</Link></div>
-</div>
 </div></section>
 
 <Assessments />

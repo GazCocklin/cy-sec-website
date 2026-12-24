@@ -38,6 +38,11 @@ const TYPES = [
     gets: ['Attack paths drawn from threat modelling', 'Each step mapped to MITRE ATT&CK', 'Controls that break the most paths first'],
   },
   {
+    id: 'ai', name: 'AI risk assessment',
+    line: 'A security risk assessment of one AI system or workflow before it goes live: where the data goes, what the model can do, and how each risk is treated.',
+    gets: ['System boundary and data flows mapped', 'Risks to the data, the model and what it can act on', 'Each risk recorded with its treatment'],
+  },
+  {
     id: 'dora', name: 'DORA readiness',
     line: 'For financial entities and their ICT providers. DORA has applied since 17 January 2025.',
     gets: ['Gap analysis against DORA', 'Incident reporting and third-party risk', 'Resilience testing strategy', 'Prioritised remediation plan'],
@@ -60,7 +65,7 @@ export default function Assessments() {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px 64px', alignItems: 'flex-end', justifyContent: 'space-between', paddingBottom: '32px' }}>
           <h2 style={{ ...H2, fontSize: 'clamp(40px, 5.6vw, 76px)', flex: '1 1 420px', minWidth: 0 }}>Find out where you stand.</h2>
           <div style={{ flex: '1 1 320px', minWidth: 0, maxWidth: '460px' }}>
-            <p style={{ margin: 0, color: '#D5DEEB' }}>Six kinds of assessment. Each is scoped to your organisation before any work starts, and each ends with a prioritised plan.</p>
+            <p style={{ margin: 0, color: '#D5DEEB' }}>Seven kinds of assessment. Each is scoped to your organisation before any work starts, and each ends with a prioritised plan.</p>
             <RowControls row={row} total={TYPES.length} noun="assessment" dark />
           </div>
         </div>

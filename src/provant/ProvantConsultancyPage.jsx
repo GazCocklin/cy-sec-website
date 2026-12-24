@@ -12,6 +12,7 @@ import RetainerStart from './RetainerStart';
 import './provant.css';
 
 // Virtual CISO levels. No prices on the page: retainers are scoped and priced on enquiry.
+// 24-Dec-2026: a seventh area, AI governance and risk, added at Gaz's request (governing the client's use of AI, never Provant using AI to deliver).
 // Two levels by Gaz's decision of 21-Dec-2026 (a half-day advisory level was dropped). Wording is a draft for Gaz to edit.
 // cover and detail follow the order of `labels` in the component; cal marks days in a four-week working month (0 = first Monday); days are scattered on purpose so no fixed weekday is implied.
 const TIERS = [
@@ -19,12 +20,13 @@ const TIERS = [
     name: 'Lead',
     typ: 'Typically two days a month',
     cal: { on: [3, 11], maybe: [] },
-    cover: ['own', 'own', 'own', 'own', 'adv', 'own'],
-    detail: ['Roadmap owned and kept current', 'Risk register owned', 'Policies written and maintained', 'Plan in place and rehearsed', 'Advises your team', 'A quarterly report to your board'],
+    cover: ['own', 'own', 'own', 'own', 'own', 'adv', 'own'],
+    detail: ['Roadmap owned and kept current', 'Risk register owned', 'Policies written and maintained', 'AI policy and a register of where AI is used', 'Plan in place and rehearsed', 'Advises your team', 'A quarterly report to your board'],
     line: 'Your security programme, owned. One person accountable for where it is going.',
     items: [
       'Security roadmap and risk register, owned and kept current',
       'Policies written and maintained',
+      'AI policy and a register of where AI is used',
       'Incident response plan in place and rehearsed',
       'A quarterly report to your board',
     ],
@@ -33,14 +35,15 @@ const TIERS = [
     name: 'Embedded',
     typ: 'Typically three to four days a month',
     cal: { on: [1, 8, 12], maybe: [19] },
-    cover: ['own', 'own', 'own', 'own', 'own', 'own'],
-    detail: ['Roadmap owned and kept current', 'Risk register owned', 'Runs certification and regulatory programmes', 'Plan in place and rehearsed', 'Leads your team and suppliers', 'Attends your board and risk committee'],
+    cover: ['own', 'own', 'own', 'own', 'own', 'own', 'own'],
+    detail: ['Roadmap owned and kept current', 'Risk register owned', 'Runs certification and regulatory programmes', 'Reviews each new use of AI before it goes live', 'Plan in place and rehearsed', 'Leads your team and suppliers', 'Attends your board and risk committee'],
     line: 'Part of your leadership team, in the room when the decisions are made.',
     items: [
       'Everything in Lead',
       'Attends your board and risk committee',
       'Leads your security team and suppliers',
       'Runs certification and regulatory programmes: ISO 27001, Cyber Essentials Plus, DORA, NIS2',
+      'Reviews each new use of AI before it goes live',
     ],
   },
 ];
@@ -50,7 +53,7 @@ export default function ProvantConsultancyPage() {
   useProvantPage();
   useRevealAll();
   // n: vCISO ticks shown; e2: DORA bar and NIS2 price; c: reporting-clock bars.
-  const [st, setSt] = useState({ n: 6, e2: 1, c: 3 });
+  const [st, setSt] = useState({ n: 7, e2: 1, c: 3 });
   useEffect(() => {
     if (prefersStill() || !('IntersectionObserver' in window)) return undefined;
     setSt({ n: 0, e2: 0, c: 0 });
@@ -76,21 +79,21 @@ export default function ProvantConsultancyPage() {
         const id = en.target.id;
         if (!en.isIntersecting || seen[id]) return;
         seen[id] = true;
-        if (id === 'own') stepper('n', 6, 300, 480);
+        if (id === 'own') stepper('n', 7, 300, 480);
         if (id === 'ready') { ease('e2', 1500); stepper('c', 3, 500, 600); }
       });
     }, { threshold: 0.25 });
     ['own', 'ready'].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
     return () => { timers.forEach(clearTimeout); Object.values(rafs).forEach(cancelAnimationFrame); io.disconnect(); };
   }, []);
-  const labels = ['Security strategy and roadmap', 'Risk assessment and management', 'Compliance and governance', 'Incident response planning', 'Security team leadership', 'Board-level reporting'];
+  const labels = ['Security strategy and roadmap', 'Risk assessment and management', 'Compliance and governance', 'AI governance and risk', 'Incident response planning', 'Security team leadership', 'Board-level reporting'];
   const gbp = (v, e) => Math.round(v * e).toLocaleString('en-GB');
   // Level shown in the coverage card (index into TIERS). Rows reveal one by one on first view (st.n), then follow the chosen level.
   const [lvl, setLvl] = useState(0);
   const cover = TIERS[lvl].cover;
   // more: this row's wording at this level differs from Lead's, so it is picked out.
   const rows = labels.map((label, i) => ({ label, state: i < st.n ? cover[i] : 'wait', detail: TIERS[lvl].detail[i], more: lvl > 0 && TIERS[lvl].detail[i] !== TIERS[0].detail[i] }));
-  const summary = `Owns ${cover.filter((c) => c === 'own').length} of 6`;
+  const summary = `Owns ${cover.filter((c) => c === 'own').length} of ${labels.length}`;
   const bar = `${100 * st.e2}%`;
   const price = gbp(2500, st.e2);
   const c1 = st.c >= 1 ? '12%' : '0%';

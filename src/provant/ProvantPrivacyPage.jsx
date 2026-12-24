@@ -17,7 +17,7 @@ export default function ProvantPrivacyPage() {
         <div style={{ ...WRAP, position: 'relative', paddingTop: '56px', paddingBottom: '56px', display: 'flex', flexDirection: 'column', gap: '20px', alignItems: 'flex-start' }}>
           <div style={{ fontWeight: 700, fontSize: '16px', color: '#35C3DE' }}>Legal</div>
           <h1 style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, lineHeight: 0.94, letterSpacing: '-0.045em', fontSize: 'clamp(44px, 6vw, 84px)' }}>Privacy policy</h1>
-          <p style={{ margin: 0, fontSize: '18px', color: '#D5DEEB' }}>Last updated: 23 December 2026</p>
+          <p style={{ margin: 0, fontSize: '18px', color: '#D5DEEB' }}>Last updated: 24 December 2026</p>
         </div>
       </Band>
 
@@ -48,11 +48,12 @@ export default function ProvantPrivacyPage() {
                 <li><strong className="text-slate-900">Account data</strong> — name, email address, password hash, and the products you have purchased.</li>
                 <li><strong className="text-slate-900">Contact data</strong> — name, email, phone number, company name and job title when you submit a contact form or engage us for consultancy.</li>
                 <li><strong className="text-slate-900">Purchase data</strong> — records of your transactions. Card details are handled by Stripe and never stored on our servers.</li>
-                <li><strong className="text-slate-900">Usage data</strong> — labs attempted, scores, progress and feedback within Provant Learn, and equivalent platform activity within Provant GRC.</li>
-                <li><strong className="text-slate-900">Assessment data</strong> — where you use Provant GRC, the risk, compliance and vendor data you enter into the platform (note: this is usually personal data about your own organisation rather than yourself).</li>
+                <li><strong className="text-slate-900">Usage data</strong> — labs attempted, scores, progress and feedback within Provant Learn.</li>
                 <li><strong className="text-slate-900">Technical data</strong> — IP address, browser type, device type, operating system, pages visited and timestamps.</li>
+                <li><strong className="text-slate-900">Business contact data</strong> — where we contact organisations about our services, the business contact details of people who work there (name, job title, work email, employer). We collect these from public sources such as company websites, LinkedIn and Companies House, not from you directly.</li>
                 <li><strong className="text-slate-900">Marketing data</strong> — your preferences in receiving marketing from us.</li>
               </ul>
+              <p className="mt-3">Provant GRC is in development and not yet open. If you join its early access list, we hold the contact details you give us so we can tell you when it is available. We will update this policy before the platform opens.</p>
             </section>
 
             <section>
@@ -88,6 +89,10 @@ export default function ProvantPrivacyPage() {
                       <td className="py-3">Consent (via cookie banner)</td>
                     </tr>
                     <tr>
+                      <td className="py-3 pr-4">Contacting organisations about our consultancy, training and products, using business contact details</td>
+                      <td className="py-3">Legitimate interests (you can ask us to stop at any time)</td>
+                    </tr>
+                    <tr>
                       <td className="py-3 pr-4">Marketing emails about new products, labs or offers</td>
                       <td className="py-3">Consent (you can opt out at any time)</td>
                     </tr>
@@ -109,11 +114,12 @@ export default function ProvantPrivacyPage() {
               <p>We do not sell your personal data. We share it only with the processors and partners needed to run our business:</p>
               <ul className="list-disc pl-6 mt-3 space-y-2">
                 <li><strong className="text-slate-900">Stripe</strong> — payment processing. Stripe receives the data needed to take your payment and is an independent controller for fraud-prevention purposes.</li>
-                <li><strong className="text-slate-900">Supabase</strong> — authentication and database hosting for Provant Learn, Provant GRC and provant.co.uk.</li>
+                <li><strong className="text-slate-900">Supabase</strong> — authentication and database hosting for Provant Learn and provant.co.uk.</li>
                 <li><strong className="text-slate-900">Vercel</strong> — website hosting and delivery.</li>
                 <li><strong className="text-slate-900">Google Analytics</strong> — anonymous website usage analytics, loaded only if you accept analytics cookies.</li>
                 <li><strong className="text-slate-900">LinkedIn (Insight Tag)</strong> — measures the effectiveness of LinkedIn advertising campaigns and provides anonymised website demographics. Loaded only if you accept marketing cookies.</li>
                 <li><strong className="text-slate-900">Meta (Facebook Pixel)</strong> — measures the effectiveness of Facebook and Instagram advertising campaigns and enables retargeting. Loaded only if you accept marketing cookies.</li>
+                <li><strong className="text-slate-900">Anthropic (Claude)</strong> — an AI assistant we use to help run the business: handling enquiries, drafting correspondence and maintaining our systems. In doing that work it can process personal data held in our mailbox and database. We review what it drafts before anything is sent, and we do not use it to make decisions about you.</li>
                 <li><strong className="text-slate-900">Email and communication providers</strong> — for sending transactional emails (purchase confirmations, password resets) and, with your consent, marketing emails.</li>
                 <li><strong className="text-slate-900">Professional advisers</strong> — accountants, auditors and legal advisers, where necessary.</li>
                 <li><strong className="text-slate-900">Law enforcement or regulators</strong> — where we are legally required to disclose information.</li>
@@ -123,7 +129,7 @@ export default function ProvantPrivacyPage() {
 
             <section>
               <h2 className="text-2xl font-bold text-slate-900 mb-3">5. International transfers</h2>
-              <p>Some of our processors are based outside the UK, including in the United States (for example, Stripe, Google Analytics, LinkedIn and Meta). Where personal data is transferred outside the UK, we rely on UK International Data Transfer Agreements, the UK Addendum to the EU Standard Contractual Clauses, or the UK Extension to the EU–US Data Privacy Framework, as appropriate, to ensure your data receives an equivalent level of protection.</p>
+              <p>Some of our processors are based outside the UK, including in the United States (for example, Stripe, Google Analytics, LinkedIn, Meta and Anthropic). Where personal data is transferred outside the UK, we rely on UK International Data Transfer Agreements, the UK Addendum to the EU Standard Contractual Clauses, or the UK Extension to the EU–US Data Privacy Framework, as appropriate, to ensure your data receives an equivalent level of protection.</p>
             </section>
 
             <section>
@@ -132,6 +138,7 @@ export default function ProvantPrivacyPage() {
                 <li><strong className="text-slate-900">Account and purchase records</strong> — kept for as long as your account is active, and for six years after closure to meet UK tax and accounting obligations.</li>
                 <li><strong className="text-slate-900">Provant Learn progress data</strong> — kept for as long as your account exists so you can return to your training.</li>
                 <li><strong className="text-slate-900">Contact form submissions</strong> — kept for up to 24 months unless they become part of an ongoing engagement.</li>
+                <li><strong className="text-slate-900">Business contact data</strong> — kept while it remains relevant to contacting your organisation, and removed if you ask us to stop.</li>
                 <li><strong className="text-slate-900">Marketing data</strong> — kept until you unsubscribe or ask us to delete it.</li>
                 <li><strong className="text-slate-900">Website analytics</strong> — retained by Google Analytics for 14 months by default.</li>
               </ul>

@@ -3,6 +3,7 @@
 // it is 40% in view and plays once; "Play again" restarts it. With reduced motion, or
 // without JavaScript, the closing frame is shown and nothing moves.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { prefersStill } from '../useProvantPage';
 import { homeHtml, consultancyHtml } from './markup';
 import './explainers.css';
@@ -18,7 +19,8 @@ const SHOWS = {
   },
 };
 
-export default function Stage({ show, label, dark = false, className = '', id }) {
+// cta, when given, is { to, label }: a button under the stage that appears with the closing frame.
+export default function Stage({ show, label, dark = false, className = '', id, cta = null }) {
   const S = SHOWS[show];
   const box = useRef(null);
   const stage = useRef(null);
@@ -82,6 +84,7 @@ export default function Stage({ show, label, dark = false, className = '', id })
         <div ref={stage} aria-hidden="true" className={cls} style={{ transform: `scale(${k})` }} dangerouslySetInnerHTML={inner} />
       </div>
       <div className={`xpbar${dark ? ' dk' : ''}`}>
+        {cta ? <Link to={cta.to} className={`xpcta${t >= S.last ? ' on' : ''}`} tabIndex={t >= S.last ? 0 : -1}>{cta.label}</Link> : <span />}
         <button type="button" className={canPlay && t >= S.last ? 'on' : ''} tabIndex={canPlay && t >= S.last ? 0 : -1} onClick={play}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9" /><path d="M4 4v5h5" /></svg>
           Play again

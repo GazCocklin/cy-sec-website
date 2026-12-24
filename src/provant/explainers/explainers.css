@@ -8,7 +8,12 @@
 .xpw{position:relative;width:100%;aspect-ratio:1200/640;overflow:hidden;background:#0B1D3A;box-shadow:0 30px 60px -30px rgba(11,29,58,.35)}
 .xp{position:absolute;left:0;top:0;width:1200px;height:640px;transform-origin:0 0;overflow:hidden;color:#0B1D3A;font-family:'Red Hat Text',system-ui,sans-serif;font-size:18px;font-weight:400;line-height:1.4;text-align:left;letter-spacing:normal}
 .xp img{max-width:none;vertical-align:baseline}
-.xpbar{display:flex;justify-content:flex-end;min-height:44px;margin-top:10px}
+.xpbar{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:48px;margin-top:16px}
+.xpcta{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;background:#35C3DE;color:#0B1D3A;font:700 17px/1 'Red Hat Text',system-ui,sans-serif;border-radius:6px;text-decoration:none;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s .6s}
+.xpcta.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s 1.8s,transform .6s 1.8s cubic-bezier(.2,.7,.2,1)}
+.xpcta:hover{background:#5FD2E8}
+.xpcta:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.xpcta,.xpbar button{transition:none !important}}
 .xpbar button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;border:0;background:none;color:#33425C;font:700 15px/1 'Red Hat Text',system-ui,sans-serif;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
 .xpbar button.on{opacity:1;visibility:visible;transition:opacity .4s}
 .xpbar button:hover{color:#0B1D3A;text-decoration:underline;text-underline-offset:4px}

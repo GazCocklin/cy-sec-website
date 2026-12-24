@@ -6,6 +6,7 @@ import ProvantFooter from './ProvantFooter';
 import useProvantPage, { prefersStill } from './useProvantPage';
 import { useRevealAll } from './homeV2';
 import ConsultJourney from './ConsultJourney';
+import Stage from './explainers/Stage';
 import Assessments from './Assessments';
 import AssuranceAsk from './AssuranceAsk';
 import CaseStudies from './CaseStudies';
@@ -110,7 +111,7 @@ export default function ProvantConsultancyPage() {
 <svg className="tf" aria-hidden="true" style={{"position": "absolute", "inset": "0", "width": "100%", "height": "100%", "WebkitMaskImage": "linear-gradient(to left, #000 10%, transparent 80%)", "maskImage": "linear-gradient(to left, #000 10%, transparent 80%)"}}><defs><pattern id="tickfieldc" width="52" height="52" patternUnits="userSpaceOnUse"><path transform="translate(16,38) scale(0.03)" fill="#1A3359" d="M224 0 -2 -529H174L305 -205L522.1203703703704 -742.0H698.9981096408318L382 0Z"></path></pattern></defs><rect width="100%" height="100%" fill="url(#tickfieldc)"></rect></svg>
 <svg className="bigtick" aria-hidden="true" viewBox="-2 -742 701 742" style={{"position": "absolute", "right": "-70px", "top": "96px", "height": "clamp(160px, 30vw, 420px)", "width": "auto"}}><path fill="#35C3DE" d="M224 0 -2 -529H174L305 -205L522.1203703703704 -742.0H698.9981096408318L382 0Z"></path></svg>
 <ProvantNav />
-<div className="ch-grid" style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "0 40px", "boxSizing": "border-box", "position": "relative", "paddingTop": "56px", "paddingBottom": "72px"}}>
+<div className="ch-grid cx-solo" style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "0 40px", "boxSizing": "border-box", "position": "relative", "paddingTop": "56px", "paddingBottom": "72px"}}>
 <div style={{"minWidth": "0", "display": "flex", "flexDirection": "column", "gap": "28px", "alignItems": "flex-start"}}>
 <h1 style={{"margin": "0", "fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "900", "lineHeight": "0.94", "letterSpacing": "-0.045em", "fontSize": "clamp(46px, 5.7vw, 82px)", "maxWidth": "780px"}}>Someone to run security. Proof that it works.</h1>
 <p style={{"margin": "0", "fontSize": "clamp(19px, 1.7vw, 23px)", "lineHeight": "1.4", "color": "#D5DEEB", "maxWidth": "560px"}}>A virtual CISO for the ongoing job, and fixed-scope assessments that show where you stand.</p>
@@ -121,6 +122,8 @@ export default function ProvantConsultancyPage() {
 </div>
 <ConsultJourney />
 </div>
+{/* 24 Dec 2026: at 900px and wider the journey above gives way to the photographic explainer Gaz chose from the mock-ups. Narrower screens keep the journey. */}
+<div className="cx-stage" style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "0 40px 40px", "boxSizing": "border-box", "position": "relative"}}><Stage show="consultancy" dark label="How a piece of consultancy work runs. It starts with what you have to prove: the board asks whether you are secure, an audit date is set, a customer questionnaire arrives, DORA or NIS2 applies, and customers ask how you govern your use of AI. The work is then scoped to you: an assessment first, then a virtual CISO at the Lead or Embedded level, with the days set to your organisation. Delivery is proof that it works: findings ranked, a prioritised plan, and progress reported to your board." /></div>
 </section>
 
 <AssuranceAsk />

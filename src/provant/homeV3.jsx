@@ -44,7 +44,7 @@ export function HeroV3() {
         <div className="hv3-row">
           <div><p>Security consultancy, training and a GRC platform from one UK firm.</p><small>Authorised CompTIA and CertNexus partner.</small>
             <nav className="hv3-socs" aria-label="Provant on social media">{SOCIALS.map(({ label, href, Icon }) => <a key={label} className="hv3-soc" href={href} target="_blank" rel="noopener noreferrer" aria-label={`Provant on ${label}`}><Icon size={22} strokeWidth={1.75} aria-hidden="true" /></a>)}</nav></div>
-          <div className="hv3-cta"><Link className="hv3-btn hv3-teal" to="/contact">Book a consultation</Link><a className="hv3-btn hv3-line" href="#explainer">See what we do</a></div>
+          <div className="hv3-cta"><Link className="hv3-btn hv3-teal" to="/contact">Request a consultation</Link><a className="hv3-btn hv3-line" href="#advisory">See what we do</a></div>
         </div>
       </div></div>
     </header>

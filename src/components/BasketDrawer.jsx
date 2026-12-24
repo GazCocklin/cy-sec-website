@@ -11,7 +11,7 @@ import React, { useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useBasket } from '@/hooks/useBasket';
-import { lookup, formatPrice, listTotal, bundleDiscount } from '@/lib/catalogue';
+import { lookup, formatPrice, listTotal, bundleDiscount, SOON_NOTE } from '@/lib/catalogue';
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
@@ -146,6 +146,13 @@ export default function BasketDrawer({ onCheckout }) {
                         <p style={{ fontSize: 12.5, lineHeight: 1.5, color: '#64748b', marginTop: 2 }}>
                           {config.sub}
                         </p>
+                        {/* Anything that includes the A+ Core 2 Exam Engine: say here, before
+                            payment, what the product page says about timed Exam Mode. */}
+                        {config.comingSoon && (
+                          <p style={{ fontSize: 12.5, lineHeight: 1.5, color: '#0B1D3A', background: '#F1F5F9', border: '1px solid #C5D0DE', borderRadius: 6, padding: '8px 10px', marginTop: 8, textWrap: 'pretty' }}>
+                            {SOON_NOTE}
+                          </p>
+                        )}
                         <button
                           type="button"
                           onClick={() => remove(key)}

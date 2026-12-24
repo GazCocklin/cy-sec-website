@@ -63,5 +63,5 @@ const BY_NAME = [['CFR-A', '/logos/certnexus-cfr-a.png'], ['(CFR)', '/logos/cert
 export function ExamLogo({ cert, name, size = 56, style }) {
   const src = cert ? EXAM[cert] : (BY_NAME.find(([n]) => (name || '').includes(n)) || [])[1];
   if (!src) return null;
-  return <img src={src} alt="" aria-hidden="true" loading="lazy" style={{ width: `${size}px`, height: `${size}px`, flex: 'none', display: 'block', ...style }} />;
+  return <img src={src} alt="" aria-hidden="true" loading="lazy" style={{ width: `${size}px`, height: `${size}px`, objectFit: 'contain', flex: 'none', display: 'block', ...style }} />;
 }

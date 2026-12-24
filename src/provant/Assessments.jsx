@@ -22,6 +22,12 @@ const TYPES = [
     line: 'Where your security stands today, scored against the framework you report to.',
     gets: ['Scored against a recognised framework', 'Evidence reviewed, not just answers taken', 'Findings ranked by what to fix first'],
   },
+  // Second in the row since 24 Dec 2026, so a visitor who came about AI finds it without paging.
+  {
+    id: 'ai', name: 'AI risk assessment',
+    line: 'A security risk assessment of one AI system or workflow before it goes live: where the data goes, what the model can do, and how each risk is treated.',
+    gets: ['System boundary and data flows mapped', 'Risks to the data, the model and what it can act on', 'Each risk recorded with its treatment'],
+  },
   {
     id: 'caf', name: 'NCSC CAF assessment',
     line: 'An assessment against the NCSC Cyber Assessment Framework, for public bodies, essential services and their suppliers.',
@@ -36,11 +42,6 @@ const TYPES = [
     id: 'threat', name: 'Threat modelling and attack paths',
     line: 'How an attacker could move through your estate, built from your own assets and threats.',
     gets: ['Attack paths drawn from threat modelling', 'Each step mapped to MITRE ATT&CK', 'Controls that break the most paths first'],
-  },
-  {
-    id: 'ai', name: 'AI risk assessment',
-    line: 'A security risk assessment of one AI system or workflow before it goes live: where the data goes, what the model can do, and how each risk is treated.',
-    gets: ['System boundary and data flows mapped', 'Risks to the data, the model and what it can act on', 'Each risk recorded with its treatment'],
   },
   {
     id: 'dora', name: 'DORA readiness',

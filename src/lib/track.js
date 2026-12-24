@@ -67,7 +67,16 @@ export function trackBeginCheckout(keys, { guest }) {
   track('begin_checkout', { items: keys.join(','), value, guest: !!guest }, { currency: 'GBP', value, items: gaItems(keys) });
 }
 
+// Only fixed values reach here: the topic chip, whether "Regarding" was pre-filled or
+// edited, and the name of the site link that led to the form. The contact page works
+// those out; this function refuses anything else, so typed text cannot be sent by mistake.
+const TOPICS = ['vciso', 'assessment', 'dora', 'nis2', 'training', 'fortifyone', 'fortifylearn', 'other'];
+const REGARDING = ['none', 'prefilled', 'edited'];
 export function trackEnquiry({ topic, regarding, source }) {
-  const facts = { topic: topic || 'none', regarding: regarding || '', source: source || '' };
+  const facts = {
+    topic: TOPICS.includes(topic) ? topic : 'none',
+    regarding: REGARDING.includes(regarding) ? regarding : 'none',
+    source: /^[a-z0-9_]{1,48}$/.test(source || '') ? source : 'other',
+  };
   track('generate_lead', facts);
 }

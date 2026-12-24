@@ -110,7 +110,7 @@ export default function ProvantHomeV2Page() {
 <svg aria-hidden="true" viewBox="-2 -742 701 742" style={{"position": "absolute", "left": "-50px", "bottom": "-80px", "height": "380px", "width": "auto"}}><path fill="#16305A" d="M224 0 -2 -529H174L305 -205L522.1203703703704 -742.0H698.9981096408318L382 0Z"></path></svg>
 <div style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "0 40px", "boxSizing": "border-box", "position": "relative", "display": "flex", "flexWrap": "wrap", "gap": "28px 56px", "alignItems": "center", "justifyContent": "space-between", "paddingTop": "104px", "paddingBottom": "104px"}}>
 <div style={{"flex": "1 1 480px", "minWidth": "0", "maxWidth": "780px", "display": "flex", "flexDirection": "column", "gap": "18px"}}><h2 style={{"margin": "0", "fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "900", "letterSpacing": "-0.025em", "lineHeight": "1.02", "fontSize": "clamp(40px, 6vw, 84px)"}}>Tell us what you need to prove.</h2><p style={{"margin": "0", "color": "#D5DEEB", "maxWidth": "520px"}}>An audit date, a board question, a programme to build or an exam. Start with a conversation.</p></div>
-<Link to="/contact" style={{"display": "inline-flex", "alignItems": "center", "height": "52px", "padding": "0 26px", "background": "#35C3DE", "color": "#0B1D3A", "fontWeight": "700", "fontSize": "16px", "textDecoration": "none", "borderRadius": "8px"}}>Book a consultation</Link>
+<Link to="/contact" style={{"display": "inline-flex", "alignItems": "center", "height": "52px", "padding": "0 26px", "background": "#35C3DE", "color": "#0B1D3A", "fontWeight": "700", "fontSize": "16px", "textDecoration": "none", "borderRadius": "8px"}}>Request a consultation</Link>
 </div>
 </section>
 <ProvantFooter />

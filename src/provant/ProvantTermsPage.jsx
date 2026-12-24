@@ -17,7 +17,7 @@ export default function ProvantTermsPage() {
         <div style={{ ...WRAP, position: 'relative', paddingTop: '56px', paddingBottom: '56px', display: 'flex', flexDirection: 'column', gap: '20px', alignItems: 'flex-start' }}>
           <div style={{ fontWeight: 700, fontSize: '16px', color: '#35C3DE' }}>Legal</div>
           <h1 style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, lineHeight: 0.94, letterSpacing: '-0.045em', fontSize: 'clamp(44px, 6vw, 84px)' }}>Terms of service</h1>
-          <p style={{ margin: 0, fontSize: '18px', color: '#D5DEEB' }}>Last updated: 19 April 2026</p>
+          <p style={{ margin: 0, fontSize: '18px', color: '#D5DEEB' }}>Last updated: 24 December 2026</p>
         </div>
       </Band>
 
@@ -34,8 +34,8 @@ export default function ProvantTermsPage() {
               <h2 className="text-2xl font-bold text-slate-900 mb-3">1. What we provide</h2>
               <p>Provant operates several connected products and services:</p>
               <ul className="list-disc pl-6 mt-3 space-y-2">
-                <li><strong className="text-slate-900">Provant Learn</strong> — CompTIA exam preparation platform, sold as one-off lab packs through provant.co.uk/store. Purchases grant perpetual, account-tied access to the labs in the pack you buy.</li>
-                <li><strong className="text-slate-900">Provant GRC</strong> — governance, risk and compliance (GRC) platform, sold on a recurring subscription basis.</li>
+                <li><strong className="text-slate-900">Provant Learn</strong> — CompTIA exam preparation platform, sold as one-off lab packs, Exam Engines and bundles through provant.co.uk/store. Purchases grant perpetual, account-tied access to what you buy.</li>
+                <li><strong className="text-slate-900">Provant GRC</strong> — governance, risk and compliance (GRC) platform. It is in development and not yet on sale; joining the early access list places you under no obligation. When it is released it will be sold on a recurring subscription basis, under terms shown at the time.</li>
                 <li><strong className="text-slate-900">vCISO and consultancy</strong> — cybersecurity advisory and virtual CISO services delivered under separate statement of work.</li>
                 <li><strong className="text-slate-900">Training services</strong> — instructor-led, self-study and hybrid CompTIA and CertNexus courses.</li>
               </ul>
@@ -60,7 +60,7 @@ export default function ProvantTermsPage() {
 
             <section>
               <h2 className="text-2xl font-bold text-slate-900 mb-3">4. Pricing, payment and VAT</h2>
-              <p>Prices are shown in pounds sterling (GBP). Payments are processed by Stripe; we do not store or handle card details directly. Where VAT applies, it is included in the displayed price or shown separately at checkout. Subscription services (Provant GRC, vCISO retainers) renew automatically on the stated cadence until cancelled in accordance with the service's cancellation terms or the applicable statement of work.</p>
+              <p>Prices are shown in pounds sterling (GBP). Payments are processed by Stripe; we do not store or handle card details directly. Where VAT applies, it is included in the displayed price or shown separately at checkout. Subscription services (vCISO retainers, and Provant GRC once it is released) renew automatically on the stated cadence until cancelled in accordance with the service's cancellation terms or the applicable statement of work.</p>
             </section>
 
             <section>

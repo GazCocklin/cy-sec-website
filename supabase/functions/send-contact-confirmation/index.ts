@@ -69,23 +69,53 @@ serve(async (req) => {
   }
 
   try {
-    const { name, email, company, phone, interest, message } = await req.json()
+    const { id, name, email, company, phone, interest, message } = await req.json()
     if (!name || !email || !message) return new Response(JSON.stringify({ error: 'Missing required fields' }), { status: 400, headers: { ...CORS, 'Content-Type': 'application/json' } })
     const firstName      = name.trim().split(' ')[0]
     const messagePreview = message.length > 200 ? message.substring(0, 197) + '...' : message
     const provant = isProvant(origin)
+    // 24-Dec-2026: fetch() resolves on any HTTP answer, so a rejection from the email
+    // provider used to pass as a sent email. Each send now checks the answer, tries once
+    // more after a short wait, and reports 'sent' or 'failed' with the provider's reason.
     // replyTo is set on the internal notice so that Reply goes to the person who wrote in.
-    const sendEmail = (to: string, subject: string, html: string, replyTo?: string) =>
-      fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from: provant ? PROVANT_FROM : FROM, to: [to], subject, html, ...(replyTo ? { reply_to: replyTo } : {}) }),
-      })
-    await Promise.all([
+    const sendEmail = async (to: string, subject: string, html: string, replyTo?: string): Promise<{ status: 'sent' | 'failed'; error?: string }> => {
+      let reason = ''
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        try {
+          const res = await fetch('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ from: provant ? PROVANT_FROM : FROM, to: [to], subject, html, ...(replyTo ? { reply_to: replyTo } : {}) }),
+          })
+          if (res.ok) return { status: 'sent' }
+          reason = `HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`
+          // A 4xx other than rate limiting will not change on a second try.
+          if (res.status < 500 && res.status !== 429) break
+        } catch (e) {
+          reason = (e as Error).message
+        }
+        if (attempt === 1) await new Promise((r) => setTimeout(r, 1500))
+      }
+      return { status: 'failed', error: reason }
+    }
+    const [confirmation, notification] = await Promise.all([
       sendEmail(email, `We've received your message, ${firstName}`, provant ? provantConfirmationHtml(firstName, messagePreview) : confirmationHtml(firstName, messagePreview)),
       sendEmail(provant ? PROVANT_ADMIN_TO : ADMIN_TO, provant ? `New contact form message: ${name}` : `New contact form submission - ${name}`, provant ? provantAdminHtml(name, email, company||null, phone||null, interest||null, message) : adminHtml(name, email, company||null, phone||null, interest||null, message), provant ? email : undefined),
     ])
-    return new Response(JSON.stringify({ success: true }), { headers: { ...CORS, 'Content-Type': 'application/json' } })
+    const failed = [confirmation.status === 'failed' && `confirmation: ${confirmation.error}`, notification.status === 'failed' && `notification: ${notification.error}`].filter(Boolean).join(' | ')
+    if (failed) console.error('send-contact-confirmation: email not sent.', failed)
+
+    // Record the outcome on the saved enquiry, so a failed notice shows wherever enquiries
+    // are read. Only a row that matches the sender and was saved in the last ten minutes
+    // can be marked, so this cannot be used to write to other enquiries.
+    if (typeof id === 'string' && /^[0-9a-f-]{36}$/i.test(id)) {
+      const since = new Date(Date.now() - 10 * 60 * 1000).toISOString()
+      const { error: markErr } = await supabase.from('contact_submissions')
+        .update({ confirmation_email: confirmation.status, notification_email: notification.status, email_error: failed || null })
+        .eq('id', id).eq('email', email).gte('created_at', since)
+      if (markErr) console.error('send-contact-confirmation: could not record email status:', markErr.message)
+    }
+    return new Response(JSON.stringify({ success: !failed, confirmation: confirmation.status, notification: notification.status }), { status: failed ? 502 : 200, headers: { ...CORS, 'Content-Type': 'application/json' } })
   } catch (err) {
     console.error('send-contact-confirmation error:', err)
     return new Response(JSON.stringify({ error: (err as Error).message }), { status: 500, headers: { ...CORS, 'Content-Type': 'application/json' } })

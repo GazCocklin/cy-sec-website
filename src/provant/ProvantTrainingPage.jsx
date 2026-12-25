@@ -106,10 +106,10 @@ export default function ProvantTrainingPage() {
             </div>
           </div>
           <div style={{ flex: '1 1 420px', minWidth: 0 }}>
-            <LayerStage front={<PartnerBadges h={46} only={[0, 1]} style={{ boxShadow: '0 30px 50px -24px rgba(0,0,0,.6)' }} />}>
+            <LayerStage>
               <div style={{ background: '#061122', border: '1px solid #2B3D5C', borderRadius: '10px', overflow: 'hidden' }}>
                 <div style={{ padding: '16px 22px', borderBottom: '1px solid #2B3D5C', fontSize: '15px', fontWeight: 700 }}>Certifications we teach and write for</div>
-                <div style={{ padding: '4px 22px 46px' }}>
+                <div style={{ padding: '4px 22px 10px' }}>
                   {BODIES.map(([body, what, marks], i) => (
                     <div key={body} className="hm-row" style={{ borderTop: i ? '1px solid #16305A' : 0 }}>
                       <div style={{ flex: '0 0 104px' }}>
@@ -119,6 +119,10 @@ export default function ProvantTrainingPage() {
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>{marks.map((mk) => <Mark key={mk} name={mk} />)}</div>
                     </div>
                   ))}
+                </div>
+                <div style={{ borderTop: '1px solid #2B3D5C', padding: '16px 22px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px 20px' }}>
+                  <div style={{ fontSize: '13px', color: '#B8C4D6' }}>Authorised training partner</div>
+                  <PartnerBadges h={42} only={[0, 1]} />
                 </div>
               </div>
             </LayerStage>

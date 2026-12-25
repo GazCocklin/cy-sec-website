@@ -1,6 +1,6 @@
 // Third-party logos and badges used on the Provant pages. The files are the ones
-// the live cy-sec.co.uk site already shows (public/logos); the two badges with a
-// black background were given a transparent one (public/provant/badge-*.png).
+// the live cy-sec.co.uk site already shows (public/logos); the badges with a black or
+// cut-out background have a version for navy in public/provant/badge-*.png.
 import React from 'react';
 import './provant.css';
 
@@ -31,19 +31,28 @@ export function ClientLogos({ label = 'Clients include', style }) {
   );
 }
 
+// The two shields carry their own ground, so they sit straight on navy. The CompTIA shield's lettering is
+// a cut-out in the supplied file (public/logos/comptia-partner-badge.webp); public/provant/badge-comptia.png
+// is the same artwork with that cut-out filled white, as it shows on a white page. The CertNexus mark has
+// navy lettering and no reversed version, so it keeps a small white label of its own.
 const BADGES = [
-  { src: '/logos/comptia-partner-badge.webp', alt: 'CompTIA Authorised Partner', k: 1 },
-  { src: '/provant/badge-certnexus.png', alt: 'CertNexus Authorised Training Partner', k: 0.56 },
+  { src: '/provant/badge-comptia.png', alt: 'CompTIA Authorised Partner', k: 1 },
+  { src: '/provant/badge-certnexus.png', alt: 'CertNexus Authorised Training Partner', k: 0.46, label: true },
   { src: '/provant/badge-cyber-essentials.png', alt: 'Cyber Essentials Certified', k: 1 },
 ];
 
-// Partner and certification badges on a white plate, so they read on navy as
-// their owners drew them. `only` picks a subset by position.
+// Partner and certification badges for a navy background, each as its owner drew it.
+// `only` picks a subset by position.
 export function PartnerBadges({ h = 64, only, style }) {
   const list = only ? BADGES.filter((_, i) => only.includes(i)) : BADGES;
   return (
-    <div style={{ display: 'inline-flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 26px', background: '#FFFFFF', borderRadius: '10px', padding: '14px 22px', ...style }}>
-      {list.map((b) => <img key={b.alt} src={b.src} alt={b.alt} loading="lazy" style={{ height: `${Math.round(h * b.k)}px`, width: 'auto', display: 'block' }} />)}
+    <div style={{ display: 'inline-flex', flexWrap: 'wrap', alignItems: 'center', gap: '14px 22px', ...style }}>
+      {list.map((b) => {
+        const img = <img key={b.alt} src={b.src} alt={b.alt} loading="lazy" style={{ height: `${Math.round(h * b.k)}px`, width: 'auto', display: 'block' }} />;
+        return b.label
+          ? <span key={b.alt} style={{ display: 'block', background: '#FFFFFF', borderRadius: '6px', padding: `${Math.round(h * 0.15)}px ${Math.round(h * 0.2)}px` }}>{img}</span>
+          : img;
+      })}
     </div>
   );
 }

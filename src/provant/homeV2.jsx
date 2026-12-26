@@ -3,8 +3,9 @@
 // design for these yet.
 //
 // What is real and what is drawn:
-// - The packet-capture and readiness images are real Provant Learn screens
-//   (public/screenshots, public/provant).
+// - The lab and readiness images are real Provant Learn screens (public/screenshots,
+//   public/provant). The pl- files were captured from learn.provant.co.uk on 26-Dec-2026
+//   in the new lab look; the readiness image is still the earlier screen.
 // - The homepage hero holds no screenshots: its four cards (board report, assessment
 //   baseline, GRC controls, readiness score) are drawn here with example data.
 // - The terminal is drawn here, typing the commands and output shown in the real
@@ -409,7 +410,7 @@ export function LearnVisual({ dark = false }) {
     <div ref={ref} className={`lv lv-learn${seen ? ' lv-on' : ''}`}>
       <img className="lv-base" src="/provant/learn-readiness.jpg" alt="Provant Learn mock exam report showing a score of 746 out of 900 and the three weakest domains" style={{ width: '100%', height: 'auto', display: 'block', borderRadius: '10px', border: '1px solid #C5D0DE', boxShadow: '0 30px 60px -28px rgba(11,29,58,.45)' }} />
       <div className="lv-over lv-over-bl">
-        <img src="/screenshots/fl-netcap.png" width="914" height="589" loading="lazy" alt="A Provant Learn lab: a packet-capture tool tracing traffic that bypasses the firewall" style={{ width: '100%', height: 'auto', display: 'block', borderRadius: '10px', boxShadow: '0 30px 60px -22px rgba(11,29,58,.6)' }} />
+        <img src="/screenshots/pl-cysa-siem.png" width="760" height="520" loading="lazy" alt="A Provant Learn lab: a security analytics console listing fourteen open alerts by severity" style={{ width: '100%', height: 'auto', display: 'block', borderRadius: '10px', boxShadow: '0 30px 60px -22px rgba(11,29,58,.6)' }} />
       </div>
       <div className="lv-over lv-over-tr" role="img" aria-label="Mock exam score 746 out of 900">
         <div aria-hidden="true" style={{ background: dark ? '#071225' : '#0B1D3A', border: dark ? '1px solid #2B3D5C' : 'none', color: '#FFFFFF', borderRadius: '10px', padding: '16px 22px 18px', boxShadow: dark ? '0 30px 60px -22px rgba(0,0,0,.7)' : '0 30px 60px -22px rgba(11,29,58,.6)' }}>
@@ -450,11 +451,11 @@ export function LearnStage({ children }) {
   return (
     <div ref={ref} className={`ls${on ? ' hv-on' : ''}`}>
       <div className="hv-in ls-a" style={{ '--i': 1 }}><div className="hv-l" style={{ '--d': 14 }}>
-        <img src="/screenshots/fl-fortiguard.png" width="919" height="595" alt="A Provant Learn lab: a firewall policy auditor listing nine rules and their hit counts" style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '10px', boxShadow: SHADOW_DARK }} />
+        <img src="/screenshots/pl-lab-network.png" width="792" height="524" alt="A Provant Learn lab: a network map of seven devices in two zones, each one opening its own tool" style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '10px', boxShadow: SHADOW_DARK }} />
       </div></div>
       <div className="hv-in ls-b" style={{ '--i': 2 }}><div className="hv-l" style={{ '--d': 26, boxShadow: SHADOW_DARK, borderRadius: '10px' }}>{children}</div></div>
       <div className="hv-in ls-c" style={{ '--i': 3 }}><div className="hv-l" style={{ '--d': 42 }}>
-        <img src="/screenshots/fl-netcap.png" width="914" height="589" alt="A Provant Learn lab: a packet-capture tool tracing traffic that bypasses the firewall" style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '10px', boxShadow: SHADOW_DARK }} />
+        <img src="/screenshots/pl-cysa-siem.png" width="760" height="520" alt="A Provant Learn lab: a security analytics console listing fourteen open alerts by severity" style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '10px', boxShadow: SHADOW_DARK }} />
       </div></div>
     </div>
   );

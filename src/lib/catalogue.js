@@ -176,7 +176,7 @@ export const CERTS = [
       'Lifetime access',
     ],
     pack1: {
-      key: 'cysa_pack', label: 'Foundation Labs', sub: 'First 5 labs · foundations', price: 19.99, thumbnail: '/screenshots/fl-cysa-cli.png',
+      key: 'cysa_pack', label: 'Foundation Labs', sub: 'First 5 labs · foundations', price: 19.99, thumbnail: '/screenshots/pl-cysa-terminal.png',
       kind: 'labs', meta: '5 PBQ labs',
       highlights: [
         'Suspicious process & C2 detection',
@@ -187,7 +187,7 @@ export const CERTS = [
       ],
     },
     pack2: {
-      key: 'cysa_pack_2', label: 'Advanced Labs', sub: 'Next 5 labs · advanced', price: 19.99, thumbnail: '/screenshots/fl-siem.png', isNew: true,
+      key: 'cysa_pack_2', label: 'Advanced Labs', sub: 'Next 5 labs · advanced', price: 19.99, thumbnail: '/screenshots/pl-cysa-siem.png', isNew: true,
       kind: 'labs', meta: '5 PBQ labs',
       highlights: [
         'Internal port scan detection & containment',
@@ -226,7 +226,7 @@ export const CERTS = [
       'Lifetime access',
     ],
     pack1: {
-      key: 'aplus_core1_pack', label: 'Foundation Labs', sub: 'First 5 labs · foundations', price: 19.99, thumbnail: '/screenshots/fl-cysa-cli.png',
+      key: 'aplus_core1_pack', label: 'Foundation Labs', sub: 'First 5 labs · foundations', price: 19.99, thumbnail: '/screenshots/pl-aplus-core1-bench.png',
       kind: 'labs', meta: '5 PBQ labs',
       highlights: [
         'Mobile device sync & connectivity',
@@ -237,7 +237,7 @@ export const CERTS = [
       ],
     },
     pack2: {
-      key: 'aplus_core1_pack_2', label: 'Advanced Labs', sub: 'Next 5 labs · advanced', price: 19.99, thumbnail: '/screenshots/fl-fortiguard.png',
+      key: 'aplus_core1_pack_2', label: 'Advanced Labs', sub: 'Next 5 labs · advanced', price: 19.99, thumbnail: '/screenshots/pl-aplus-core1-tool.png',
       kind: 'labs', meta: '5 PBQ labs', isNew: true,
       highlights: [
         'Wireless AP misconfiguration',

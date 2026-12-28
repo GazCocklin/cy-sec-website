@@ -12,7 +12,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import Seo from './Seo';
 import { Tick, TickField, Wordmark } from './parts';
-import { signInAndHandOff, sendPasswordReset } from '@/lib/suiteSignIn';
+import { signInAndHandOff, sendPasswordReset, signInWithProvider, finishProviderReturn, OAUTH_PROVIDERS } from '@/lib/suiteSignIn';
 import './provant.css';
 import { LEARN_SIGN_IN } from '@/lib/learnUrl';
 
@@ -133,6 +133,21 @@ export function ProvantLearnSignIn() {
     window.location.replace(r.url);
   }
 
+  // Back from Microsoft or Google: the session is after the # in the address.
+  useEffect(() => {
+    const r = finishProviderReturn(window.location.hash, 'learn');
+    if (!r) return;
+    saveLast('learn');
+    setMode('leaving');
+    window.location.replace(r.url);
+  }, []);
+
+  async function onProvider(provider) {
+    setError('');
+    const r = await signInWithProvider(provider, '/login/learn');
+    if (r.error) setError(r.error);
+  }
+
   async function onReset(e) {
     e.preventDefault();
     setBusy(true); setError('');
@@ -166,6 +181,13 @@ export function ProvantLearnSignIn() {
         <>
           <h1 className="si-title">{mode === 'reset' ? 'Reset your password' : 'Sign in to Learn'}</h1>
           <p className="si-sub">{mode === 'reset' ? 'Enter your email and we will send a link to choose a new one.' : 'Use the email you signed up or bought with.'}</p>
+          {mode === 'signin' && OAUTH_PROVIDERS.length > 0 && (
+            <div className="si-providers">
+              {OAUTH_PROVIDERS.includes('azure') && <button type="button" className="si-go si-go-a" onClick={() => onProvider('azure')}>Continue with Microsoft</button>}
+              {OAUTH_PROVIDERS.includes('google') && <button type="button" className="si-go si-go-a" onClick={() => onProvider('google')}>Continue with Google</button>}
+              <p className="si-sub">or use your email</p>
+            </div>
+          )}
           <form onSubmit={mode === 'reset' ? onReset : onSignIn}>
             <label htmlFor="si-email">Email</label>
             <input id="si-email" type="email" required autoComplete="username" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} />

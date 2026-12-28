@@ -930,3 +930,50 @@
 .aq-steps h3{margin:0 0 6px;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:23px;line-height:1.15;letter-spacing:-.015em}
 .aq-steps p{margin:0;color:#33425C;font-size:17px}
 @media (max-width:640px){.aq-asked{display:block}.aq-asked li{display:inline}.aq-in{padding:52px 16px;gap:36px}.aq-steps li{gap:14px;padding:18px 0}.aq-n{flex-basis:26px;font-size:28px}.aq-steps h3{font-size:21px}}
+
+/* Shaping 2027 (/shaping-2027): ideas being weighed, each as a two-column panel of words and a design mock-up. */
+.sh-wrap{max-width:1200px;margin:0 auto;padding:0 40px;box-sizing:border-box;position:relative}
+.sh-open{padding-top:56px;padding-bottom:76px;display:flex;flex-direction:column;gap:24px}
+.sh-open p{margin:0;font-size:clamp(19px,1.7vw,22px);line-height:1.45;color:#D5DEEB;max-width:56ch}
+.sh-how{display:flex;flex-wrap:wrap;gap:12px 40px;border-top:1px solid #2B3D5C;padding-top:20px;margin-top:10px;font-size:17px;color:#C9D3E2}
+.sh-how b{color:#FFFFFF;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800}
+.sh-idea{border-top:2px solid #0B1D3A;background:#FFFFFF}
+.sh-idea.flip{background:#F1F5F9}
+.sh-two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;padding-top:72px;padding-bottom:80px;align-items:start}
+.sh-idea.flip .sh-words{order:2}
+.sh-quiet{padding-top:64px;padding-bottom:72px;display:flex;flex-direction:column;gap:14px}
+.sh-quiet p{margin:0;max-width:56ch}
+.sh-words{display:flex;flex-direction:column;gap:20px;min-width:0}
+.sh-words p{margin:0}
+.sh h2{margin:0;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:900;letter-spacing:-.03em;line-height:1.04;color:#0B1D3A;font-size:clamp(34px,4.4vw,52px)}
+.sh-for{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;color:#0B1D3A;font-size:18px}
+.sh-ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.sh-ticks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start}
+.sh-say{border-top:1px solid #C5D0DE;padding-top:20px;display:flex;flex-direction:column;gap:14px}
+.sh-row{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.sh-row input[type=email],.sh-row input[type=text]{flex:999 1 220px;min-width:0;min-height:52px;padding:0 16px;box-sizing:border-box;border-radius:8px;border:1px solid #0B1D3A;background:#FFFFFF;color:#0B1D3A;font:400 18px 'Red Hat Text',system-ui,sans-serif}
+.sh-row input:focus-visible,.sh button:focus-visible{outline:3px solid #0891B2;outline-offset:2px}
+.sh button[disabled]{opacity:.6;cursor:default}
+.sh-like{min-height:52px !important;padding:0 26px !important;font-size:16px !important}
+.sh-row button[type=submit]{min-height:52px !important}
+.sh-opt{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.sh-opt input{width:18px;height:18px;margin:3px 0 0;accent-color:#0B1D3A;flex:none}
+.sh-fine{margin:0;font-size:15px}
+.sh .sh-fine a{color:#0E7490;text-underline-offset:3px}
+.sh-done{margin:0;font-weight:700;color:#0B1D3A}
+.sh-note{margin:0;font-size:15px;font-weight:700;color:#0B1D3A;padding-left:12px;border-left:3px solid #0891B2}
+.sh-hide{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;padding:0;margin:-1px}
+.sh-fig{margin:0;min-width:0}
+.sh-fig figcaption{font-size:15px;margin-top:12px}
+.sh-close{background:#0B1D3A;color:#C9D3E2;position:relative;overflow:hidden}
+.sh-close .sh-wrap{padding-top:80px;padding-bottom:84px;display:flex;flex-direction:column;gap:20px}
+.sh-close h2{color:#FFFFFF;font-size:clamp(34px,4.6vw,56px);max-width:16ch}
+.sh-close p{margin:0;max-width:56ch}
+.sh-close .sh-row{max-width:760px}
+.sh-close .sh-row input{border-color:#FFFFFF}
+.sh-close .sh-note{color:#FFFFFF;border-left-color:#35C3DE}
+.sh-close .sh-fine{color:#C9D3E2}
+.sh-sent{font-weight:700;color:#FFFFFF}
+.sh-wmk{position:absolute;right:-60px;bottom:-80px;width:520px;height:auto}
+@media (max-width:900px){.sh-two{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:48px;padding-bottom:56px}.sh-idea.flip .sh-words{order:0}}
+@media (max-width:720px){.sh-wrap{padding-left:24px;padding-right:24px}.sh-open{padding-top:36px;padding-bottom:52px}.sh-close .sh-wrap{padding-top:56px;padding-bottom:60px}.sh-wmk{width:320px;right:-70px;bottom:-60px}}

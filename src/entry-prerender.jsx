@@ -9,7 +9,7 @@ import { CERTS } from '@/lib/catalogue';
 
 export const ROUTES = [
   '/', '/consultancy', '/learn', '/grc', '/store', '/training', '/contact',
-  '/what-is-a-comptia-pbq', '/privacy-policy', '/terms-of-service', '/login', '/login/learn', '/login/grc',
+  '/what-is-a-comptia-pbq', '/shaping-2027', '/privacy-policy', '/terms-of-service', '/login', '/login/learn', '/login/grc',
   ...CERTS.map((c) => c.landingPage),
 ];
 

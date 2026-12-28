@@ -20,6 +20,7 @@ import ProvantTrainingPage from '@/provant/ProvantTrainingPage';
 import ProvantHomeV2Page from '@/provant/ProvantHomeV2Page';
 import ProvantContactPage from '@/provant/ProvantContactPage';
 import ProvantPbqPage from '@/provant/ProvantPbqPage';
+import ProvantShapingPage from '@/provant/ProvantShapingPage';
 import ProvantFooter from '@/provant/ProvantFooter';
 import { Band } from '@/provant/parts';
 import ProvantPrivacyPage from '@/provant/ProvantPrivacyPage';
@@ -133,6 +134,8 @@ function AppContent() {
             <Route path="/pbq-engine" element={<Navigate to="/learn" replace />} />
             <Route path="/fortifyone" element={<Navigate to="/grc" replace />} />
             <Route path="/store" element={<ProvantStorePage />} />
+            {/* Ideas being weighed for 2027; visitors say which they would use (28 Dec 2026, Gaz). */}
+            <Route path="/shaping-2027" element={<ProvantShapingPage />} />
             <Route path="/comptia-cysa-plus-labs" element={<ProvantCertPage key="cysa" certKey="cysa" />} />
             <Route path="/comptia-security-plus-labs" element={<ProvantCertPage key="secplus" certKey="secplus" />} />
             <Route path="/comptia-network-plus-labs" element={<ProvantCertPage key="netplus" certKey="netplus" />} />

@@ -28,5 +28,6 @@
 ## Company
 
 - [Contact](/contact): Enquiries about consultancy, training, Provant Learn or Provant GRC.
+- [Shaping 2027](/shaping-2027): Ideas Provant is weighing for 2027, each with a design mock-up. None is a promise or a date; visitors can say which they would use.
 - [Privacy policy](/privacy-policy): How personal data is collected, used and protected. UK GDPR.
 - [Terms of service](/terms-of-service): Terms for provant.co.uk and Provant Learn.

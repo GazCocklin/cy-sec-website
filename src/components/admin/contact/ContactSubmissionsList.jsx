@@ -1,6 +1,7 @@
 import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { MessageSquare } from 'lucide-react';
+import EmailStatus from './EmailStatus';
 
 const ContactSubmissionsList = ({ 
   submissions, 
@@ -60,6 +61,7 @@ const ContactSubmissionsList = ({
                     <p className={`text-xs mt-1 ${selectedSubmission?.id === submission.id ? 'text-blue-200' : 'text-gray-400'}`}>
                       {new Date(submission.created_at).toLocaleDateString()}
                     </p>
+                    <EmailStatus submission={submission} compact onDark={selectedSubmission?.id === submission.id} />
                   </div>
                 </div>
               </div>

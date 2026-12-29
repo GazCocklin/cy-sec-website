@@ -3,18 +3,157 @@
   "outputDirectory": "dist",
   "installCommand": "npm install --legacy-peer-deps",
   "framework": "vite",
+  "redirects": [
+    {
+      "source": "/fortify-one/login",
+      "destination": "/login",
+      "permanent": true
+    },
+    {
+      "source": "/fortify-one/signup",
+      "destination": "/login",
+      "permanent": true
+    },
+    {
+      "source": "/security-suite/login",
+      "destination": "/login",
+      "permanent": true
+    },
+    {
+      "source": "/security-suite/signup",
+      "destination": "/login",
+      "permanent": true
+    },
+    {
+      "source": "/vciso",
+      "destination": "/consultancy#vciso",
+      "permanent": true
+    },
+    {
+      "source": "/dora-compliance",
+      "destination": "/consultancy#dora",
+      "permanent": true
+    },
+    {
+      "source": "/nis2-compliance",
+      "destination": "/consultancy#nis2",
+      "permanent": true
+    },
+    {
+      "source": "/fortifylearn",
+      "destination": "/learn",
+      "permanent": true
+    },
+    {
+      "source": "/pbq-engine",
+      "destination": "/learn",
+      "permanent": true
+    },
+    {
+      "source": "/fortifyone",
+      "destination": "/grc",
+      "permanent": true
+    },
+    {
+      "source": "/pricing",
+      "destination": "/store",
+      "permanent": true
+    },
+    {
+      "source": "/coming-soon",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home-v2",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home-v1",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/training/:path+",
+      "destination": "/training",
+      "permanent": true
+    },
+    {
+      "source": "/fortify-one",
+      "destination": "/grc",
+      "permanent": true
+    },
+    {
+      "source": "/fortify-one/:path*",
+      "destination": "/grc",
+      "permanent": true
+    },
+    {
+      "source": "/security-suite",
+      "destination": "/grc",
+      "permanent": true
+    },
+    {
+      "source": "/security-suite/:path*",
+      "destination": "/grc",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/admin",
+      "destination": "/_shell.html"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "/_shell.html"
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-XSS-Protection", "value": "1; mode=block" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "staging.provant.co.uk"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
       ]
     }
   ]

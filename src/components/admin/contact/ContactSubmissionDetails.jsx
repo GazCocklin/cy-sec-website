@@ -7,6 +7,7 @@ import { useToast } from '@/components/ui/use-toast';
 import { supabase } from '@/lib/customSupabaseClient';
 import { Badge } from '@/components/ui/badge';
 import DeleteSubmissionDialog from './DeleteSubmissionDialog';
+import EmailStatus from './EmailStatus';
 
 const ContactSubmissionDetails = ({ 
   selectedSubmission, 
@@ -92,7 +93,13 @@ const ContactSubmissionDetails = ({
                   <div className="flex items-center"><User className="h-4 w-4 text-gray-400 mr-3" /><span>{selectedSubmission.name}</span></div>
                   {selectedSubmission.company && <div className="flex items-center"><Building className="h-4 w-4 text-gray-400 mr-3" /><span>{selectedSubmission.company}</span></div>}
                   <div className="flex items-center"><Calendar className="h-4 w-4 text-gray-400 mr-3" /><span>{new Date(selectedSubmission.created_at).toLocaleString()}</span></div>
+                  {/* The reference the enquirer was shown and sent: the short form of the enquiry's id. */}
+                  <div className="flex items-center"><span className="w-4 mr-3 text-center text-xs font-semibold text-gray-400">#</span><span className="font-mono text-sm">{`PV-${String(selectedSubmission.id).replace(/-/g, '').slice(0, 8).toUpperCase()}`}</span></div>
                 </CardContent>
+              </Card>
+              <Card>
+                <CardHeader><CardTitle className="text-lg">Emails</CardTitle></CardHeader>
+                <CardContent><EmailStatus submission={selectedSubmission} /></CardContent>
               </Card>
               <Card>
                 <CardHeader><CardTitle className="text-lg">Message</CardTitle></CardHeader>

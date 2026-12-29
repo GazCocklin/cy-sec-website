@@ -9,19 +9,10 @@ const AuthErrorInterceptor = ({ children }) => {
   const location = useLocation();
 
   const handleInvalidSession = useCallback(async () => {
-    if (location.pathname.startsWith('/fortify-one/login')) {
-      return;
-    }
-    
     await signOut({ scope: 'local' });
     
-    navigate('/fortify-one/login', {
-      state: {
-        from: location,
-        message: 'Your session has expired or is invalid. Please sign in again.',
-      },
-      replace: true,
-    });
+    // The old FortifyOne sign-in page is retired; an expired session just returns to the page signed out.
+    navigate(location.pathname + location.search, { replace: true });
   }, [signOut, navigate, location]);
 
   useEffect(() => {

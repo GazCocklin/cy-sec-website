@@ -17,8 +17,8 @@ const ProtectedRoute = ({ children, adminOnly = false }) => {
   const isAuthenticated = !!(user && session);
 
   if (!isAuthenticated) {
-    // Admin routes get their own login — never bounce to FortifyOne
-    const loginPath = adminOnly ? '/admin/login' : '/fortify-one/login';
+    // Admin routes get their own login. Nothing else is protected now the FortifyOne screens are retired.
+    const loginPath = adminOnly ? '/admin/login' : '/';
     return <Navigate to={loginPath} state={{ from: location }} replace />;
   }
 
@@ -27,7 +27,7 @@ const ProtectedRoute = ({ children, adminOnly = false }) => {
     const isAdmin = userEmail === 'gazc@cy-sec.co.uk' || userEmail === 'aimeec@cy-sec.co.uk';
 
     if (!isAdmin) {
-      return <Navigate to="/fortify-one/dashboard" replace />;
+      return <Navigate to="/" replace />;
     }
   }
 

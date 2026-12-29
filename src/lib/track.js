@@ -7,6 +7,7 @@
 // Never pass a name, email address or anything typed into a form.
 import { inject, track as vercelTrack } from '@vercel/analytics';
 import { lookup, basketTotal } from '@/lib/catalogue';
+import { withCampaign } from '@/lib/campaign';
 
 // LinkedIn counts a conversion by the ID of a conversion rule made in Campaign
 // Manager (Measure > Conversion tracking). null means that event is not sent.
@@ -27,7 +28,10 @@ export function startAnalytics() {
   // to the product, so count it wherever it sits on the site.
   document.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('a[href*="fortifylearn.co.uk"], a[href*="learn.provant.co.uk"]');
-    if (a) track('learn_click', { label: (a.textContent || '').trim().slice(0, 60), page: window.location.pathname });
+    if (!a) return;
+    // Hand the campaign tags on, so Learn can say which campaign a new account came from.
+    try { const tagged = withCampaign(a.href); if (tagged !== a.href) a.href = tagged; } catch { /* the link still works untagged */ }
+    track('learn_click', { label: (a.textContent || '').trim().slice(0, 60), page: window.location.pathname });
   }, { capture: true });
 }
 

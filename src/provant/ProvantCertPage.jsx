@@ -1,12 +1,13 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Seo, { ORG, SITE } from './Seo';
 import { Link } from 'react-router-dom';
 import { CERTS, CONTENT, SOON_NOTE, formatPrice, hasExamMode } from '@/lib/catalogue';
 import { LEARN_URL } from '@/lib/learnUrl';
+import { cameFromCampaign } from '@/lib/campaign';
 import { CERT_PAGES } from './certData';
 import ProvantFooter from './ProvantFooter';
 import useProvantPage from './useProvantPage';
-import { Band, Tick, ProvantBuy, DISPLAY, WRAP, H2, LINK, useSeen, useEase, useStepper } from './parts';
+import { Band, Tick, ProvantBuy, BTN_BRIGHT, DISPLAY, WRAP, H2, LINK, useSeen, useEase, useStepper } from './parts';
 import { ShotStage, useRevealAll } from './homeV2';
 import { ExamLogo } from './Logos';
 import './provant.css';
@@ -92,6 +93,12 @@ export default function ProvantCertPage({ certKey }) {
   const content = CONTENT[certKey] || {};
   const bundle = cert.prepBundle;
   const heroLabs = page.pack1Labs.filter((l) => !l.free).slice(0, 5);
+  // A visitor who arrived from an advert sees the free taster first, not the paid bundle
+  // (Gaz, Growth chat, 29-Dec-2026). Set after the page loads: the page is prerendered
+  // with no address to read, and the first paint must match it.
+  const freeLab = page.pack1Labs.find((l) => l.free && l.learnPath);
+  const [tasterFirst, setTasterFirst] = useState(false);
+  useEffect(() => { setTasterFirst(cameFromCampaign() && !!freeLab); }, [freeLab]);
 
   const cardRef = useRef(null);
   const statsRef = useRef(null);
@@ -131,8 +138,10 @@ export default function ProvantCertPage({ certKey }) {
             <h1 style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, lineHeight: 0.96, letterSpacing: '-0.04em', fontSize: 'clamp(44px, 5.6vw, 78px)' }}>{cert.short} labs for the questions you can&#39;t guess.</h1>
             <p style={{ margin: 0, fontSize: '20px', lineHeight: 1.45, color: '#D5DEEB', maxWidth: '540px' }}>{page.description}</p>
             <div style={{ display: 'flex', gap: '12px 28px', flexWrap: 'wrap', alignItems: 'center' }}>
-              <ProvantBuy productKey={bundle.key}>{`Add the prep bundle: ${formatPrice(bundle.price)}`}</ProvantBuy>
-              <a href="#labs" style={{ ...LINK, color: '#FFFFFF' }}>See the labs</a>
+              {tasterFirst
+                ? <a href={tasterUrl(freeLab)} style={BTN_BRIGHT} aria-label={`Start a free taster lab: ${freeLab.title}. Opens Provant Learn, where a free account starts it.`}>Start a free taster lab</a>
+                : <ProvantBuy productKey={bundle.key}>{`Add the prep bundle: ${formatPrice(bundle.price)}`}</ProvantBuy>}
+              <a href="#labs" style={{ ...LINK, color: '#FFFFFF' }}>{tasterFirst ? 'See the labs and prices' : 'See the labs'}</a>
             </div>
             {bundle.comingSoon && <div style={{ fontSize: '16px', color: '#B8C4D6', maxWidth: '520px' }}>{SOON}</div>}
           </div>

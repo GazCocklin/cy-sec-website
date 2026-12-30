@@ -403,13 +403,13 @@
 .v-ai .am .nd{opacity:0;transition:opacity .45s ease-out;transition-delay:calc(var(--i)*.11s)}
 .v-ai .xp.on-6 .am .u,.v-ai .xp.on-7 .am .d,.v-ai .xp.on-8 .am .a{opacity:1}
 .v-ai .am .d{transition-delay:calc(.35s + var(--i)*.11s)}.v-ai .am .a{transition-delay:calc(.35s + var(--i)*.11s)}
-.v-ai .am .ln{fill:none;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .55s ease-out calc(var(--i)*.1s),stroke .4s,stroke-width .4s}
+.v-ai .am .ln{fill:none;stroke:rgb(51,66,92);stroke-width:1.8;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .55s ease-out calc(var(--i)*.1s),stroke .4s,stroke-width .4s}
 .v-ai .xp.on-7 .am .l7,.v-ai .xp.on-8 .am .l8{stroke-dashoffset:0}
 .v-ai .am .hd2{opacity:0;transition:opacity .3s;transition-delay:calc(var(--i)*.1s + .45s)}
 .v-ai .xp.on-7 .am .h7,.v-ai .xp.on-8 .am .h8{opacity:1}
 .v-ai .am .box{transition:stroke .4s,stroke-width .4s}
 .v-ai .xp.on-9 .am .hi .box{stroke:rgb(8,145,178);stroke-width:3}
-.v-ai .xp.on-9 .am .fan{stroke-width:3}
+.v-ai .xp.on-9 .am .fan{stroke:rgb(8,145,178);stroke-width:3}
 .v-ai .am .chip,.v-ai .am .nt9{opacity:0;transition:opacity .35s .35s}
 .v-ai .xp.on-9 .am .chip,.v-ai .xp.on-9 .am .nt9{opacity:1}
 .v-ai .am .nt9{font-weight:700;fill:rgb(14,116,144)}
@@ -440,10 +440,10 @@
 .v-ai .gv-b span{font:800 13.5px/1 "Red Hat Display",system-ui,sans-serif}
 .v-ai .xp.on-17 .gvp .stamp{opacity:.9;transform:rotate(-14deg) scale(1);transition-delay:1.6s}
 .v-ai .gvp .stamp{right:14px;bottom:44px;background:rgba(255,255,255,.9)}
-.v-ai .am .mb{font:900 11px "Red Hat Display",system-ui,sans-serif;fill:#fff}
+.v-ai .am .amb{font:900 11px "Red Hat Display",system-ui,sans-serif;fill:#fff}
 .v-ai .am .bdg{opacity:0;transition:opacity .3s;transition-delay:calc(.9s + var(--i)*.1s)}
 .v-ai .xp.on-7 .am .bdg{opacity:1}
 .v-ai .amdots{position:absolute;inset:0;pointer-events:none}
-.v-ai .ad{position:absolute;left:0;top:0;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#4338CA;box-shadow:#fff 0 0 0 2px;opacity:0;offset-rotate:0deg;offset-distance:0%}
+.v-ai .ad{position:absolute;left:0;top:0;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:rgb(53,195,222);box-shadow:rgb(11,29,58) 0 0 0 2px;opacity:0;offset-rotate:0deg;offset-distance:0%}
 .v-ai .xp.on-9 .ad{animation:ai-run 1.2s cubic-bezier(.5,0,.3,1) calc(.5s + var(--i)*.14s) 2 both}
 @keyframes ai-run{0%{offset-distance:0%;opacity:0}12%{opacity:1}88%{opacity:1}100%{offset-distance:100%;opacity:0}}

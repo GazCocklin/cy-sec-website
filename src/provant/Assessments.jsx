@@ -83,6 +83,7 @@ export default function Assessments() {
           <article key={t.id} id={t.id} className="asx-card" aria-label={`${i + 1} of ${TYPES.length}: ${t.name}`}>
             <h3 style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 800, fontSize: '25px', lineHeight: 1.14, letterSpacing: '-0.02em' }}>{t.name}</h3>
             <p style={{ margin: '12px 0 18px', color: '#D5DEEB', fontSize: '17px' }}>{t.line}</p>
+            {t.id === 'ai' && <div style={{ margin: '-6px 0 16px' }}><Link to="/consultancy/ai" style={{ ...LINK, color: '#35C3DE' }}>All our AI governance work</Link></div>}
             <ul style={{ listStyle: 'none', margin: 0, padding: 0, borderBottom: '1px solid #2B3D5C', flex: '1 1 auto' }}>
               {t.gets.map((g) => <li key={g} style={{ display: 'flex', gap: '12px', alignItems: 'flex-start', borderTop: '1px solid #2B3D5C', padding: '11px 0', fontSize: '16px' }}><Tick h={13} color="#35C3DE" style={{ marginTop: '6px', flex: 'none' }} /><span>{g}</span></li>)}
             </ul>

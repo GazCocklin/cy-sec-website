@@ -4,7 +4,7 @@
 /* Hero map: a white plate with an offset plate behind it, as the homepage hero cards have. */
 .aim-plate{position:relative;max-width:520px;width:100%;justify-self:end;margin:0 16px 16px 0}
 .aim-plate::before{content:"";position:absolute;inset:16px -16px -16px 16px;background:#16305A}
-.aim{position:relative;display:block;width:100%;height:auto;background:#F1F5F9}
+.aim{position:relative;display:block;width:100%;height:auto;background:#E9EBEE}
 .aim text{font-family:'Red Hat Text',system-ui,sans-serif}
 .aim .mt{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:17px}
 .aim .ms{font-size:13px}
@@ -14,7 +14,7 @@
 @keyframes aimin{to{opacity:1}}
 @keyframes aimdraw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.aim.anim .mn,.aim.anim .lf{opacity:1;animation:none}.aim.anim .ln{stroke-dashoffset:0;animation:none}}
-.aim-note{position:relative;margin:0;padding:8px 14px 10px;background:#F1F5F9;color:#33425C;font-size:13px;border-top:1px solid #C5D0DE}
+.aim-note{position:relative;margin:0;padding:8px 14px 10px;background:#FFFFFF;color:#33425C;font-size:13px}
 /* Services: one ruled row each. */
 .ai-svc{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 40px;padding:24px 0;border-bottom:1px solid #C5D0DE}
 @media (min-width:860px){.ai-svc{grid-template-columns:minmax(0,1.1fr) minmax(0,1.8fr) minmax(0,1.2fr);align-items:baseline}}

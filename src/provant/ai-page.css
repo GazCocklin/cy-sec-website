@@ -18,5 +18,3 @@
 /* Services: one ruled row each. */
 .ai-svc{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 40px;padding:24px 0;border-bottom:1px solid #C5D0DE}
 @media (min-width:860px){.ai-svc{grid-template-columns:minmax(0,1.1fr) minmax(0,1.8fr) minmax(0,1.2fr);align-items:baseline}}
-.ai-run{display:grid;grid-template-columns:minmax(0,1fr);gap:0 48px}
-@media (min-width:860px){.ai-run{grid-template-columns:repeat(3,minmax(0,1fr))}}

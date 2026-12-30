@@ -2,20 +2,17 @@
 // control room's map style (boxes with an icon tile, lines that draw in, top to bottom).
 // Gaz asked for "a visual map like the agent screen" (Growth chat, 30 Dec 2026).
 // It plays once on load and rests in its finished state; with reduced motion nothing moves.
-// The three tool names and marks are invented, the same working names as the film's Map station.
 import React, { useEffect, useState } from 'react';
 import { prefersStill } from './useProvantPage';
 import { TICK } from './parts';
 
 // No stock line icons (Gaz, 30 Dec 2026): people and meetings are small crops of the site's own
-// photographs (public/provant/ai, cut from the explainer photos), tools are monograms in their own
-// colour, and the register carries the Provant tick. The plate itself is the white-desk photograph.
+// photographs (public/provant/ai, cut from the explainer photos), and the register carries the
+// Provant tick. The plate itself is the white-desk photograph.
 const PIC = '/provant/ai';
-const TOOLS = [
-  ['Ashcombe', 'Office copilot', '#4338CA', 20],
-  ['Brackenly', 'Website chat', '#D9480F', 196],
-  ['Pellow', 'Invoice reader', '#0B7A5C', 372],
-];
+// The middle row is what people actually ask, not a set of invented tools: the coloured tool marks
+// read as generic (Gaz, 30 Dec 2026), so the hero keeps to the Provant palette.
+const ASKS = [['Can I use this tool?', 20], ['What can it see?', 196], ['Who signed it off?', 372]];
 // [path, seconds before it draws]
 const LINES = [
   ['M280 84 V108 H104 V128', 0.5], ['M280 84 V128', 0.55], ['M280 84 V108 H456 V128', 0.6],
@@ -40,7 +37,7 @@ export default function AiHeroMap() {
   const [anim, setAnim] = useState(false);
   useEffect(() => { if (!prefersStill()) setAnim(true); }, []);
   return (
-    <div className="aim-plate" role="img" aria-label="How a governed organisation runs AI. Your teams ask for a tool or already use one. Every tool goes on one AI register with its owner and its risk: in this example 12 uses, 3 of them high risk and 1 waiting at intake. From the register, an approval gate decides go, limit or stop, and a quarterly review has owners confirm each use. Both feed the proof you can show your board. The example is illustrative.">
+    <div className="aim-plate" role="img" aria-label="How a governed organisation runs AI. Your teams ask three things: can I use this tool, what can it see, and who signed it off. Every tool goes on one AI register with its owner and its risk: in this example 12 uses, 3 of them high risk and 1 waiting at intake. From the register, an approval gate decides go, limit or stop, and a quarterly review has owners confirm each use. Both feed the proof you can show your board. The example is illustrative.">
       <svg aria-hidden="true" viewBox="0 0 560 600" className={`aim${anim ? ' anim' : ''}`}>
         <defs>
           <marker id="aimarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#0B1D3A" strokeWidth="1.8" /></marker>
@@ -57,13 +54,10 @@ export default function AiHeroMap() {
           );
         })}
         <Box x={145} y={20} w={270} t={0.1} you pic="teams" title="Your teams" sub="Ask for a tool, or use one" />
-        {TOOLS.map(([name, sub, col, x], i) => (
-          <g key={name} className="mn" style={d(0.85 + i * 0.1)}>
+        {ASKS.map(([q, x], i) => (
+          <g key={q} className="mn" style={d(0.85 + i * 0.1)}>
             <rect x={x} y={132} width="168" height="56" rx="6" fill="#FFFFFF" stroke="#0B1D3A" strokeWidth="1.5" />
-            <rect x={x + 10} y={142} width="36" height="36" rx="8" fill={col} />
-            <text x={x + 28} y={168} textAnchor="middle" fill="#FFFFFF" style={{ fontFamily: "'Red Hat Display', system-ui, sans-serif", fontWeight: 900, fontSize: '22px' }}>{name[0]}</text>
-            <text x={x + 56} y={156} className="mt" style={{ fontSize: '15px' }} fill="#0B1D3A">{name}</text>
-            <text x={x + 56} y={174} className="ms" style={{ fontSize: '12.5px' }} fill="#33425C">{sub}</text>
+            <text x={x + 84} y={166} textAnchor="middle" className="mt" style={{ fontSize: '15.5px' }} fill="#0B1D3A">{q}</text>
           </g>
         ))}
         <g className="mn" style={d(1.7)}>

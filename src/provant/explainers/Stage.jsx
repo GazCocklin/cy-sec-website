@@ -1,11 +1,11 @@
-// Plays one of the photographic explainers (markup.js, explainers.css).
+// Plays one of the photographic explainers (markup.js, explainers.css): home, consultancy or ai.
 // The stage is drawn at 1200 by 640 and scaled to its box. It starts the first time
 // it is 40% in view and plays once; "Play again" restarts it. With reduced motion, or
 // without JavaScript, the closing frame is shown and nothing moves.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { prefersStill } from '../useProvantPage';
-import { homeHtml, consultancyHtml } from './markup';
+import { homeHtml, consultancyHtml, aiHtml } from './markup';
 import './explainers.css';
 
 const SHOWS = {
@@ -16,6 +16,11 @@ const SHOWS = {
   consultancy: {
     cls: 'fx v-con v-conb', html: consultancyHtml, last: 14, docStart: 99,
     waits: [600, 600, 600, 600, 600, 2500, 1800, 1700, 1400, 1500, 2600, 1700, 2700, 2700, 3800],
+  },
+  // Four stations: the pan to the fourth is step 14 and the closing frame is step 18.
+  ai: {
+    cls: 'fx v-con v-conb v-ai', html: aiHtml, last: 18, docStart: 99,
+    waits: [600, 600, 600, 600, 600, 2500, 1800, 1700, 1400, 2600, 3200, 1700, 2700, 2700, 3600, 1600, 1300, 1300, 3800],
   },
 };
 

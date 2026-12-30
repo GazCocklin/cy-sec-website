@@ -12,6 +12,7 @@ import { triggerStripe } from '@/lib/checkout';
 import ProvantNotFoundPage from '@/provant/ProvantNotFoundPage';
 import ProvantLoginPage, { ProvantLearnSignIn, ProvantGrcSignIn } from '@/provant/ProvantLoginPage';
 import ProvantConsultancyPage from '@/provant/ProvantConsultancyPage';
+import ProvantAiPage from '@/provant/ProvantAiPage';
 import ProvantLearnPage from '@/provant/ProvantLearnPage';
 import ProvantGrcPage from '@/provant/ProvantGrcPage';
 import ProvantCertPage from '@/provant/ProvantCertPage';
@@ -124,6 +125,7 @@ function AppContent() {
             <Route path="/pricing" element={<Navigate to="/store" replace />} />
             <Route path="/contact" element={<ProvantContactPage />} />
             <Route path="/consultancy" element={<ProvantConsultancyPage />} />
+            <Route path="/consultancy/ai" element={<ProvantAiPage />} />
             <Route path="/learn" element={<ProvantLearnPage />} />
             <Route path="/grc" element={<ProvantGrcPage />} />
             {/* Old addresses of pages folded into the Provant rebuild */}

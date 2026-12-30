@@ -121,3 +121,93 @@ export function homeHtml() {
      ${[['CompTIA A+',2,26,34],['CompTIA Network+',6,30,42],['CompTIA Security+',14,34,54],['CompTIA Security+',30,34,70],['CompTIA CySA+',40,38,84],['ISACA CISM',52,38,95]].map((g,i)=>`<div class="gn-r"><span>${g[0]}</span><div class="tk2"><s class="${i%2?'t':''}" style="left:${g[1]}%;width:${g[2]}%;--i:${i}"></s><u style="left:${g[3]}%;--i:${i}"></u></div></div>`).join('')}</div>
      <div class="gk"><span><i></i>Course</span><span><u></u>Exam passed</span></div>${stamp}</div>`;
 }
+
+// The AI governance film (/consultancy/ai), on the same stage as the Consultancy one but with four
+// stations: Assess, Map, Implement, Govern. Built 30 Dec 2026 from the mock-up Gaz approved in the
+// Growth chat. Implement reuses the Consultancy proof sheets; Assess is an inventory wall, Map is drawn
+// in the control room's map style, Govern is a register filled quarter by quarter.
+// Every use, tool, owner and figure is made up for Tessel Group and marked "Illustrative". The five tool
+// names and marks in the Map station (Ashcombe, Brackenly, Thornwick, Pellow, Orrin) are invented working
+// names: each needs Gaz's trade mark check before the page is public, as the lab vendors did.
+export function aiHtml() {
+  const IMGS={b1:`${IMG}/b1.webp`,b3:`${IMG}/b3.webp`,room:`${IMG}/room.webp`};
+  const CTRL=[['Ownership',10,90,100],['Approval',6,86,100],['Data access',30,80,90],['Monitoring',14,60,80],['Staff guidance',20,76,90],['Supplier terms',24,56,80]];
+  let d='M-210,590 Q -60,556 90,590';for(let x=390;x<=4890;x+=300)d+=` T ${x},590`;
+  const sh=(t)=>`<div class="sht-h"><div><b>${t}</b><span>Tessel Group. Illustrative.</span></div></div>`;
+  const stamp=`<div class="stamp">${tickSvg('#0891B2')}Proved</div>`;
+  const legs=[['l1','5.9%','29.4%'],['l2','29.4%','52.9%'],['l4','52.9%','76.5%'],['l5','5.9%','94.1%']];
+
+  // ---- Assess: the inventory wall ----
+  const TEAMS=[['Sales',[['CRM email drafting',1],['Call notes summariser',0]]],['Support',[['Reply suggestions',1],['Website chat assistant',0]]],['Finance',[['Invoice reading workflow',0],['Forecast copilot',0]]],['Engineering',[['Code assistant',1],['Test generator',1],['Log triage agent',0]]],['People',[['Policy Q&amp;A bot',0],['CV screening',0]]],['Company-wide',[['Office suite copilot',1]]]];
+  let ti=0;
+  const wall=TEAMS.map(([t,us])=>`<div class="asp-r"><span>${t}</span><div>${us.map(([n,k])=>{const i=ti++;return `<i class="${k?'k':'n'} g${1+Math.floor(i/3)}" style="--i:${i%3}">${k?tickSvg('#35C3DE'):''}${n}</i>`;}).join('')}</div></div>`).join('');
+  const assess=`<div class="asp"><div class="asp-in"><div class="asp-top"><div class="asp-n"><b class="c0">0</b><b class="c1">3</b><b class="c2">6</b><b class="c3">9</b><b class="c4">12</b></div><div class="asp-t"><b>AI uses found</b><span>Every team asked. Every tool checked.</span><em>7 were on nobody's list</em></div></div>${wall}<div class="asp-k"><span><i class="k"></i>Already on a list</span><span><i class="n"></i>Found by the review</span><span>Tessel Group. Illustrative.</span></div></div></div>`;
+  // ---- Map: the control room's map, drawn for one firm. Tool names and marks are invented. ----
+  const TOOLS=[['Ashcombe Copilot','Office suite. All staff','#4338CA','M5 19L12 5l7 14M8 14h8',1],['Brackenly Chat','Website. Answers the public','#D9480F','M5 6h14v9H10l-5 4z',1],['Thornwick Screen','People. Sorts applications','#7E22CE','M6 7h12M6 12h8M6 17h4',1],['Pellow Reader','Finance. Reads invoices','#0B7A5C','M7 4h7l4 4v12H7zM10 12h5M10 16h5',0],['Orrin Code','Engineering. Suggests code','#B45309','M9 8l-4 4 4 4M15 8l4 4-4 4',0]];
+  const DATA=[['Mail and shared drives','Everything staff can open','M3 6h18v12H3zM3 7l9 6 9-6',[0]],['Customer records','Names, orders and contacts','M12 12a4 4 0 100-8 4 4 0 000 8zM4.5 21c0-4 3.5-6 7.5-6s7.5 2 7.5 6',[0,1]],['Staff records','Applications and HR files','M3 5h18v14H3zM7 10h4M7 14h6M16 9v6',[0,2]],['Finance ledger','Invoices and payments','M5 20V10M12 20V4M19 20v-7',[0,3]],['Source code','The repositories','M9 8l-4 4 4 4M15 8l4 4-4 4',[0,4]]];
+  const ACTS=[['Sends email','In a person\'s name','M4 12l16-7-6 16-3-7z',1],['Replies to customers','Live, on the public site','M5 6h14v9H10l-5 4z',1],['Ranks applicants','A decision about a person','M5 7h14M5 12h10M5 17h6',1],['Posts to the ledger','Creates payment entries','M12 5v14M5 12h14',0],['Proposes changes','A person merges them','M7 5v14M7 14c0-4 10-2 10-6M17 5v3',0]];
+  const ry=(i)=>150+i*76, yc=(i)=>ry(i)+31;
+  const box=(x,y)=>`<rect class="box" x="${x}" y="${y}" width="290" height="62" rx="6" fill="#FFFFFF" stroke="#0B1D3A" stroke-width="1.5"/>`;
+  const txt=(x,y,t,s)=>`<text class="mt" x="${x+62}" y="${y+27}">${t}</text><text class="ms" x="${x+62}" y="${y+46}">${s}</text>`;
+  const glyph=(x,y,dd,col)=>`<path d="${dd}" transform="translate(${x+19} ${y+19})" fill="none" stroke="${col}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const chip=(x,y,w,t,cls)=>`<g class="chip"><rect x="${x+290-12-w}" y="${y-11}" width="${w}" height="22" rx="4" fill="${cls}"/><text class="mp" x="${x+290-12-w/2}" y="${y+4}" text-anchor="middle">${t}</text></g>`;
+  const unode=(u,i)=>{const x=60,y=ry(i);return `<g class="nd u${u[4]?' hi':''}" style="--i:${i}">${box(x,y)}<rect x="${x+11}" y="${y+11}" width="40" height="40" rx="8" fill="${u[2]}"/>${glyph(x,y,u[3],'#FFFFFF')}${txt(x,y,u[0],u[1])}${u[4]?chip(x,y,46,'High','#0B1D3A'):''}</g>`;};
+  const dnode=(u,i)=>{const x=455,y=ry(i);return `<g class="nd d" style="--i:${i}">${box(x,y)}<rect x="${x+11}" y="${y+11}" width="40" height="40" rx="6" fill="#F1F5F9" stroke="#C5D0DE"/>${glyph(x,y,u[2],'#0B1D3A')}${txt(x,y,u[0],u[1])}${u[3].map((t,k)=>`<g class="bdg" style="--i:${i+k}"><rect x="${x+290-12-20-(u[3].length-1-k)*24}" y="${y+33}" width="20" height="20" rx="5" fill="${TOOLS[t][2]}" stroke="#FFFFFF" stroke-width="1.5"/><text class="mb" x="${x+290-12-10-(u[3].length-1-k)*24}" y="${y+47}" text-anchor="middle">${TOOLS[t][0][0]}</text></g>`).join('')}</g>`;};
+  const anode=(u,i)=>{const x=850,y=ry(i);return `<g class="nd a" style="--i:${i}">${box(x,y)}<rect x="${x+11}" y="${y+11}" width="40" height="40" rx="6" fill="#F1F5F9" stroke="#C5D0DE"/>${glyph(x,y,u[2],TOOLS[i][2])}${txt(x,y,u[0],u[1])}${u[3]?chip(x,y,92,'No approval','#0E7490'):''}</g>`;};
+  const line=(dd,cls,i,sx,sy,t)=>`<path class="ln ${cls}" style="--i:${i};stroke:${TOOLS[t][2]}" d="${dd}" pathLength="1"/><g class="hd2 h${cls.replace(/\D/g,'')}" style="--i:${i}"><path d="${dd}" fill="none" stroke="none" marker-end="url(#aarr${t})"/><circle cx="${sx}" cy="${sy}" r="4.5" fill="${TOOLS[t][2]}"/></g>`;
+  let lines='',dots='';
+  const fanP=(j)=>j===0?`M350 ${yc(0)} H453`:`M350 ${yc(0)} C 412 ${yc(0)} 392 ${yc(j)} 453 ${yc(j)}`;
+  for(let i=0;i<5;i++)lines+=line(`M350 ${yc(i)} H453`,'l7',i,350,yc(i),i);
+  for(let j=1;j<5;j++)lines+=line(fanP(j),'l7 fan',4+j,350,yc(0),0);
+  for(let i=0;i<5;i++)lines+=line(`M745 ${yc(i)} H848`,'l8',i,745,yc(i),i);
+  for(let j=0;j<5;j++)dots+=`<i class="ad" style="offset-path:path('${fanP(j)}');--i:${j}"></i>`;
+  const map=`<svg class="am" viewBox="0 0 1200 640" aria-hidden="true"><defs>${TOOLS.map((t,k)=>`<marker id="aarr${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="${t[2]}" stroke-width="1.8"/></marker>`).join('')}<pattern id="atf" width="34" height="34" patternUnits="userSpaceOnUse"><path d="${TICK}" transform="translate(11 22) scale(0.016)" fill="#E2E9F1"/></pattern></defs><rect x="0" y="0" width="1200" height="640" fill="url(#atf)"/>
+<text class="mh" x="60" y="134">AI in use</text><text class="mh" x="455" y="134">What it reads</text><text class="mh" x="850" y="134">What it can do</text>
+${lines}
+${TOOLS.map(unode).join('')}${DATA.map(dnode).join('')}${ACTS.map(anode).join('')}
+<text class="ms nt9" x="366" y="${yc(4)+52}">One tool reads all five.</text></svg>
+<div class="amdots">${dots}</div>
+<div class="amfig"><b>3</b><span>high risk</span></div>`;
+  // ---- Govern: the register, quarter by quarter ----
+  const tkd=tickSvg('#0891B2');
+  const REG=[['Office suite copilot','Operations director'],['Website chat assistant','Head of support'],['Invoice reading workflow','Finance director'],['Log triage agent','Chief technology officer'],['CRM email drafting','Sales director']];
+  const q=(n,i)=>`<u class="q${n}" style="--i:${i}">${tkd}</u>`;
+  const govern=`<div class="gvp"><div class="gvp-in">${sh('AI register')}
+<div class="gv-r gv-h"><span>Use</span><span>Owner</span><b>Q1</b><b>Q2</b><b>Q3</b><b>Q4<small>next</small></b></div>
+${REG.map((r,i)=>`<div class="gv-r"><span>${r[0]}</span><em>${r[1]}</em>${q(1,i)}${q(2,i)}${q(3,i)}<u></u></div>`).join('')}
+<div class="gv-r gv-stop"><span>CV screening</span><em>People lead</em><u><s>Stopped</s></u><u></u><u></u><u></u></div>
+<div class="gv-r gv-new"><span>Contract review assistant</span><em>Sales director</em><u></u><u><s class="nw">New</s></u>${q(3,6)}<u></u></div>
+<div class="gv-r gv-b"><span>Board report</span><em>Register attached</em><u class="q1"><i></i></u><u class="q2"><i></i></u><u class="q3"><i></i></u><u></u></div>
+${stamp}</div></div>`;
+  return `<div class="world">
+<div class="stn xst1"><div class="plate kp1"><img src="${IMGS.b1}" alt="" decoding="async"></div>
+<div class="b1t"><div class="kk">01 Assess</div><div class="shd">Find every use of AI, listed <em>or not.</em></div></div>
+${assess}</div>
+<div class="stn xst2">${map}
+<div class="b2t"><div class="kk">02 Map</div><div class="shd">What each one can <em>reach.</em></div></div></div>
+<div class="stn xst3"><div class="plate kp3"><img src="${IMGS.b3}" alt="" decoding="async">
+<div class="sht h1s" style="left:40px;--r:-2.6deg">${sh('Every use decided')}
+<div class="gx-top"><div class="mx">${[.06,.1,.16,.24,.05,.08,.13,.2,.04,.06,.1,.15,.03,.05,.07,.1].map(o=>`<i style="--o:${o}"></i>`).join('')}${[[97,12],[69,12],[69,38],[41,38],[41,64]].map((q,i)=>`<b style="left:${q[0]}px;top:${q[1]}px;--i:${i}">${i+1}</b>`).join('')}</div>
+<div class="gx-n"><b>12</b><span>uses, each with a decision</span><em>1 stopped</em></div></div>
+${['Office copilot: limited','CV screening: stopped','Website chat: approved','Forecast copilot: limited','Invoice reading: approved'].map((f,i)=>`<div class="fl1${i<2?' hot':''}" style="--i:${i}"><i>${i+1}</i>${f}</div>`).join('')}${stamp}</div>
+<div class="sht h2s" style="left:350px;--r:1.4deg">${sh('Controls put in')}
+<div class="gn"><div class="gn-h"><span></span><div><b>Month 1<small>Owners named</small></b><b>Month 2<small>Gates switched on</small></b><b>Month 3<small>Register live</small></b></div></div>
+${[['AI policy',2,26,''],['Owners named',8,24,'t'],['Intake form',30,26,''],['Approval gate',38,30,'t'],['Access cut back',52,26,''],['Staff briefed',68,24,'t']].map((g,i)=>`<div class="gn-r"><span>${g[0]}</span><div class="tk2"><s class="${g[3]}" style="left:${g[1]}%;width:${g[2]}%;--i:${i}"></s></div></div>`).join('')}
+<div class="gn-r"><span>Register live</span><div class="tk2"><u style="left:95%"></u></div></div></div>${stamp}</div>
+<div class="sht h3s" style="left:660px;--r:-1.6deg">${sh('AI register')}
+<div class="rg"><svg viewBox="0 0 70 70"><circle class="bg" cx="35" cy="35" r="29"/><circle class="fg" cx="35" cy="35" r="29" pathLength="1"/></svg><div><b>11 of 12 in use</b><span>Each has an owner and a review date.</span></div></div>
+<div class="db-h">Control: before and now</div>
+${CTRL.map((m,i)=>`<div class="db"><span>${m[0]}</span><div class="ln2"><s style="left:${m[1]}%;width:${m[2]-m[1]}%;--i:${i}"></s><u style="left:${m[3]}%"></u><i style="left:${m[1]}%"></i><b style="left:${m[2]}%;--i:${i}"></b></div></div>`).join('')}
+<div class="db-k"><span><i style="box-shadow:inset 0 0 0 2px #0B1D3A"></i>Before</span><span><i style="background:#0B1D3A"></i>Now</span><span><i style="width:2px;border-radius:0;background:#8FA1BD"></i>Target</span></div>${stamp}</div></div>
+<div class="b3t"><div class="kk">03 Implement</div><div class="shd">An owner, a decision <em>and a gate.</em></div></div></div>
+<div class="stn xst4"><div class="plate kp4"><img src="${IMGS.room}" alt="" decoding="async"></div>
+<div class="b1t"><div class="kk">04 Govern</div><div class="shd">It stays under <em>control.</em></div></div>
+${govern}</div>
+<svg class="road" viewBox="0 0 4800 640" fill="none"><path d="${d}" stroke="#35C3DE" stroke-width="3" stroke-linecap="round"/></svg>
+${legs.map(L=>[0,1,2].map(i=>`<i class="rk ${L[0]}" style="offset-path:path('${d}');--a:${L[1]};--b:${L[2]};--i:${i}"></i>`).join('')).join('')}
+<div class="rn rn1" style="left:90px"><i>1</i><span>Assess</span></div><div class="rn rn2" style="left:1290px"><i>2</i><span>Map</span></div><div class="rn rn3" style="left:2490px"><i>3</i><span>Implement</span></div><div class="rn rn4" style="left:3690px"><i>4</i><span>Govern</span></div>
+<div class="arpf">${tickSvg('#0B1D3A')}Proof you can show</div>
+</div>
+<div class="afh">AI at work. <em>Proof it is under control.</em></div>
+<div class="afl"><div style="--i:0"><b><i>1</i>Assess</b><span>Find every use of AI, listed or not.</span></div><div style="--i:1"><b><i>2</i>Map</b><span>What each one can read and do, rated.</span></div><div style="--i:2"><b><i>3</i>Implement</b><span>An owner, a decision and a gate for each.</span></div><div style="--i:3"><b><i>4</i>Govern</b><span>A register kept current. New uses through intake.</span></div></div>`;
+}

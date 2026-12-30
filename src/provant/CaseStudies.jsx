@@ -322,7 +322,7 @@ const CASES = [
     tags: ['Virtual CISO', 'ISO 27001', 'Life sciences'],
   },
   {
-    sector: 'Software engineering', Visual: GovVisual, photo: 'ai-governance',
+    sector: 'Software engineering', ai: true, Visual: GovVisual, photo: 'ai-governance',
     title: 'Governing how AI is adopted in a software organisation',
     problem: 'A software organisation had teams wanting to use AI and no single route for deciding what could go ahead, on what terms, and who was accountable.',
     done: 'An AI governance framework led by one of our consultants: a governance pack, an intake and triage form for each proposed use of AI, and a responsibility matrix setting out who decides, who is consulted and who is told. Briefings took it to senior leadership.',
@@ -364,14 +364,14 @@ const CASES = [
     tags: ['Threat modelling', 'MITRE ATT&CK', 'CIS', 'ATLAS'],
   },
   {
-    sector: 'Software engineering', Visual: AiRiskVisual, photo: 'ai-risk',
+    sector: 'Software engineering', ai: true, Visual: AiRiskVisual, photo: 'ai-risk',
     title: 'Security risk assessment of an AI document-processing workflow',
     problem: 'A team had built a low-code workflow that used an AI model to read incoming invoices. It needed a security view before the workflow could run on an internal network.',
     done: 'A NIST-aligned security risk assessment led by one of our consultants. It drew the system boundary, followed the data into the AI model and out again, and recorded each risk with its treatment in a tracker the team could work from.',
     tags: ['AI risk assessment', 'NIST', 'Low-code'],
   },
   {
-    sector: 'Security operations', Visual: SocVisual, photo: 'ai-soc',
+    sector: 'Security operations', ai: true, Visual: SocVisual, photo: 'ai-soc',
     title: 'An AI-assisted out-of-hours SOC, with assurance built in',
     problem: 'An organisation wanted AI to cover security monitoring outside working hours, and needed to be able to show that it was doing the job properly.',
     done: 'A NIST-aligned architecture for an AI out-of-hours security operations capability, designed by one of our consultants, with a continuous assurance harness that keeps testing how the AI behaves. A specification and a short summary took it to executives for endorsement.',
@@ -384,7 +384,9 @@ const LABEL = { fontSize: '13px', fontWeight: 700, color: '#0E7490', paddingBott
 // One row the reader moves: swipe, arrow buttons or keyboard. It never moves on its
 // own (each card takes time to read). Every card is in the page from the start, so
 // nothing depends on the row being moved for the text to exist.
-export default function CaseStudies() {
+// only="ai" shows just the three AI entries (the AI governance page); heading and intro replace the defaults there.
+export default function CaseStudies({ only, heading = 'Consultant case studies.', intro = 'Work our consultants have led for other organisations. Names and identifying detail are withheld. The photographs are stock images and the diagrams are illustrative.' }) {
+  const LIST = only === 'ai' ? CASES.filter((c) => c.ai) : CASES;
   const row = useRow('.case');
 
   // A card's photo settles and its diagram draws when the card comes on screen.
@@ -407,16 +409,16 @@ export default function CaseStudies() {
     <section id="case-studies" className="pb pb-tf" style={{ background: '#F1F5F9' }}>
       <div style={{ ...WRAP, paddingTop: '68px', paddingBottom: '28px' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px 64px', alignItems: 'flex-end', justifyContent: 'space-between' }}>
-          <h2 style={{ ...H2, fontSize: 'clamp(40px, 5.6vw, 76px)', flex: '1 1 420px', minWidth: 0 }}>Consultant case studies.</h2>
+          <h2 style={{ ...H2, fontSize: 'clamp(40px, 5.6vw, 76px)', flex: '1 1 420px', minWidth: 0 }}>{heading}</h2>
           <div style={{ flex: '1 1 320px', minWidth: 0, maxWidth: '460px' }}>
-            <p style={{ margin: 0, color: '#33425C' }}>Work our consultants have led for other organisations. Names and identifying detail are withheld. The photographs are stock images and the diagrams are illustrative.</p>
-            <RowControls row={row} total={CASES.length} noun="case study" />
+            <p style={{ margin: 0, color: '#33425C' }}>{intro}</p>
+            <RowControls row={row} total={LIST.length} noun="case study" />
           </div>
         </div>
       </div>
       <div ref={row.ref} className="crow" tabIndex={0} role="region" aria-label="Case studies. Use the arrow keys to move along the row.">
-        {CASES.map((c, i) => (
-          <article key={c.title} className="case" aria-label={`${i + 1} of ${CASES.length}: ${c.title}`}>
+        {LIST.map((c, i) => (
+          <article key={c.title} className="case" aria-label={`${i + 1} of ${LIST.length}: ${c.title}`}>
             {c.photo && <div className="case-photo"><img src={`/provant/cases/${c.photo}.jpg`} alt="" width="1280" height="480" loading="lazy" decoding="async" /></div>}
             <div className={c.photo ? 'case-vis' : 'case-vis case-vis-fill'}><c.Visual /></div>
             <div className="case-body">

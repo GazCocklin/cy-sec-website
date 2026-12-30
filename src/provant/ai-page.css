@@ -1,0 +1,22 @@
+/* The AI governance page (/consultancy/ai). The film's rules are in explainers/explainers.css. */
+.ai-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:44px;align-items:center}
+@media (min-width:1000px){.ai-hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px}}
+/* Hero map: a white plate with an offset plate behind it, as the homepage hero cards have. */
+.aim-plate{position:relative;max-width:520px;width:100%;justify-self:end;margin:0 16px 16px 0}
+.aim-plate::before{content:"";position:absolute;inset:16px -16px -16px 16px;background:#16305A}
+.aim{position:relative;display:block;width:100%;height:auto;background:#F1F5F9}
+.aim text{font-family:'Red Hat Text',system-ui,sans-serif}
+.aim .mt{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:17px}
+.aim .ms{font-size:13px}
+.aim .mp{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:13px}
+.aim.anim .mn,.aim.anim .lf{opacity:0;animation:aimin .4s ease-out forwards}
+.aim.anim .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:aimdraw .5s ease-out forwards}
+@keyframes aimin{to{opacity:1}}
+@keyframes aimdraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.aim.anim .mn,.aim.anim .lf{opacity:1;animation:none}.aim.anim .ln{stroke-dashoffset:0;animation:none}}
+.aim-note{position:relative;margin:0;padding:8px 14px 10px;background:#F1F5F9;color:#33425C;font-size:13px;border-top:1px solid #C5D0DE}
+/* Services: one ruled row each. */
+.ai-svc{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 40px;padding:24px 0;border-bottom:1px solid #C5D0DE}
+@media (min-width:860px){.ai-svc{grid-template-columns:minmax(0,1.1fr) minmax(0,1.8fr) minmax(0,1.2fr);align-items:baseline}}
+.ai-run{display:grid;grid-template-columns:minmax(0,1fr);gap:0 48px}
+@media (min-width:860px){.ai-run{grid-template-columns:repeat(3,minmax(0,1fr))}}

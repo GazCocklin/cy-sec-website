@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Seo, { ORG, SITE } from './Seo';
 import { Link } from 'react-router-dom';
-import { CERTS, CONTENT, SOON_NOTE, formatPrice, hasExamMode } from '@/lib/catalogue';
+import { CERTS, CONTENT, EXAM_FORMAT, SOON_NOTE, formatPrice, hasExamMode } from '@/lib/catalogue';
 import { LEARN_URL } from '@/lib/learnUrl';
 import { cameFromCampaign } from '@/lib/campaign';
 import { CERT_PAGES } from './certData';
 import ProvantFooter from './ProvantFooter';
+import MockExamBlock from './MockExamBlock';
 import useProvantPage from './useProvantPage';
 import { Band, Tick, ProvantBuy, BTN_BRIGHT, DISPLAY, WRAP, H2, LINK, useSeen, useEase, useStepper } from './parts';
 import { ShotStage, useRevealAll } from './homeV2';
@@ -113,6 +114,9 @@ export default function ProvantCertPage({ certKey }) {
     [content.pbqExam, 'exam-mode PBQs', 'Exam PBQs in authoring'],
   ];
   const others = [cert.complete, cert.exam].filter(Boolean);
+  // The mock exam block (Gaz, Growth chat, 30-Dec-2026). Shown only for a cert whose
+  // sitting is listed in EXAM_FORMAT and whose Exam Mode can run.
+  const mock = hasExamMode(certKey) && cert.exam ? EXAM_FORMAT[certKey] : null;
 
   return (
     <div className="pv" style={{ background: '#F1F5F9', color: '#0B1D3A', fontFamily: "'Red Hat Text', system-ui, sans-serif", fontSize: '18px', lineHeight: 1.5 }}>
@@ -192,6 +196,8 @@ export default function ProvantCertPage({ certKey }) {
           </div>
         </div>
       </section>
+
+      {mock && <MockExamBlock cert={cert} content={content} mock={mock} />}
 
       <section id="bundle" style={{ background: '#0B1D3A', color: '#FFFFFF', position: 'relative', overflow: 'hidden' }}>
         <Tick h={400} color="#16305A" style={{ position: 'absolute', right: '-50px', bottom: '-70px' }} />

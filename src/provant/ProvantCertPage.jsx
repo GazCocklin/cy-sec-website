@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Seo, { ORG, SITE } from './Seo';
 import { Link } from 'react-router-dom';
-import { CERTS, CONTENT, SOON_NOTE, formatPrice, hasExamMode } from '@/lib/catalogue';
+import { CERTS, CONTENT, EXAM_FORMAT, SOON_NOTE, formatPrice, hasExamMode } from '@/lib/catalogue';
 import { LEARN_URL } from '@/lib/learnUrl';
 import { cameFromCampaign } from '@/lib/campaign';
 import { CERT_PAGES } from './certData';
@@ -113,6 +113,14 @@ export default function ProvantCertPage({ certKey }) {
     [content.pbqExam, 'exam-mode PBQs', 'Exam PBQs in authoring'],
   ];
   const others = [cert.complete, cert.exam].filter(Boolean);
+  // The mock exam block (Gaz, Growth chat, 30-Dec-2026). Shown only for a cert whose
+  // sitting is listed in EXAM_FORMAT and whose Exam Mode can run.
+  const mock = hasExamMode(certKey) && cert.exam ? EXAM_FORMAT[certKey] : null;
+  const mockFigures = mock ? [
+    [mock.labs + mock.mcqs, 'questions'],
+    [mock.minutes, 'minutes, on one clock'],
+    [mock.pass, 'to pass, out of 900'],
+  ] : [];
 
   return (
     <div className="pv" style={{ background: '#F1F5F9', color: '#0B1D3A', fontFamily: "'Red Hat Text', system-ui, sans-serif", fontSize: '18px', lineHeight: 1.5 }}>
@@ -192,6 +200,28 @@ export default function ProvantCertPage({ certKey }) {
           </div>
         </div>
       </section>
+
+      {mock && (
+        <section id="mock-exam" style={{ background: '#FFFFFF' }}>
+          <div style={{ ...WRAP, display: 'flex', flexWrap: 'wrap', gap: '48px 72px', alignItems: 'flex-start', paddingTop: '88px', paddingBottom: '88px' }}>
+            <div style={{ flex: '1 1 480px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '22px', alignItems: 'flex-start' }}>
+              <h2 style={{ ...H2, fontSize: 'clamp(38px, 4.6vw, 62px)', maxWidth: '620px' }}>A full mock exam, in the exam&#39;s own format.</h2>
+              <p style={{ margin: 0, color: '#33425C', maxWidth: '600px' }}>On one clock: {mock.labs} labs, then {mock.mcqs} multiple-choice questions. No hints. Questions are drawn in the exam&#39;s published domain proportions, and every mock pulls a different set from {num(content.mcqExam)} exam-only questions and {num(content.pbqExam)} exam-only labs.</p>
+              <p style={{ margin: 0, color: '#33425C', maxWidth: '600px' }}>You finish with a score out of 900, a breakdown by domain, and a lab or drill for each of your three weakest.</p>
+              <ProvantBuy productKey={cert.exam.key} tone="dark">{`Add the Exam Engine: ${formatPrice(cert.exam.price)}`}</ProvantBuy>
+              <p style={{ margin: 0, fontSize: '15px', color: '#33425C', maxWidth: '600px' }}>The format follows what CompTIA publishes for {cert.code}. The score is our estimate, to within about 50 points, because CompTIA does not publish how it scores. Provant Learn mock exams are independently written and are not official CompTIA exam content.</p>
+            </div>
+            <div style={{ flex: '1 1 300px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '28px' }}>
+              {mockFigures.map(([value, label]) => (
+                <div key={label} style={{ borderTop: '3px solid #0891B2', paddingTop: '16px', display: 'flex', alignItems: 'baseline', gap: '8px 18px', flexWrap: 'wrap' }}>
+                  <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 'clamp(52px, 6vw, 84px)', lineHeight: 0.95, letterSpacing: '-0.04em', fontVariantNumeric: 'tabular-nums' }}>{num(value)}</div>
+                  <div style={{ color: '#33425C', fontSize: '18px' }}>{label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section id="bundle" style={{ background: '#0B1D3A', color: '#FFFFFF', position: 'relative', overflow: 'hidden' }}>
         <Tick h={400} color="#16305A" style={{ position: 'absolute', right: '-50px', bottom: '-70px' }} />

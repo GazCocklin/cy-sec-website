@@ -40,6 +40,19 @@ export const CONTENT = {
 
 const num = v => Number(v).toLocaleString('en-GB');
 
+// What one mock exam sitting is, per cert: labs first, then multiple-choice questions,
+// on one clock, with the pass mark on the 100 to 900 scale. The cert pages state these
+// figures in public, so a cert is listed here only once (a) the figures match the live
+// mcq_banks row (exam_pbq_count, exam_question_count, exam_time_minutes,
+// exam_pass_threshold) and (b) they match the format CompTIA publishes for that exam.
+// Network+ and Security+ checked on both counts 30-Dec-2026 (Gaz, Growth chat). CySA+ and
+// the A+ Cores are left out until someone has checked them the same way: a cert that is
+// not listed shows no mock exam block.
+export const EXAM_FORMAT = {
+  netplus: { labs: 5, mcqs: 85, minutes: 90, pass: 720 },
+  secplus: { labs: 5, mcqs: 85, minutes: 90, pass: 750 },
+};
+
 // True only when a cert has enough of an exam pool to run Exam Mode at all.
 export function hasExamMode(certKey) {
   const c = CONTENT[certKey];

@@ -977,3 +977,45 @@
 .sh-wmk{position:absolute;right:-60px;bottom:-80px;width:520px;height:auto}
 @media (max-width:900px){.sh-two{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:48px;padding-bottom:56px}.sh-idea.flip .sh-words{order:0}}
 @media (max-width:720px){.sh-wrap{padding-left:24px;padding-right:24px}.sh-open{padding-top:36px;padding-bottom:52px}.sh-close .sh-wrap{padding-top:56px;padding-bottom:60px}.sh-wmk{width:320px;right:-70px;bottom:-60px}}
+
+/* Mock exam block on the cert pages (MockExamBlock.jsx) */
+.mx-lab{font-size:14px;font-weight:700;color:#B8C4D6;white-space:nowrap}
+.mx-lab b{color:#FFFFFF;font-weight:700}
+.mx-bar{margin-top:52px;background:#0B1D3A;color:#FFFFFF;border-radius:10px;padding:26px 32px 30px;display:flex;flex-wrap:wrap;gap:26px 44px;align-items:flex-end;box-shadow:0 30px 60px -30px rgba(11,29,58,.55)}
+.mx-time{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:900;font-size:clamp(46px,5.4vw,72px);line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums;padding-top:8px;white-space:nowrap}
+.mx-time span{font-size:20px;font-weight:700;letter-spacing:0;color:#B8C4D6;padding-left:10px}
+.mx-track{flex:1 1 380px;min-width:0;display:flex;gap:14px;padding-bottom:6px}
+.mx-seg{display:flex;flex-direction:column;gap:10px;min-width:0}
+.mx-seg-labs{flex:0 0 30%}.mx-seg-qs{flex:1 1 0}
+.mx-cells{display:flex;gap:4px;height:46px}
+.mx-cells i{flex:1 1 0;background:#35C3DE;border-radius:2px;transform:scaleY(.12);transform-origin:bottom;opacity:.35;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.mx-cells i.on{transform:none;opacity:1}
+.mx-ticks{gap:2px}.mx-ticks i{background:#8FA1BD;border-radius:1px}
+.mx-grid{display:flex;flex-wrap:wrap;gap:44px 48px;align-items:flex-start;padding-top:52px}
+.mx-col{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.mx-col:first-child{flex:1.35 1 460px}
+.mx-step{display:flex;gap:16px;align-items:flex-start}
+.mx-col .mx-step ~ .mx-step{padding-top:26px}
+.mx-n{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:900;font-size:44px;line-height:.9;letter-spacing:-.04em;color:#0891B2;flex:0 0 30px}
+.mx-h3{margin:0;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:900;font-size:26px;letter-spacing:-.02em;line-height:1.1}
+.mx-p{margin:0;padding-top:6px;color:#33425C;font-size:17px}
+.mx-shot{border:1px solid #C5D0DE;border-radius:10px;overflow:hidden;background:#FFFFFF}
+.mx-shot img{display:block;width:100%;height:auto}
+.mx-note{margin:0;font-size:15px;color:#33425C}
+.mx-dombar{display:flex;gap:3px}
+.mx-dombar span{background:#0891B2;color:#FFFFFF;font-weight:700;font-size:14px;padding:7px 0 7px 8px;min-width:0;white-space:nowrap;overflow:hidden}
+.mx-domlist{list-style:decimal inside;margin:0;padding:10px 0 0;display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;color:#33425C}
+.mx-three{padding-top:52px;display:flex;flex-direction:column;gap:18px}
+.mx-score{background:#0B1D3A;color:#FFFFFF;border-radius:10px;padding:30px 36px;display:flex;flex-wrap:wrap;gap:28px 72px;align-items:flex-end;box-shadow:0 30px 60px -30px rgba(11,29,58,.55)}
+.mx-score > div{flex:1 1 320px;min-width:0}
+.mx-big{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:900;font-size:clamp(64px,7vw,92px);line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums;padding-top:6px}
+.mx-big span{font-size:20px;font-weight:700;letter-spacing:0;color:#B8C4D6;padding-left:12px}
+.mx-scale{position:relative;height:10px;background:#1E3760;margin:40px 0 8px}
+.mx-scale i{display:block;height:100%;background:#35C3DE;transition:width 1.4s cubic-bezier(.2,.8,.2,1) .2s}
+.mx-scale b{position:absolute;top:-8px;bottom:-8px;width:2px;background:#FFFFFF}
+.mx-scale em{position:absolute;right:0;bottom:100%;padding-bottom:4px;font-style:normal;font-size:13px;font-weight:700;white-space:nowrap}
+.mx-short{font-weight:700;padding-bottom:6px}
+.mx-weak{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #24406E;font-size:16px}
+.mx-weak span:last-child{margin-left:auto;color:#B8C4D6;font-variant-numeric:tabular-nums}
+@media (max-width:620px){.mx-bar{padding:22px 20px 24px}.mx-score{padding:24px 20px}.mx-track{flex-basis:100%;order:3}.mx-seg-labs{flex-basis:34%}.mx-cells{height:38px}.mx-ticks{gap:1px}.mx-domlist{display:block}}
+@media (prefers-reduced-motion:reduce){.mx-cells i,.mx-scale i{transition:none}}

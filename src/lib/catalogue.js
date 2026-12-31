@@ -48,9 +48,30 @@ const num = v => Number(v).toLocaleString('en-GB');
 // Network+ and Security+ checked on both counts 30-Dec-2026 (Gaz, Growth chat). CySA+ and
 // the A+ Cores are left out until someone has checked them the same way: a cert that is
 // not listed shows no mock exam block.
+// `domains` are the published exam objectives and their weights, the same weights the
+// exam-start function uses to draw questions (DOMAIN_WEIGHTS). `sample` and each domain's
+// `got` are invented figures for the sample score card on the cert page, nothing more.
 export const EXAM_FORMAT = {
-  netplus: { labs: 5, mcqs: 85, minutes: 90, pass: 720 },
-  secplus: { labs: 5, mcqs: 85, minutes: 90, pass: 750 },
+  netplus: {
+    labs: 5, mcqs: 85, minutes: 90, pass: 720, sample: 689,
+    domains: [
+      { name: 'Networking Concepts', share: 23, got: 81 },
+      { name: 'Network Implementation', share: 20, got: 62 },
+      { name: 'Network Operations', share: 19, got: 52 },
+      { name: 'Network Security', share: 14, got: 57 },
+      { name: 'Network Troubleshooting', share: 24, got: 78 },
+    ],
+  },
+  secplus: {
+    labs: 5, mcqs: 85, minutes: 90, pass: 750, sample: 712,
+    domains: [
+      { name: 'General Security Concepts', share: 12, got: 84 },
+      { name: 'Threats, Vulnerabilities and Mitigations', share: 22, got: 58 },
+      { name: 'Security Architecture', share: 18, got: 61 },
+      { name: 'Security Operations', share: 28, got: 77 },
+      { name: 'Security Program Management and Oversight', share: 20, got: 54 },
+    ],
+  },
 };
 
 // True only when a cert has enough of an exam pool to run Exam Mode at all.

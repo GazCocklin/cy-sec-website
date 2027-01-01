@@ -109,9 +109,9 @@ export function ExperienceStrip() {
   return (
     <section className="st3" id="experience"><div className="st3-wrap" style={{ ...WRAP, maxWidth: '1280px' }}>
       <h2>The expertise behind Provant.</h2>
-      <div><b>18 years</b><p>in security, across defence and commercial consulting.</p></div>
-      <div><b>Six senior certifications</b><p>CISSP-ISSAP, CISM, CRISC, CGEIT, CCSP and AAISM.</p></div>
-      <div><b>Accredited trainer</b><p>APMG-accredited for CISM and CRISC, and a BCS end-point assessor.</p></div>
+      <div><b>20+ years</b><p>in security, across finance, critical infrastructure and the public sector.</p></div>
+      <div><b>Architecture to AI governance</b><p>Certified at each level: CISSP-ISSAP, CISM, CRISC, CGEIT, CCSP and AAISM.</p></div>
+      <div><b>Accredited trainers</b><p>APMG-accredited for CISM and CRISC, BCS end-point assessors, and writers of exam content for CompTIA PenTest+ and CySA+.</p></div>
     </div></section>
   );
 }

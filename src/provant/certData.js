@@ -16,7 +16,7 @@ const searchLine = (lead) => `${lead} Independent practice, not official CompTIA
 // words. Figures and prices come from the catalogue. A practice exam is described in
 // numbers only where the cert's sitting is listed in EXAM_FORMAT, the same test the mock
 // exam block uses; elsewhere the answer says only what the Exam Engine holds today.
-// free: the wording for the free taster labs, or leave out where a cert has none.
+// free: the free taster labs in a few words each (one or two), or leave out where a cert has none.
 function practiceFaqs({ key, short, code, free }) {
   const mock = hasExamMode(key) ? EXAM_FORMAT[key] : null;
   const pool = CONTENT[key];
@@ -39,10 +39,11 @@ function practiceFaqs({ key, short, code, free }) {
     q: `How do I practise ${short} performance-based questions (PBQs)?`,
     a: `By doing them. Each lab on this page is PBQ practice: a simulated system with a brief, a fault to find and a scoring checklist, mapped to ${code} objectives. There are ${pool.sellableLabs} labs across two packs${mock ? `, and every practice exam in the Exam Engine opens with ${mock.labs} more` : ''}. For what a PBQ is and how it is scored, see our explainer: What is a CompTIA PBQ? at /what-is-a-comptia-pbq.`,
   });
-  if (free) {
+  if (free && free.length) {
+    const one = free.length === 1;
     out.push({
       q: `Can I try ${short} practice labs for free?`,
-      a: `Yes. Two taster labs are free: ${free}. Open either from the lab list on this page and create a free Provant Learn account to start it. No card is needed.`,
+      a: `Yes. ${one ? 'One taster lab is' : 'Two taster labs are'} free: ${free.join(' and ')}. Open ${one ? 'it' : 'either'} from the lab list on this page and create a free Provant Learn account to start it. No card is needed.`,
     });
   }
   return out;
@@ -145,7 +146,7 @@ const netplus = (() => {
     { num: 5, title: 'SNMP multi-site bandwidth and interface fault triage',      diff: 'Expert',       time: 20, obj: '2.1 / 3.2 / 5.4 / 5.5', tool: 'NETPULSE NMS' },
   ];
   const FAQ = [
-    ...practiceFaqs({ key: 'netplus', short: 'Network+', code: 'N10-009', free: 'a switch port fault and a workstation connectivity triage' }),
+    ...practiceFaqs({ key: 'netplus', short: 'Network+', code: 'N10-009', free: ['a switch port fault', 'a workstation connectivity triage'] }),
     {
       q: 'How realistic is the Cisco IOS environment in the labs?',
       a: "A representative Cisco IOS environment — not a click-through simulator, but also not Cisco's actual licensed IOS firmware. The Foundation Labs put you in an IOS-style CLI where you type show running-config, show vlan brief, show interfaces trunk and other diagnostic commands, get realistic output, and make configuration changes that affect the lab state. The available commands panel guides what's possible in each scenario, but you type every command yourself.",
@@ -191,6 +192,7 @@ const netplus = (() => {
 
 const cysa = (() => {
   const PACK1_LABS = [
+    { num: 'F', title: 'Account takeover: impossible travel sign-in triage', diff: 'Easy', obj: '1.0', tool: 'Identity console', free: true, learnPath: '/pbq-lab/comptia-cysa-plus/lab/91add5f5-7df8-47c7-836b-834885cc7978' },
     { num: 1, title: 'Suspicious process and outbound connection investigation', diff: 'Easy',         time: 10, obj: '1.2 / 1.3',             tool: 'Linux CLI' },
     { num: 2, title: 'Web application brute force investigation',                diff: 'Easy',         time: 10, obj: '1.2 / 1.3',             tool: 'Linux CLI' },
     { num: 3, title: 'SSH brute force investigation and containment',            diff: 'Intermediate', time: 20, obj: '1.2 / 1.3 / 3.2',       tool: 'CLI + SIEM' },
@@ -205,7 +207,7 @@ const cysa = (() => {
     { num: 5, title: 'Credential harvesting and ransomware staging — multi-server eradication',       diff: 'Expert',       time: 25, obj: '1.2 / 1.4 / 2.2 / 3.3', tool: 'Linux CLI' },
   ];
   const FAQ = [
-    ...practiceFaqs({ key: 'cysa', short: 'CySA+', code: 'CS0-004' }),
+    ...practiceFaqs({ key: 'cysa', short: 'CySA+', code: 'CS0-004', free: ['an account takeover sign-in triage'] }),
     {
       q: 'How realistic is the CLI environment in the CySA+ labs?',
       a: "A representative Linux environment — not a click-through simulator, but also not a containerised Linux VM. The Foundation Labs put you in a Linux-style CLI where you type ps, netstat, grep, less and other diagnostic commands across log files and system state, get realistic output, and make containment decisions that affect the lab state. The available commands panel guides what's possible in each scenario, but you type every command yourself.",
@@ -217,10 +219,6 @@ const cysa = (() => {
     {
       q: "What's the difference between Foundation Labs and Advanced Labs?",
       a: `Foundation Labs is the ${formatPrice(priceOf('cysa_pack'))} entry pack — five Linux CLI investigation scenarios covering suspicious process and outbound connection investigation, web application brute force, SSH brute force and containment, web shell compromise and lateral movement, and a multi-stage APT campaign threat hunt. Advanced Labs is the ${formatPrice(priceOf('cysa_pack_2'))} second pack and adds the Arclight SIEM and NETSCAN PRO interactive tools, plus cron persistence, port scan detection, SIEM log correlation, vulnerability assessment triage, and a credential harvesting and ransomware staging incident. Complete (${formatPrice(priceOf('cysa_complete'))}) is both packs together at a ${formatPrice(savingOf('cysa_complete'))} discount. All packs are one-time purchases with lifetime access from your purchase date and unlimited retries on every lab.`,
-    },
-    {
-      q: "Why isn't there a free taster lab for CySA+?",
-      a: "There is no CySA+ taster yet. The free Network+ and Security+ taster labs run on the same lab engine, so they show you how a lab works, how it is scored and what feedback you get before you buy. You can start one from the Network+ or Security+ page with a free account. If you buy a CySA+ pack and it is not for you, the 14-day refund applies until you start a lab.",
     },
     {
       q: 'Are these labs enough on their own to pass CySA+?',
@@ -244,13 +242,14 @@ const cysa = (() => {
     pack2Labs: PACK2_LABS,
     faq: FAQ,
     title: 'CompTIA CySA+ CS0-004 PBQ Practice Labs | Provant Learn',
-    description: `CySA+ CS0-004 practice: ${CONTENT.cysa.sellableLabs} hands-on PBQ labs covering CLI investigation, Arclight SIEM triage and NETSCAN PRO vulnerability assessment, plus study questions with full reasoning. One-off payment, lifetime access.`,
+    description: `CySA+ CS0-004 practice: ${CONTENT.cysa.sellableLabs} hands-on PBQ labs covering CLI investigation, Arclight SIEM triage and NETSCAN PRO vulnerability assessment, plus study questions with full reasoning. One lab is free to try. One-off payment, lifetime access.`,
     searchDescription: searchLine('CySA+ CS0-004 hands-on PBQ practice labs.'),
   };
 })();
 
 const aplus_core1 = (() => {
   const PACK1_LABS = [
+    { num: 'F', title: 'Laptop hardware health triage', diff: 'Easy', obj: '5.0', tool: 'Hardware diagnostics', free: true, learnPath: '/pbq-lab/comptia-a-plus-core-1/lab/401fe7be-d883-4a50-9847-a6c187883a48' },
     { num: 1, title: 'Thermal throttling and fan-curve diagnosis',            diff: 'Easy',         time: 10, obj: '3.0 / 5.0', tool: 'THERMGRID' },
     { num: 2, title: 'Mobile hotspot and eSIM provisioning triage',           diff: 'Intermediate', time: 12, obj: '1.0',       tool: 'CELLPLAN' },
     { num: 3, title: 'Printer fleet outage — driver, spooler and queue path', diff: 'Intermediate', time: 12, obj: '5.0',       tool: 'FLEETSPOOL' },
@@ -265,7 +264,7 @@ const aplus_core1 = (() => {
     { num: 5, title: 'Degraded array rebuild and backplane fault',     diff: 'Expert',       time: 25, obj: '3.0 / 5.0', tool: 'ARRAYOPS' },
   ];
   const FAQ = [
-    ...practiceFaqs({ key: 'aplus_core1', short: 'A+ Core 1', code: '220-1201' }),
+    ...practiceFaqs({ key: 'aplus_core1', short: 'A+ Core 1', code: '220-1201', free: ['a laptop hardware health triage'] }),
     {
       q: 'What does an A+ Core 1 lab look like in Provant Learn?',
       a: 'Each lab puts you in a structured diagnostic workflow — a hardware fault, a mobile sync issue, a virtualisation misconfiguration — and asks you to identify the cause and the fix. The environments are representative tooling: console dashboards for hardware health, CLI-style diagnostic prompts, mobile device configuration screens, and topology diagnostic interfaces. They mirror the kind of decision-making the 220-1201 PBQs test, not actual hardware or networking equipment.',
@@ -304,13 +303,14 @@ const aplus_core1 = (() => {
     pack2Labs: PACK2_LABS,
     faq: FAQ,
     title: 'CompTIA A+ Core 1 (220-1201) PBQ Practice Labs | Provant Learn',
-    description: 'Hands-on CompTIA A+ Core 1 (220-1201) PBQ practice labs covering mobile devices, networking, hardware, virtualisation, and troubleshooting. Realistic diagnostic workflows. One-time purchase, lifetime access.',
+    description: 'Hands-on CompTIA A+ Core 1 (220-1201) PBQ practice labs covering mobile devices, networking, hardware, virtualisation, and troubleshooting. Realistic diagnostic workflows. One lab is free to try. One-time purchase, lifetime access.',
     searchDescription: searchLine('A+ Core 1 (220-1201) hands-on PBQ practice labs.'),
   };
 })();
 
 const aplus_core2 = (() => {
   const PACK1_LABS = [
+    { num: 'F', title: 'Suspicious process: find it, stop it and quarantine it', diff: 'Easy', obj: '2.0', tool: 'Process and scan console', free: true, learnPath: '/pbq-lab/comptia-a-plus-core-2/lab/afd3655f-f966-4961-8c20-c9372ec084e9' },
     { num: 1, title: 'Disk Management — partition, volume and drive-letter repair', diff: 'Easy',         time: 10, obj: '1.0',       tool: 'DISKMGR' },
     { num: 2, title: 'Ticket triage, prioritisation and documentation quality',     diff: 'Easy',         time: 10, obj: '4.0',       tool: 'SERVICEDESK' },
     { num: 3, title: 'Workstation hardening baseline — firewall, Defender, policy', diff: 'Intermediate', time: 12, obj: '2.0',       tool: 'HARDENOPS' },
@@ -325,7 +325,7 @@ const aplus_core2 = (() => {
     { num: 5, title: 'Domain join, GPO application and profile corruption', diff: 'Expert',       time: 25, obj: '1.0',       tool: 'DOMAINOPS' },
   ];
   const FAQ = [
-    ...practiceFaqs({ key: 'aplus_core2', short: 'A+ Core 2', code: '220-1202' }),
+    ...practiceFaqs({ key: 'aplus_core2', short: 'A+ Core 2', code: '220-1202', free: ['a suspicious process hunt on a Windows laptop'] }),
     {
       q: 'What does an A+ Core 2 lab look like in Provant Learn?',
       a: 'Each lab puts you in a structured Windows admin or incident-response workflow — auditing user accounts, quarantining malware, recovering an OS, walking through a backup drill — and asks you to identify the cause and the fix. The environments are representative tooling: Windows admin and storage console panels, a service-desk ticket queue, an endpoint hardening console, a WinRE-style recovery console, and identity, permission and backup management dashboards. They mirror the kind of decision-making the 220-1202 PBQs test, not actual Windows machines.',
@@ -364,7 +364,7 @@ const aplus_core2 = (() => {
     pack2Labs: PACK2_LABS,
     faq: FAQ,
     title: 'CompTIA A+ Core 2 (220-1202) PBQ Practice Labs | Provant Learn',
-    description: 'Hands-on CompTIA A+ Core 2 (220-1202) PBQ practice labs covering operating systems, security, software troubleshooting, and operational procedures. Realistic Windows admin and incident-response workflows. One-time purchase, lifetime access.',
+    description: 'Hands-on CompTIA A+ Core 2 (220-1202) PBQ practice labs covering operating systems, security, software troubleshooting, and operational procedures. Realistic Windows admin and incident-response workflows. One lab is free to try. One-time purchase, lifetime access.',
     searchDescription: searchLine('A+ Core 2 (220-1202) hands-on PBQ practice labs.'),
   };
 })();

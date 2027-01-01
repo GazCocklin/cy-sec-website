@@ -11,9 +11,9 @@
 - [Provant Learn](/learn): Hands-on CompTIA exam preparation. Simulated hands-on labs for performance-based questions, an exam engine with timed mocks, and a mock score with the three domains to fix first. Free taster labs, no card needed.
 - [CompTIA Network+ N10-009 practice exam and PBQ labs](/comptia-network-plus-labs): Network+ practice: hands-on simulation labs for performance-based questions, a timed practice exam scored out of 900, and study questions with reasoning. Two free taster labs.
 - [CompTIA Security+ SY0-701 practice exam and PBQ labs](/comptia-security-plus-labs): Security+ practice: hands-on simulation labs for performance-based questions, a timed practice exam scored out of 900, and study questions with reasoning. Two free taster labs.
-- [CompTIA CySA+ CS0-004 PBQ practice labs](/comptia-cysa-plus-labs): CySA+ practice: hands-on simulation labs for performance-based questions, and study questions with reasoning.
-- [CompTIA A+ Core 1 220-1201 PBQ practice labs](/comptia-aplus-core1-labs): A+ Core 1 practice: hands-on labs for performance-based questions, and study questions with reasoning.
-- [CompTIA A+ Core 2 220-1202 PBQ practice labs](/comptia-aplus-core2-labs): A+ Core 2 practice: hands-on labs for performance-based questions, and study questions with reasoning.
+- [CompTIA CySA+ CS0-004 PBQ practice labs](/comptia-cysa-plus-labs): CySA+ practice: hands-on simulation labs for performance-based questions, and study questions with reasoning. One free taster lab.
+- [CompTIA A+ Core 1 220-1201 PBQ practice labs](/comptia-aplus-core1-labs): A+ Core 1 practice: hands-on labs for performance-based questions, and study questions with reasoning. One free taster lab.
+- [CompTIA A+ Core 2 220-1202 PBQ practice labs](/comptia-aplus-core2-labs): A+ Core 2 practice: hands-on labs for performance-based questions, and study questions with reasoning. One free taster lab.
 - [Store](/store): Lab packs, the exam engine and bundles, with current prices.
 - [What is a CompTIA PBQ?](/what-is-a-comptia-pbq): A practitioner's guide to CompTIA performance-based questions: what they are, how they are scored and how to prepare.
 

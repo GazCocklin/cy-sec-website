@@ -178,7 +178,7 @@ export default function ProvantPbqPage() {
         <div style={{ ...WRAP, position: 'relative', display: 'flex', flexWrap: 'wrap', gap: '28px 56px', alignItems: 'center', justifyContent: 'space-between', paddingTop: '96px', paddingBottom: '96px' }}>
           <div style={{ flex: '1 1 480px', minWidth: 0, maxWidth: '760px', display: 'flex', flexDirection: 'column', gap: '18px' }}>
             <h2 style={{ ...H2, fontSize: 'clamp(40px, 5.4vw, 76px)' }}>Try a free PBQ lab. No card needed.</h2>
-            <p style={{ margin: 0, color: '#D5DEEB', maxWidth: '560px' }}>Provant Learn is CompTIA preparation built around PBQ-style practice. Free taster labs are available for Network+, Security+, A+ Core 1 and A+ Core 2.</p>
+            <p style={{ margin: 0, color: '#D5DEEB', maxWidth: '560px' }}>Provant Learn is CompTIA preparation built around PBQ-style practice. Free taster labs are available for Network+, Security+, CySA+, A+ Core 1 and A+ Core 2.</p>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px 28px', alignItems: 'center' }}>
             <a href={LEARN_URL} style={BTN_BRIGHT}>Try a free taster lab</a>

@@ -9,7 +9,7 @@ import ProvantFooter from './ProvantFooter';
 import MockExamBlock from './MockExamBlock';
 import useProvantPage from './useProvantPage';
 import { Band, Tick, ProvantBuy, BTN_BRIGHT, DISPLAY, WRAP, H2, LINK, useSeen, useEase, useStepper } from './parts';
-import { ShotStage, useRevealAll } from './homeV2';
+import { useRevealAll } from './homeV2';
 import { ExamLogo } from './Logos';
 import './provant.css';
 
@@ -137,9 +137,9 @@ export default function ProvantCertPage({ certKey }) {
 
       <Band id={`tf-${certKey}`}>
         <div style={{ ...WRAP, position: 'relative', display: 'flex', flexWrap: 'wrap', gap: '44px 56px', alignItems: 'center', paddingTop: '56px', paddingBottom: '72px' }}>
-          <div style={{ flex: '1 1 480px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '26px', alignItems: 'flex-start' }}>
+          <div style={{ flex: '1 1 400px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '26px', alignItems: 'flex-start' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px', fontWeight: 700, fontSize: '16px', color: '#35C3DE' }}><ExamLogo cert={certKey} size={60} />Provant Learn · {cert.title} {cert.code}</div>
-            <h1 style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, lineHeight: 0.96, letterSpacing: '-0.04em', fontSize: 'clamp(44px, 5.6vw, 78px)' }}>{cert.short} labs for the questions you can&#39;t guess.</h1>
+            <h1 style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, lineHeight: 0.96, letterSpacing: '-0.04em', fontSize: 'clamp(42px, 4.8vw, 66px)' }}>{cert.short} labs for the questions you can&#39;t guess.</h1>
             <p style={{ margin: 0, fontSize: '20px', lineHeight: 1.45, color: '#D5DEEB', maxWidth: '540px' }}>{page.description}</p>
             <div style={{ display: 'flex', gap: '12px 28px', flexWrap: 'wrap', alignItems: 'center' }}>
               {tasterFirst
@@ -149,28 +149,23 @@ export default function ProvantCertPage({ certKey }) {
             </div>
             {bundle.comingSoon && <div style={{ fontSize: '16px', color: '#B8C4D6', maxWidth: '520px' }}>{SOON}</div>}
           </div>
-          <div ref={cardRef} style={{ flex: '1 1 420px', minWidth: 0 }}>
-            <ShotStage key={certKey} back={cert.pack1.thumbnail} front={cert.pack2.thumbnail} backAlt={`A Provant Learn lab screen from ${cert.short} ${cert.pack1.label}`} frontAlt={`A Provant Learn lab screen from ${cert.short} ${cert.pack2.label}`}>
-            <div role="img" aria-label={`The five ${cert.short} Foundation Labs, each ticked off in turn`} style={{ background: '#061122', border: '1px solid #2B3D5C', borderRadius: '10px', overflow: 'hidden' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', padding: '16px 22px', borderBottom: '1px solid #2B3D5C', fontSize: '15px' }}>
-                <div style={{ fontWeight: 700 }}>{cert.pack1.label}</div>
-                <div style={{ color: '#B8C4D6', fontVariantNumeric: 'tabular-nums' }}>{ticks} of {heroLabs.length}</div>
-              </div>
-              <div aria-hidden="true" style={{ padding: '6px 22px 10px' }}>
-                {heroLabs.map((lab, i) => (
-                  <div key={lab.title} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', minHeight: '64px', borderTop: '1px solid #16305A' }}>
-                    <div style={{ minWidth: 0, padding: '8px 0' }}>
-                      <div style={{ fontWeight: 500, fontSize: '17px', lineHeight: 1.25, color: i < ticks ? '#FFFFFF' : '#8FA1BD', transition: 'color .3s' }}>{lab.title}</div>
-                      <div style={{ fontSize: '14px', color: '#8FA1BD' }}>{lab.diff}{lab.time ? ` · ${lab.time} min` : ''}</div>
+          <div ref={cardRef} style={{ flex: '1.35 1 480px', minWidth: 0 }}>
+            {/* The tool first: one large lab console, with the pack's labs as a small card over its corner
+                (Gaz, 1 Jan 2027: the list used to sit on top and hid the screenshots). */}
+            <div className="cxh">
+              <img key={certKey} className="cxh-shot" src={cert.pack2.thumbnail} width="1200" height="798" alt={`A ${cert.short} lab in Provant Learn: the console a learner works in`} />
+              <div className="cxh-card" role="img" aria-label={`The five ${cert.short} Foundation Labs, each ticked off in turn`}>
+                <div className="cxh-head"><b>{cert.pack1.label}</b><span>{ticks} of {heroLabs.length}</span></div>
+                <div aria-hidden="true">
+                  {heroLabs.map((lab, i) => (
+                    <div key={lab.title} className={`cxh-row${i < ticks ? ' cxh-done' : ''}`}>
+                      <span>{lab.title}</span>
+                      <i>{i < ticks && <Tick className="tk" h={16} color="#35C3DE" />}</i>
                     </div>
-                    <div style={{ flex: 'none', width: '26px', height: '26px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      {i < ticks && <Tick className="tk" h={22} color="#35C3DE" />}
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </div>
-            </ShotStage>
           </div>
         </div>
       </Band>

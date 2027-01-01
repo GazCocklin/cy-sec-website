@@ -4,6 +4,13 @@
 // never literals: FAQ answers read them from the catalogue.
 import { priceOf, savingOf, lookup, formatPrice, CONTENT, EXAM_FORMAT } from '@/lib/catalogue';
 
+// The line search engines and link previews show for a cert page. It is separate from
+// the page's opening paragraph (description) so the partner claim can appear in search
+// without sitting above a buy button. The claim is always in the same sentence as the
+// not-official wording, and after it, so a shortened snippet can never show the claim
+// alone (canon brand.partner_status, lab pages). Kept under 155 characters.
+const searchLine = (lead) => `${lead} Independent practice, not official CompTIA content, from an authorised CompTIA training partner.`;
+
 const secplus = (() => {
   const PACK1_LABS = [
     { num: 'F', title: 'Firewall policy audit: remote access',                                       diff: 'Easy',         obj: '4.5',                          tool: 'FORTIGUARD Auditor', free: true, learnPath: '/pbq-lab/comptia-security-plus/lab/bd52d4ae-b8fa-49a8-b8c3-6d6b13fe720a' },
@@ -76,9 +83,10 @@ const secplus = (() => {
     pack2Labs: PACK2_LABS,
     faq: FAQ,
     title: 'CompTIA Security+ SY0-701 Practice Exam and PBQ Labs | Provant Learn',
-    // No partner claim here: this line is also the page's opening paragraph and its
-    // product description, and canon brand.partner_status keeps an unpaired claim off lab pages.
+    // No partner claim here: this line is the page's opening paragraph and its product
+    // description. The claim is in searchDescription, paired with the not-official wording.
     description: `Security+ SY0-701 practice: ${POOL.sellableLabs} hands-on PBQ labs, a timed practice exam scored out of 900, and study questions with full reasoning. ${FREE_LABS === 2 ? 'Two' : FREE_LABS} labs are free to try. One-off payment, lifetime access.`,
+    searchDescription: searchLine('Security+ SY0-701 practice exam and PBQ labs.'),
   };
 })();
 
@@ -138,7 +146,8 @@ const netplus = (() => {
     pack2Labs: PACK2_LABS,
     faq: FAQ,
     title: 'CompTIA Network+ N10-009 Practice Labs | Provant Learn',
-    description: '10 hands-on Network+ N10-009 simulation labs across 2 tiers. Cisco IOS-style CLI environments, FL-NETSIM network topology, NETCAP packet analyser, and NETPULSE NMS. One-time purchase, Lifetime access. CompTIA Authorised Partner.',
+    description: '10 hands-on Network+ N10-009 simulation labs across 2 tiers. Cisco IOS-style CLI environments, FL-NETSIM network topology, NETCAP packet analyser, and NETPULSE NMS. One-time purchase, Lifetime access.',
+    searchDescription: searchLine('Network+ N10-009 hands-on PBQ practice labs.'),
   };
 })();
 
@@ -196,7 +205,8 @@ const cysa = (() => {
     pack2Labs: PACK2_LABS,
     faq: FAQ,
     title: 'CompTIA CySA+ CS0-004 Practice Labs | Provant Learn',
-    description: '10 hands-on CySA+ CS0-004 simulation labs across 2 tiers. Realistic CLI investigation, Arclight SIEM triage, and NETSCAN PRO vulnerability assessment. One-time purchase, Lifetime access. CompTIA Authorised Partner.',
+    description: '10 hands-on CySA+ CS0-004 simulation labs across 2 tiers. Realistic CLI investigation, Arclight SIEM triage, and NETSCAN PRO vulnerability assessment. One-time purchase, Lifetime access.',
+    searchDescription: searchLine('CySA+ CS0-004 hands-on PBQ practice labs.'),
   };
 })();
 
@@ -254,7 +264,8 @@ const aplus_core1 = (() => {
     pack2Labs: PACK2_LABS,
     faq: FAQ,
     title: 'CompTIA A+ Core 1 (220-1201) Practice Labs | Provant Learn',
-    description: 'Hands-on CompTIA A+ Core 1 (220-1201) PBQ practice labs covering mobile devices, networking, hardware, virtualisation, and troubleshooting. Realistic diagnostic workflows. One-time purchase, lifetime access. CompTIA Authorised Partner.',
+    description: 'Hands-on CompTIA A+ Core 1 (220-1201) PBQ practice labs covering mobile devices, networking, hardware, virtualisation, and troubleshooting. Realistic diagnostic workflows. One-time purchase, lifetime access.',
+    searchDescription: searchLine('A+ Core 1 (220-1201) hands-on PBQ practice labs.'),
   };
 })();
 
@@ -312,7 +323,8 @@ const aplus_core2 = (() => {
     pack2Labs: PACK2_LABS,
     faq: FAQ,
     title: 'CompTIA A+ Core 2 (220-1202) Practice Labs | Provant Learn',
-    description: 'Hands-on CompTIA A+ Core 2 (220-1202) PBQ practice labs covering operating systems, security, software troubleshooting, and operational procedures. Realistic Windows admin and incident-response workflows. One-time purchase, lifetime access. CompTIA Authorised Partner.',
+    description: 'Hands-on CompTIA A+ Core 2 (220-1202) PBQ practice labs covering operating systems, security, software troubleshooting, and operational procedures. Realistic Windows admin and incident-response workflows. One-time purchase, lifetime access.',
+    searchDescription: searchLine('A+ Core 2 (220-1202) hands-on PBQ practice labs.'),
   };
 })();
 

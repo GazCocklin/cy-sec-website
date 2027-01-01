@@ -122,7 +122,7 @@ export default function ProvantCertPage({ certKey }) {
     <div className="pv" style={{ background: '#F1F5F9', color: '#0B1D3A', fontFamily: "'Red Hat Text', system-ui, sans-serif", fontSize: '18px', lineHeight: 1.5 }}>
       <Seo
         title={page.title}
-        description={page.description}
+        description={page.searchDescription || page.description}
         path={cert.landingPage}
         type="product"
         jsonLd={[

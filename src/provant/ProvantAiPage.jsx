@@ -6,7 +6,7 @@ import ProvantFooter from './ProvantFooter';
 import useProvantPage from './useProvantPage';
 import Stage from './explainers/Stage';
 import CaseStudies from './CaseStudies';
-import AiHeroMap from './AiHeroMap';
+import AiHeroRegister from './AiHeroRegister';
 import { TICK, DISPLAY, WRAP, H2, BTN_BRIGHT } from './parts';
 
 // Headings end in teal, as the film's do (Gaz, 30 Dec 2026): #0891B2 on light grounds, #35C3DE on navy.
@@ -51,9 +51,9 @@ export default function ProvantAiPage() {
                 <a href="#how" style={{ color: '#FFFFFF', fontWeight: 700, fontSize: '17px', textDecoration: 'underline', textUnderlineOffset: '6px', textDecorationThickness: '2px', padding: '12px 0' }}>Watch how it works</a>
               </div>
             </div>
-            <AiHeroMap />
+            <AiHeroRegister />
           </div>
-          {/* The film shows at 900px and wider, as the Consultancy one does; narrower screens keep the hero map. */}
+          {/* The film shows at 900px and wider, as the Consultancy one does; narrower screens keep the hero register. */}
           <div id="how" className="cx-stage" style={{ ...WRAP, padding: '0 40px 40px', position: 'relative' }}>
             <Stage show="ai" dark cta={{ to: '/contact?source=ai_explainer', label: 'Request a consultation' }} label={FILM} />
           </div>

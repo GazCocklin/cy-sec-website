@@ -1019,3 +1019,28 @@
 .mx-weak span:last-child{margin-left:auto;color:#B8C4D6;font-variant-numeric:tabular-nums}
 @media (max-width:620px){.mx-bar{padding:22px 20px 24px}.mx-score{padding:24px 20px}.mx-track{flex-basis:100%;order:3}.mx-seg-labs{flex-basis:34%}.mx-cells{height:38px}.mx-ticks{gap:1px}.mx-domlist{display:block}}
 @media (prefers-reduced-motion:reduce){.mx-cells i,.mx-scale i{transition:none}}
+
+/* Learn hero: one real lab at a time, with a tab for each kind of lab (LabShowcase.jsx) */
+.lsx-col{flex:1.5 1 520px;min-width:0}
+.lsx-frame{position:relative;aspect-ratio:1800 / 1069;background:#FFFFFF;border:1px solid #2B3D5C;border-radius:10px;overflow:hidden;box-shadow:0 34px 70px -24px rgba(1,6,16,.85)}
+.lsx-img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:0 0;opacity:0;transition:opacity .5s}
+.lsx-img.lsx-on{opacity:1}
+.lsx-tabs{display:flex;gap:0 10px;padding-top:18px}
+.lsx-tab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:0 0 6px;border:0;background:none;color:#B8C4D6;font:inherit;font-weight:700;font-size:16px;text-align:left;cursor:pointer;min-height:44px}
+.lsx-tab:hover,.lsx-tab-on{color:#FFFFFF}
+.lsx-tab:focus-visible{outline:2px solid #35C3DE;outline-offset:4px;border-radius:2px}
+.lsx-bar{display:block;width:100%;height:3px;background:#2B3D5C;overflow:hidden}
+.lsx-bar > span{display:block;height:100%;width:0;background:#35C3DE}
+.lsx-tab-on .lsx-bar > span{width:100%}
+.lsx-tab-on .lsx-bar > span.lsx-run{animation:lsxrun linear both}
+@keyframes lsxrun{from{width:0}to{width:100%}}
+.lsx-cap{display:flex;flex-wrap:wrap;gap:2px 10px;padding-top:10px;font-size:15px;color:#B8C4D6;min-height:23px}
+.lsx-cap strong{color:#FFFFFF;font-weight:700}
+@media (max-width:620px){
+  /* On a phone the whole screen is too small to read, so show the tool half of it */
+  .lsx-frame{aspect-ratio:10 / 11}
+  .lsx-img{object-position:100% 0}
+  .lsx-tabs{flex-wrap:wrap;gap:14px 10px}
+  .lsx-tab{flex:1 1 40%}
+}
+@media (prefers-reduced-motion: reduce){.lsx-img{transition:none}.lsx-tab-on .lsx-bar > span.lsx-run{animation:none}}

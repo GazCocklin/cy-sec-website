@@ -4,7 +4,8 @@ import { Link } from 'react-router-dom';
 import ProvantNav from './ProvantNav';
 import ProvantFooter from './ProvantFooter';
 import useProvantPage, { prefersStill } from './useProvantPage';
-import { LearnStage, ExamTimer, NextUpChip } from './homeV2';
+import { ExamTimer, NextUpChip } from './homeV2';
+import LabShowcase from './LabShowcase';
 import { ExamLogo } from './Logos';
 import { ProvantBuy } from './parts';
 import './provant.css';
@@ -24,37 +25,11 @@ export default function ProvantLearnPage() {
     rrp: formatPrice(bundle?.config.rrp || 0),
     saving: formatPrice(savingOf('secplus_prep_bundle')),
   };
-  const SCRIPT = [
-    { p: true, t: 'systemctl reload sshd' },
-    { p: true, t: 'ls /etc/ssh/' },
-    { p: false, t: 'moduli  ssh_config  ssh_config.d  sshd_config  sshd_config.d' },
-    { p: false, t: 'ssh_host_ecdsa_key  ssh_host_ed25519_key  ssh_host_rsa_key' },
-    { p: true, t: 'ss -tlnp' },
-    { p: false, t: 'State   Recv-Q  Send-Q  Local Address:Port  Peer Address:Port' },
-    { p: false, t: 'LISTEN  0  128  0.0.0.0:22  0.0.0.0:*  users:(("sshd",pid=812,fd=3))' },
-    { p: false, t: 'LISTEN  0  128  [::]:22  [::]:*  users:(("sshd",pid=812,fd=4))' },
-  ];
-  // li/ci: terminal line and character reached; e: readiness-card progress.
-  const [st, setSt] = useState({ li: 99, ci: 0, e: 1 });
+  // e: readiness-card progress.
+  const [st, setSt] = useState({ e: 1 });
   useEffect(() => {
     if (prefersStill()) return undefined;
-    let li = 0;
-    let ci = 0;
-    let timer = null;
     let raf = null;
-    setSt((s) => ({ ...s, li: 0, ci: 0 }));
-    const step = () => {
-      if (li >= SCRIPT.length) return;
-      const line = SCRIPT[li];
-      let wait = 40;
-      if (line.p && ci < line.t.length) { ci += 1; } else {
-        li += 1; ci = 0; wait = line.p ? 380 : 110;
-        if (li < SCRIPT.length && SCRIPT[li].p) wait = 650;
-      }
-      setSt((s) => ({ ...s, li, ci }));
-      timer = setTimeout(step, wait);
-    };
-    timer = setTimeout(step, 700);
     let io = null;
     const card = document.getElementById('readycard');
     if (card && 'IntersectionObserver' in window) {
@@ -73,15 +48,8 @@ export default function ProvantLearnPage() {
       }, { threshold: 0.35 });
       io.observe(card);
     }
-    return () => { clearTimeout(timer); if (raf) cancelAnimationFrame(raf); if (io) io.disconnect(); };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    return () => { if (raf) cancelAnimationFrame(raf); if (io) io.disconnect(); };
   }, []);
-  const PROMPT = 'admin@LINUX-SRV:~$ ';
-  const shown = Math.min(st.li, SCRIPT.length);
-  const lines = SCRIPT.slice(0, shown).map((l) => ({ prompt: l.p ? PROMPT : '', text: l.t, color: l.p ? '#FFFFFF' : '#B8C4D6', cur: false }));
-  if (shown < SCRIPT.length) {
-    if (SCRIPT[shown].p) lines.push({ prompt: PROMPT, text: SCRIPT[shown].t.slice(0, st.ci), color: '#FFFFFF', cur: true });
-  } else lines.push({ prompt: PROMPT, text: '', color: '#FFFFFF', cur: true });
   const score = Math.round(746 * st.e);
   const b1 = `${50 * st.e}%`;
   const b2 = `${57 * st.e}%`;
@@ -99,20 +67,13 @@ export default function ProvantLearnPage() {
 <nav style={{"display": "flex", "alignItems": "center", "gap": "8px 30px", "flexWrap": "wrap"}}><a href="#labs" style={{"color": "#FFFFFF", "textDecoration": "none", "fontWeight": "500", "fontSize": "16px", "padding": "12px 0"}}>Labs</a><a href="#engine" style={{"color": "#FFFFFF", "textDecoration": "none", "fontWeight": "500", "fontSize": "16px", "padding": "12px 0"}}>Exam engine</a><a href="#pricing" style={{"color": "#FFFFFF", "textDecoration": "none", "fontWeight": "500", "fontSize": "16px", "padding": "12px 0"}}>Pricing</a><Link to="/login/learn" style={{"color": "#FFFFFF", "textDecoration": "none", "fontWeight": "500", "fontSize": "16px", "padding": "12px 0"}}>Sign in</Link><a href={LEARN_URL} style={{"display": "inline-flex", "alignItems": "center", "height": "52px", "padding": "0 26px", "background": "#35C3DE", "color": "#0B1D3A", "fontWeight": "700", "fontSize": "16px", "textDecoration": "none", "borderRadius": "8px"}}>Start free</a></nav>
 </div>
 <div style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "0 40px", "boxSizing": "border-box", "position": "relative", "display": "flex", "flexWrap": "wrap", "gap": "44px 56px", "alignItems": "center", "paddingTop": "56px", "paddingBottom": "64px"}}>
-<div style={{"flex": "1 1 480px", "minWidth": "0", "display": "flex", "flexDirection": "column", "gap": "26px", "alignItems": "flex-start"}}>
-<h1 style={{"margin": "0", "fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "900", "letterSpacing": "-0.025em", "lineHeight": "1.02", "fontSize": "clamp(44px, 5.4vw, 74px)", "lineHeight": "0.98", "letterSpacing": "-0.04em"}}>Up to 30% of your CompTIA exam can&#39;t be guessed.</h1>
-<p style={{"margin": "0", "fontSize": "21px", "lineHeight": "1.45", "color": "#D5DEEB", "maxWidth": "520px"}}>Performance-based questions put a system in front of you and ask you to fix it. Practise in simulated Cisco IOS-style and Linux command lines on a working topology, then sit full, timed mock exams.</p>
+<div style={{"flex": "1 1 400px", "minWidth": "0", "display": "flex", "flexDirection": "column", "gap": "26px", "alignItems": "flex-start"}}>
+<h1 style={{"margin": "0", "fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "900", "letterSpacing": "-0.025em", "lineHeight": "1.02", "fontSize": "clamp(42px, 4.7vw, 64px)", "lineHeight": "0.98", "letterSpacing": "-0.04em"}}>Up to 30% of your CompTIA exam can&#39;t be guessed.</h1>
+<p style={{"margin": "0", "fontSize": "21px", "lineHeight": "1.45", "color": "#D5DEEB", "maxWidth": "520px"}}>Performance-based questions hand you a broken system and a clock. Practise in simulated firewall, SIEM and service desk consoles and on Linux command lines, then sit full, timed mock exams.</p>
 <div style={{"display": "flex", "gap": "12px 28px", "flexWrap": "wrap", "alignItems": "center"}}><a href={LEARN_URL} style={{"display": "inline-flex", "alignItems": "center", "height": "52px", "padding": "0 26px", "background": "#35C3DE", "color": "#0B1D3A", "fontWeight": "700", "fontSize": "16px", "textDecoration": "none", "borderRadius": "8px"}}>Start free taster labs</a><a href="#pricing" style={{"color": "#FFFFFF", "fontWeight": "700", "fontSize": "17px", "textDecoration": "underline", "textUnderlineOffset": "6px", "textDecorationThickness": "2px", "padding": "10px 0", "display": "inline-block"}}>See pricing</a></div>
 <div style={{"fontSize": "16px", "color": "#B8C4D6"}}>Free taster labs. No card needed.</div>
 </div>
-<div style={{"flex": "1.1 1 460px", "minWidth": "0"}}><LearnStage>
-<div role="img" aria-label="A Provant Learn lab: commands typed into a Linux server terminal to check the SSH service" style={{"background": "#061122", "border": "1px solid #2B3D5C", "borderRadius": "10px", "overflow": "hidden"}}>
-<div style={{"display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "12px", "padding": "14px 20px", "borderBottom": "1px solid #2B3D5C", "fontSize": "15px"}}><div style={{"fontWeight": "700"}}>LINUX-SRV</div><div style={{"color": "#B8C4D6"}}>Server, Linux</div></div>
-<div aria-hidden="true" style={{"height": "330px", "boxSizing": "border-box", "padding": "20px", "fontFamily": "'JetBrains Mono', ui-monospace, monospace", "fontSize": "13.5px", "lineHeight": "1.75", "whiteSpace": "pre-wrap", "overflowWrap": "anywhere", "overflow": "hidden"}}>
-{lines.map((ln, i) => (<React.Fragment key={i}><div><span style={{"color": "#35C3DE"}}>{ln.prompt}</span><span style={{"color": ln.color}}>{ln.text}</span>{ln.cur && (<><span className="cur" style={{"display": "inline-block", "width": "8px", "height": "16px", "background": "#35C3DE", "verticalAlign": "-3px", "marginLeft": "2px"}}></span></>)}</div></React.Fragment>))}
-</div>
-</div>
-</LearnStage></div>
+<div className="lsx-col"><LabShowcase /></div>
 </div>
 <div style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "0 40px", "boxSizing": "border-box", "position": "relative", "paddingBottom": "44px"}}><div style={{"display": "flex", "flexWrap": "wrap", "gap": "18px 28px", "borderTop": "1px solid #2B3D5C", "paddingTop": "22px"}}><div style={{"flex": "1 1 170px", "minWidth": "0", "display": "flex", "alignItems": "center", "gap": "12px"}}><ExamLogo cert="aplus_core1" size={46} /><div><div style={{"fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "800", "fontSize": "21px"}}>A+ Core 1</div><div style={{"fontSize": "15px", "color": "#B8C4D6"}}>220-1201</div></div></div><div style={{"flex": "1 1 170px", "minWidth": "0", "display": "flex", "alignItems": "center", "gap": "12px"}}><ExamLogo cert="aplus_core2" size={46} /><div><div style={{"fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "800", "fontSize": "21px"}}>A+ Core 2</div><div style={{"fontSize": "15px", "color": "#B8C4D6"}}>220-1202</div></div></div><div style={{"flex": "1 1 170px", "minWidth": "0", "display": "flex", "alignItems": "center", "gap": "12px"}}><ExamLogo cert="netplus" size={46} /><div><div style={{"fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "800", "fontSize": "21px"}}>Network+</div><div style={{"fontSize": "15px", "color": "#B8C4D6"}}>N10-009</div></div></div><div style={{"flex": "1 1 170px", "minWidth": "0", "display": "flex", "alignItems": "center", "gap": "12px"}}><ExamLogo cert="secplus" size={46} /><div><div style={{"fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "800", "fontSize": "21px"}}>Security+</div><div style={{"fontSize": "15px", "color": "#B8C4D6"}}>SY0-701</div></div></div><div style={{"flex": "1 1 170px", "minWidth": "0", "display": "flex", "alignItems": "center", "gap": "12px"}}><ExamLogo cert="cysa" size={46} /><div><div style={{"fontFamily": "'Red Hat Display', system-ui, sans-serif", "fontWeight": "800", "fontSize": "21px"}}>CySA+</div><div style={{"fontSize": "15px", "color": "#B8C4D6"}}>CS0-004</div></div></div></div></div>
 </section>

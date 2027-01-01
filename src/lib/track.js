@@ -2,12 +2,39 @@
 //   - Google Analytics / Google Ads through gtag, which honours the cookie choice
 //     (index.html sets consent to denied until the visitor accepts);
 //   - Vercel Web Analytics, which uses no cookies and counts every visit;
+//   - our own daily count of arrivals by source (countArrival below), also cookieless;
 //   - the LinkedIn Insight Tag and the Meta Pixel, but only once the visitor has
 //     accepted cookies, because index.html does not load either before then.
 // Never pass a name, email address or anything typed into a form.
 import { inject, track as vercelTrack } from '@vercel/analytics';
 import { lookup, basketTotal } from '@/lib/catalogue';
-import { withCampaign } from '@/lib/campaign';
+import { withCampaign, arrivalFacts } from '@/lib/campaign';
+import { supabaseUrl, supabaseAnonKey } from '@/lib/customSupabaseClient';
+
+// index.html sets window.__pvQuiet for any address that is not the live site and for a
+// device marked as the team's own (/api/count-me). A quiet visit is not measured at all.
+export const isQuiet = () => typeof window === 'undefined' || !!window.__pvQuiet;
+
+// Software that reads pages is not a visitor.
+const ROBOT = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|monitor/i;
+
+// Counts this arrival by where it came from: one call to the database function
+// site_arrival, which keeps a daily count and nothing about the visitor. The visit count
+// itself stays with Vercel Web Analytics; this adds the source, which Vercel charges for.
+function countArrival() {
+  try {
+    if (ROBOT.test(navigator.userAgent || '') || navigator.webdriver) return;
+    if (/^\/(admin|login)(\/|$)/.test(window.location.pathname)) return;
+    const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    const facts = arrivalFacts({ path: window.location.pathname, navigation: nav ? nav.type : 'navigate' });
+    if (!facts) return;
+    fetch(`${supabaseUrl}/rest/v1/rpc/site_arrival`, {
+      method: 'POST', keepalive: true,
+      headers: { 'Content-Type': 'application/json', apikey: supabaseAnonKey, Authorization: `Bearer ${supabaseAnonKey}` },
+      body: JSON.stringify(facts),
+    }).catch(() => { /* a missed count must never show */ });
+  } catch { /* as above */ }
+}
 
 // LinkedIn counts a conversion by the ID of a conversion rule made in Campaign
 // Manager (Measure > Conversion tracking). null means that event is not sent.
@@ -23,7 +50,7 @@ let started = false;
 export function startAnalytics() {
   if (started || typeof window === 'undefined') return;
   started = true;
-  inject();
+  if (!isQuiet()) { inject(); countArrival(); }
   // Any link out to Provant Learn (Start free, a taster, sign in) is the hand-off
   // to the product, so count it wherever it sits on the site.
   document.addEventListener('click', (e) => {
@@ -38,7 +65,7 @@ export function startAnalytics() {
 // name: a GA4 event name. ga: the GA4 parameters. flat: the same facts as plain
 // values, because Vercel accepts only strings, numbers and booleans.
 export function track(name, flat = {}, ga = flat) {
-  if (typeof window === 'undefined') return;
+  if (isQuiet()) return;
   try { if (typeof window.gtag === 'function') window.gtag('event', name, ga); } catch { /* measurement must never break the page */ }
   try { vercelTrack(name, flat); } catch { /* as above */ }
   // window.lintrk and window.fbq exist only after the visitor accepts cookies.

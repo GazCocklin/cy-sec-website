@@ -6,6 +6,7 @@ import useProvantPage from './useProvantPage';
 import { Band, Tick, TickField, Wordmark, TICK } from './parts';
 import { courseForSource } from './trainingData';
 import { trackEnquiry } from '@/lib/track';
+import { cameFromLabel } from '@/lib/campaign';
 import './provant.css';
 
 // Contact page in the Provant identity. The submission path is the same as the
@@ -149,7 +150,10 @@ export default function ProvantContactPage() {
       // all the email function is told. The function reads the saved enquiry itself and
       // records against it whether each of its two emails was accepted for sending.
       const id = newId();
-      const { error } = await supabase.from('contact_submissions').insert([{ id, ...payload, status: 'new' }]);
+      // came_from is where this visit arrived from (a campaign tag or the referring site),
+      // so the enquiry can be credited to the channel that produced it.
+      const cameFrom = cameFromLabel();
+      const { error } = await supabase.from('contact_submissions').insert([{ id, ...payload, status: 'new', ...(cameFrom ? { came_from: cameFrom } : {}) }]);
       if (error) throw error;
       setRef(enquiryRef(id));
       // Non-blocking: the enquiry is saved whether or not an email goes out, which is

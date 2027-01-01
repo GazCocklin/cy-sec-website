@@ -1044,3 +1044,16 @@
   .lsx-tab{flex:1 1 40%}
 }
 @media (prefers-reduced-motion: reduce){.lsx-img{transition:none}.lsx-tab-on .lsx-bar > span.lsx-run{animation:none}}
+
+/* Cert page hero: the lab console large, the pack's labs on a small card over its lower left corner */
+.cxh{position:relative;padding:0 0 176px 34px}
+.cxh-shot{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #2B3D5C;box-shadow:0 34px 70px -24px rgba(1,6,16,.85);background:#FFFFFF}
+.cxh-card{position:absolute;left:0;bottom:0;width:min(66%,400px);background:#061122;border:1px solid #2B3D5C;border-radius:10px;box-shadow:0 34px 70px -24px rgba(1,6,16,.85);overflow:hidden;color:#FFFFFF}
+.cxh-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid #2B3D5C;font-size:14px}
+.cxh-head b{font-weight:700}.cxh-head span{color:#B8C4D6;font-variant-numeric:tabular-nums}
+.cxh-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;padding:0 18px;border-top:1px solid #16305A;font-size:14.5px;color:#8FA1BD;transition:color .3s}
+.cxh-row:first-child{border-top:0}
+.cxh-row.cxh-done{color:#FFFFFF}
+.cxh-row span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cxh-row i{flex:none;width:20px;height:20px;display:flex;align-items:center;justify-content:center}
+@media (max-width:620px){.cxh{padding:0}.cxh-card{position:relative;width:auto;margin:-28px 12px 0}}

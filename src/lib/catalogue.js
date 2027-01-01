@@ -132,7 +132,7 @@ export const CERTS = [
       'Lifetime access',
     ],
     pack1: {
-      key: 'netplus_pack', label: 'Foundation Labs', sub: 'First 5 labs · foundations', price: 19.99, thumbnail: '/screenshots/fl-netsim.png',
+      key: 'netplus_pack', label: 'Foundation Labs', sub: 'First 5 labs · foundations', price: 19.99, thumbnail: '/screenshots/lab-netplus-1.jpg',
       kind: 'labs', meta: '5 PBQ labs',
       highlights: [
         'DNS server misconfiguration',
@@ -143,17 +143,17 @@ export const CERTS = [
       ],
     },
     pack2: {
-      key: 'netplus_pack_2', label: 'Advanced Labs', sub: 'Next 5 labs · advanced', price: 19.99, thumbnail: '/screenshots/fl-netpulse.png', isNew: true,
+      key: 'netplus_pack_2', label: 'Advanced Labs', sub: 'Next 5 labs · advanced', price: 19.99, thumbnail: '/screenshots/lab-netplus-2.jpg', isNew: true,
       kind: 'labs', meta: '5 PBQ labs',
       highlights: [
         'DHCP scope exhaustion',
         'Port security violation recovery',
         'VLAN trunk misconfiguration (live topology)',
-        'Asymmetric routing via NETCAP Analyzer',
-        'SNMP multi-site fault triage via NETPULSE NMS',
+        'Slow HTTPS investigation via packet capture',
+        'SNMP multi-site fault triage on a network monitor',
       ],
     },
-    complete:  { key: 'netplus_complete',     label: 'Complete labs',    sub: 'All 10 labs · Foundation + Advanced',        price: 32.99, rrp: 39.98, saving: 6.99, kind: 'labs',   meta: 'Best value labs',   thumbnail: '/screenshots/fl-netcap.png' },
+    complete:  { key: 'netplus_complete',     label: 'Complete labs',    sub: 'All 10 labs · Foundation + Advanced',        price: 32.99, rrp: 39.98, saving: 6.99, kind: 'labs',   meta: 'Best value labs',   thumbnail: '/screenshots/lab-netplus-2.jpg' },
     exam:      { key: 'netplus_exam',         label: 'Exam Engine',      sub: examSubLine('netplus'),   price: 24.99,                            kind: 'mock',   meta: 'Mock exam + study', thumbnail: '/screenshots/fl-exam-netplus.png' },
     prepBundle:{ key: 'netplus_prep_bundle',  label: 'Exam Prep Bundle', sub: 'Labs + Exam Engine',    price: 39.99, rrp: 64.97, saving: 24.98, kind: 'bundle', meta: 'Most popular',      thumbnail: null },
   },
@@ -171,7 +171,7 @@ export const CERTS = [
       'Lifetime access',
     ],
     pack1: {
-      key: 'secplus_pack', label: 'Foundation Labs', sub: 'First 5 labs · foundations', price: 19.99, thumbnail: '/screenshots/fl-linux-cli.png',
+      key: 'secplus_pack', label: 'Foundation Labs', sub: 'First 5 labs · foundations', price: 19.99, thumbnail: '/screenshots/lab-secplus-1.jpg',
       kind: 'labs', meta: '5 PBQ labs',
       highlights: [
         'Firewall rule blocking HTTPS traffic',
@@ -182,17 +182,17 @@ export const CERTS = [
       ],
     },
     pack2: {
-      key: 'secplus_pack_2', label: 'Advanced Labs', sub: 'Next 5 labs · advanced', price: 19.99, thumbnail: '/screenshots/fl-fortiguard.png', isNew: true,
+      key: 'secplus_pack_2', label: 'Advanced Labs', sub: 'Next 5 labs · advanced', price: 19.99, thumbnail: '/screenshots/lab-secplus-2.jpg', isNew: true,
       kind: 'labs', meta: '5 PBQ labs',
       highlights: [
         'Stale user account lockdown',
         'Unauthorised service account audit',
         'MFA enforcement (TOTP on SSH bastion)',
-        'Firewall policy audit via FORTIGUARD visual',
+        'Firewall policy audit and remediation',
         'PKI rotation after CA compromise',
       ],
     },
-    complete:  { key: 'secplus_complete',     label: 'Complete labs',    sub: 'All 10 labs · Foundation + Advanced',        price: 32.99, rrp: 39.98, saving: 6.99, kind: 'labs',   meta: 'Best value labs',   thumbnail: '/screenshots/fl-linux-cli.png' },
+    complete:  { key: 'secplus_complete',     label: 'Complete labs',    sub: 'All 10 labs · Foundation + Advanced',        price: 32.99, rrp: 39.98, saving: 6.99, kind: 'labs',   meta: 'Best value labs',   thumbnail: '/screenshots/lab-secplus-2.jpg' },
     exam:      { key: 'secplus_exam',         label: 'Exam Engine',      sub: examSubLine('secplus'),   price: 24.99,                            kind: 'mock',   meta: 'Mock exam + study', thumbnail: null },
     prepBundle:{ key: 'secplus_prep_bundle',  label: 'Exam Prep Bundle', sub: 'Labs + Exam Engine',    price: 39.99, rrp: 64.97, saving: 24.98, kind: 'bundle', meta: 'Most popular',      thumbnail: null },
   },
@@ -210,7 +210,7 @@ export const CERTS = [
       'Lifetime access',
     ],
     pack1: {
-      key: 'cysa_pack', label: 'Foundation Labs', sub: 'First 5 labs · foundations', price: 19.99, thumbnail: '/screenshots/fl-cysa-cli.png',
+      key: 'cysa_pack', label: 'Foundation Labs', sub: 'First 5 labs · foundations', price: 19.99, thumbnail: '/screenshots/lab-cysa-1.jpg',
       kind: 'labs', meta: '5 PBQ labs',
       highlights: [
         'Suspicious process & C2 detection',
@@ -221,17 +221,17 @@ export const CERTS = [
       ],
     },
     pack2: {
-      key: 'cysa_pack_2', label: 'Advanced Labs', sub: 'Next 5 labs · advanced', price: 19.99, thumbnail: '/screenshots/fl-siem.png', isNew: true,
+      key: 'cysa_pack_2', label: 'Advanced Labs', sub: 'Next 5 labs · advanced', price: 19.99, thumbnail: '/screenshots/lab-cysa-2.jpg', isNew: true,
       kind: 'labs', meta: '5 PBQ labs',
       highlights: [
         'Internal port scan detection & containment',
         'Malicious cron job persistence removal',
-        'SIEM log correlation via Arclight SIEM visual',
-        'Vulnerability triage via NETSCAN PRO visual',
+        'SIEM log correlation and incident triage',
+        'Vulnerability assessment and remediation triage',
         'Credential harvesting & ransomware eradication',
       ],
     },
-    complete:  { key: 'cysa_complete',        label: 'Complete labs',    sub: 'All 10 labs · Foundation + Advanced',        price: 32.99, rrp: 39.98, saving: 6.99, kind: 'labs',   meta: 'Best value labs',   thumbnail: '/screenshots/fl-netscan.png' },
+    complete:  { key: 'cysa_complete',        label: 'Complete labs',    sub: 'All 10 labs · Foundation + Advanced',        price: 32.99, rrp: 39.98, saving: 6.99, kind: 'labs',   meta: 'Best value labs',   thumbnail: '/screenshots/lab-cysa-2.jpg' },
     exam:      { key: 'cysa_exam',            label: 'Exam Engine',      sub: examSubLine('cysa'),   price: 24.99,                            kind: 'mock',   meta: 'Mock exam + study', thumbnail: null },
     prepBundle:{ key: 'cysa_prep_bundle',     label: 'Exam Prep Bundle', sub: 'Labs + Exam Engine',    price: 39.99, rrp: 64.97, saving: 24.98, kind: 'bundle', meta: 'Most popular',      thumbnail: null },
   },
@@ -260,7 +260,7 @@ export const CERTS = [
       'Lifetime access',
     ],
     pack1: {
-      key: 'aplus_core1_pack', label: 'Foundation Labs', sub: 'First 5 labs · foundations', price: 19.99, thumbnail: '/screenshots/fl-cysa-cli.png',
+      key: 'aplus_core1_pack', label: 'Foundation Labs', sub: 'First 5 labs · foundations', price: 19.99, thumbnail: '/screenshots/lab-aplus-core1-1.jpg',
       kind: 'labs', meta: '5 PBQ labs',
       highlights: [
         'Mobile device sync & connectivity',
@@ -271,7 +271,7 @@ export const CERTS = [
       ],
     },
     pack2: {
-      key: 'aplus_core1_pack_2', label: 'Advanced Labs', sub: 'Next 5 labs · advanced', price: 19.99, thumbnail: '/screenshots/fl-fortiguard.png',
+      key: 'aplus_core1_pack_2', label: 'Advanced Labs', sub: 'Next 5 labs · advanced', price: 19.99, thumbnail: '/screenshots/lab-aplus-core1-2.jpg',
       kind: 'labs', meta: '5 PBQ labs', isNew: true,
       highlights: [
         'Wireless AP misconfiguration',
@@ -300,7 +300,7 @@ export const CERTS = [
       'Lifetime access',
     ],
     pack1: {
-      key: 'aplus_core2_pack', label: 'Foundation Labs', sub: 'First 5 labs · foundations', price: 19.99, thumbnail: '/screenshots/fl-linux-cli.png',
+      key: 'aplus_core2_pack', label: 'Foundation Labs', sub: 'First 5 labs · foundations', price: 19.99, thumbnail: '/screenshots/lab-aplus-core2-1.jpg',
       kind: 'labs', meta: '5 PBQ labs',
       highlights: [
         'Windows account & permission audit',
@@ -311,7 +311,7 @@ export const CERTS = [
       ],
     },
     pack2: {
-      key: 'aplus_core2_pack_2', label: 'Advanced Labs', sub: 'Next 5 labs · advanced', price: 19.99, thumbnail: '/screenshots/fl-netscan.png',
+      key: 'aplus_core2_pack_2', label: 'Advanced Labs', sub: 'Next 5 labs · advanced', price: 19.99, thumbnail: '/screenshots/lab-aplus-core2-2.jpg',
       kind: 'labs', meta: '5 PBQ labs', isNew: true,
       highlights: [
         'Phishing incident response procedure',

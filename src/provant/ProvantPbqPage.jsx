@@ -83,7 +83,7 @@ export default function ProvantPbqPage() {
           <p style={{ margin: 0, fontSize: 'clamp(19px, 1.7vw, 22px)', lineHeight: 1.45, color: '#D5DEEB', maxWidth: '680px' }}>A practitioner&#39;s guide to Performance-Based Questions: what they are, how they&#39;re scored, why they&#39;re harder than multiple choice, and how to prepare for them properly.</p>
         </div>
         <div style={{ flex: '1 1 380px', minWidth: 0 }}>
-          <ShotStage back="/screenshots/fl-netsim.png" front="/screenshots/fl-netpulse.png" backAlt="A performance-based question in Provant Learn: a Cisco switch command line to configure" frontAlt="A performance-based question in Provant Learn: a network monitoring console showing two active faults" />
+          <ShotStage back="/screenshots/lab-netplus-1.jpg" front="/screenshots/lab-netplus-2.jpg" backAlt="A performance-based question in Provant Learn: the lab briefing beside a router command line" frontAlt="A performance-based question in Provant Learn: a network monitoring console showing two active faults" />
         </div>
         </div>
       </Band>

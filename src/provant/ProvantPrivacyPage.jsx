@@ -17,7 +17,7 @@ export default function ProvantPrivacyPage() {
         <div style={{ ...WRAP, position: 'relative', paddingTop: '56px', paddingBottom: '56px', display: 'flex', flexDirection: 'column', gap: '20px', alignItems: 'flex-start' }}>
           <div style={{ fontWeight: 700, fontSize: '16px', color: '#35C3DE' }}>Legal</div>
           <h1 style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, lineHeight: 0.94, letterSpacing: '-0.045em', fontSize: 'clamp(44px, 6vw, 84px)' }}>Privacy policy</h1>
-          <p style={{ margin: 0, fontSize: '18px', color: '#D5DEEB' }}>Last updated: 24 December 2026</p>
+          <p style={{ margin: 0, fontSize: '18px', color: '#D5DEEB' }}>Last updated: 1 January 2027</p>
         </div>
       </Band>
 
@@ -168,7 +168,7 @@ export default function ProvantPrivacyPage() {
               <ul className="list-disc pl-6 mt-3 space-y-2">
                 <li><strong className="text-slate-900">Strictly necessary</strong> — required for the site to work, including authentication and shopping basket state. These are always on.</li>
                 <li><strong className="text-slate-900">Analytics</strong> — Google Analytics (G-LRMVJPVBMZ) helps us understand how visitors use the site. The Google tag loads with analytics and advertising storage switched off, and sets analytics cookies only if you accept via the consent banner. Until you accept, it can send Google limited signals that a page was viewed, without cookies.</li>
-                <li><strong className="text-slate-900">Site measurement</strong> — Vercel Web Analytics counts page views and a small set of actions (adding to the basket, starting checkout, sending an enquiry, opening Provant Learn). It uses no cookies, does not identify you, and does not follow you to other sites, so it runs on every visit.</li>
+                <li><strong className="text-slate-900">Site measurement</strong> — Vercel Web Analytics counts page views and a small set of actions (adding to the basket, starting checkout, sending an enquiry, opening Provant Learn). It uses no cookies, does not identify you, and does not follow you to other sites, so it runs on every visit. We also keep a daily count of arrivals by the site or campaign they came from. It uses no cookies and records nothing about you or your device.</li>
                 <li><strong className="text-slate-900">Marketing</strong> — Google Ads conversion measurement, the LinkedIn Insight Tag and the Meta (Facebook) Pixel help us measure advertising effectiveness and reach relevant audiences. Google Ads cookies are set, and the LinkedIn and Meta scripts are loaded, only if you accept via the consent banner.</li>
               </ul>
               <p className="mt-3">You can change your choice at any time with the Cookie settings link at the foot of every page, or by clearing cookies in your browser. If you withdraw an earlier acceptance, we remove the analytics and marketing cookies this site set.</p>

@@ -242,7 +242,7 @@ const cysa = (() => {
     pack2Labs: PACK2_LABS,
     faq: FAQ,
     title: 'CompTIA CySA+ CS0-004 PBQ Practice Labs | Provant Learn',
-    description: `CySA+ CS0-004 practice: ${CONTENT.cysa.sellableLabs} hands-on PBQ labs covering CLI investigation, Arclight SIEM triage and NETSCAN PRO vulnerability assessment, plus study questions with full reasoning. One lab is free to try. One-off payment, lifetime access.`,
+    description: `CySA+ CS0-004 practice: ${CONTENT.cysa.sellableLabs} hands-on PBQ labs covering CLI investigation, SIEM triage and vulnerability assessment, plus study questions with full reasoning. One lab is free to try. One-off payment, lifetime access.`,
     searchDescription: searchLine('CySA+ CS0-004 hands-on PBQ practice labs.'),
   };
 })();

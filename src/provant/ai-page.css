@@ -2,61 +2,38 @@
 .ai-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:44px;align-items:center}
 @media (min-width:1000px){.ai-hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px}}
 /* Hero map: a white plate with an offset plate behind it, as the homepage hero cards have. */
-.aim-plate{position:relative;max-width:520px;width:100%;justify-self:end;margin:0 16px 16px 0}
-.aim-plate::before{content:"";position:absolute;inset:16px -16px -16px 16px;background:#16305A}
-.aim{position:relative;display:block;width:100%;height:auto;background:#E9EBEE}
-.aim text{font-family:'Red Hat Text',system-ui,sans-serif}
-.aim .mt{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:17px}
-.aim .ms{font-size:13px}
-.aim .mp{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:13px}
-.aim.anim .mn,.aim.anim .lf{opacity:0;animation:aimin .4s ease-out forwards}
-.aim.anim .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:aimdraw .5s ease-out forwards}
-@keyframes aimin{to{opacity:1}}
-@keyframes aimdraw{to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion:reduce){.aim.anim .mn,.aim.anim .lf{opacity:1;animation:none}.aim.anim .ln{stroke-dashoffset:0;animation:none}}
-.aim-note{position:relative;margin:0;padding:8px 14px 10px;background:#FFFFFF;color:#33425C;font-size:13px}
 /* Services: one ruled row each. */
 .ai-svc{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 40px;padding:24px 0;border-bottom:1px solid #C5D0DE}
 @media (min-width:860px){.ai-svc{grid-template-columns:minmax(0,1.1fr) minmax(0,1.8fr) minmax(0,1.2fr);align-items:baseline}}
 
-/* Hero: the AI register (AiHeroRegister.jsx) */
-.air-plate{position:relative;max-width:560px;width:100%;justify-self:end;margin:0 16px 16px 0}
-.air-plate::before{content:"";position:absolute;inset:16px -16px -16px 16px;background:#16305A}
-.air{position:relative;background:#FFFFFF;color:#0B1D3A;font-size:15px;line-height:1.3}
-.air i,.air em{font-style:normal}
-.air-head{display:flex;gap:14px;align-items:center;padding:20px 24px 18px}
-.air-mark{flex:none;width:40px;height:40px;border-radius:6px;background:#0B1D3A;display:flex;align-items:center;justify-content:center}
-.air-head b{display:block;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:21px;letter-spacing:-0.015em}
-.air-head span{color:#33425C;font-size:14px}
-.air-figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#0B1D3A;color:#FFFFFF;margin:0 24px;padding:18px 6px 16px}
-.air-figs > div{padding:0 14px;border-left:1px solid #2B3D5C;min-width:0}
-.air-figs > div:first-child{border-left:0}
-.air-figs b{display:block;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:900;font-size:clamp(34px,3.6vw,46px);line-height:1;letter-spacing:-0.04em;font-variant-numeric:tabular-nums}
-.air-figs > div:nth-child(2) b{color:#35C3DE}
-.air-figs span{display:block;padding-top:6px;font-size:13px;line-height:1.25;color:#C9D3E2}
-.air-rows{padding:10px 24px 4px}
-.air-r{display:grid;grid-template-columns:minmax(0,1fr) 84px 92px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid #E2E9F1}
-.air-h{border-top:0;padding:8px 0 6px;font-size:12.5px;font-weight:700;color:#33425C}
-.air-r b{display:block;font-weight:700;font-size:15px}
-.air-r em{display:block;color:#33425C;font-size:13px}
-.air-high,.air-std,.air-d{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:4px;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:13px;white-space:nowrap;box-sizing:border-box}
-.air-high{background:#0B1D3A;color:#FFFFFF}
-.air-std{padding:0;color:#33425C;font-family:'Red Hat Text',system-ui,sans-serif;font-weight:400}
-.air-go{padding:0;color:#0E7490}
-.air-limit{border:1.5px solid #0B1D3A}
-.air-stop{background:#0B1D3A;color:#FFFFFF}
-.air-intake{border:1.5px dashed #0891B2;color:#0E7490}
-.air-foot{display:flex;gap:10px;align-items:center;margin:6px 24px 0;padding:14px 0 18px;border-top:2px solid #0B1D3A;font-weight:700;font-size:14px}
-.air-note{position:relative;margin:0;padding:8px 24px 10px;background:#F1F5F9;color:#33425C;font-size:13px}
-.air.anim .air-r:not(.air-h){opacity:0;transform:translateY(8px);animation:airin .45s cubic-bezier(.2,.8,.2,1) forwards}
-.air.anim .air-foot{opacity:0;animation:airin .45s 1.35s ease-out forwards}
-@keyframes airin{to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.air.anim .air-r:not(.air-h),.air.anim .air-foot{opacity:1;transform:none;animation:none}}
-@media (max-width:999px){.air-plate{justify-self:start;max-width:600px}}
-@media (max-width:520px){
-  .air-plate{margin:0 10px 10px 0}.air-plate::before{inset:10px -10px -10px 10px}
-  .air-head{padding:16px 16px 14px}.air-figs{margin:0 16px;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 0;padding:16px 4px}
-  .air-figs > div:nth-child(3){border-left:0}
-  .air-rows{padding:8px 16px 4px}.air-r{grid-template-columns:minmax(0,1fr) 88px}.air-c2{display:none}
-  .air-foot{margin:6px 16px 0}.air-note{padding:8px 16px 10px}
-}
+/* Hero: three steps drawn straight onto the navy (AiHeroMap.jsx): the uses found, the register, the board */
+.aim{position:relative;max-width:540px;width:100%;justify-self:end;color:#FFFFFF}
+.aim i,.aim em{font-style:normal}
+.aim-top{display:flex;gap:18px;align-items:flex-end;padding-bottom:18px}
+.aim-top b{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:900;font-size:clamp(84px,8.6vw,124px);line-height:.8;letter-spacing:-0.05em;font-variant-numeric:tabular-nums;color:#35C3DE;min-width:1.15em}
+.aim-top span{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:clamp(20px,1.9vw,25px);line-height:1.15;letter-spacing:-0.015em;padding-bottom:2px}
+.aim-top em{display:block;color:#B8C4D6}
+.aim-chips{display:flex;flex-wrap:wrap;gap:8px}
+.aim-chip{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:6px;font-weight:700;font-size:14px;white-space:nowrap;box-sizing:border-box}
+.aim-chip.k{background:#FFFFFF;color:#0B1D3A}
+.aim-chip.n{border:1.5px dashed #35C3DE;color:#FFFFFF;background:#0B1D3A}
+.aim-key{display:flex;flex-wrap:wrap;gap:6px 22px;padding-top:14px;font-size:13.5px;color:#B8C4D6}
+.aim-key span{display:inline-flex;align-items:center;gap:8px}
+.aim-key i{width:16px;height:12px;border-radius:3px;box-sizing:border-box}
+.aim-key i.k{background:#FFFFFF}.aim-key i.n{border:1.5px dashed #35C3DE}
+.aim-join{display:block;width:100%;height:58px}
+.aim-join path{fill:none;stroke:#35C3DE;stroke-width:2;vector-effect:non-scaling-stroke}
+.aim-reg{display:flex;gap:16px;align-items:center;background:#FFFFFF;color:#0B1D3A;border-radius:8px;padding:18px 20px}
+.aim-reg .aim-mark{padding:0;flex:none;width:48px;height:48px;border-radius:6px;background:#0B1D3A;display:flex;align-items:center;justify-content:center}
+.aim-reg b{display:block;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:22px;letter-spacing:-0.015em;line-height:1.15}
+.aim-reg span{display:block;color:#33425C;font-size:15px;line-height:1.3;padding-top:2px}
+.aim-board{background:#0B1D3A;display:flex;gap:12px;align-items:center;justify-content:center;border:1.5px solid #35C3DE;border-radius:8px;padding:14px 20px;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:19px;letter-spacing:-0.01em}
+.aim-board em{font-family:'Red Hat Text',system-ui,sans-serif;font-weight:400;font-size:15px;color:#B8C4D6}
+.aim-note{margin:0;padding-top:14px;font-size:13px;color:#8FA1BD}
+.aim.anim .aim-chip,.aim.anim .aim-reg,.aim.anim .aim-board,.aim.anim .aim-key{opacity:0;animation:aimin .45s cubic-bezier(.2,.8,.2,1) forwards}
+.aim.anim .aim-chip{transform:translateY(6px)}
+.aim.anim .aim-join path{opacity:0;animation:aimin .5s ease-out forwards}
+@keyframes aimin{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.aim.anim .aim-chip,.aim.anim .aim-reg,.aim.anim .aim-board,.aim.anim .aim-key{opacity:1;transform:none;animation:none}.aim.anim .aim-join path{opacity:1;animation:none}}
+@media (max-width:999px){.aim{justify-self:start;max-width:600px}}
+@media (max-width:520px){.aim-chip{font-size:13px;height:30px;padding:0 10px}.aim-board{flex-direction:column;gap:2px}}

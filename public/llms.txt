@@ -10,7 +10,7 @@
 
 - [Provant Learn](/learn): Hands-on CompTIA exam preparation. Simulated hands-on labs for performance-based questions, an exam engine with timed mocks, and a mock score with the three domains to fix first. Free taster labs, no card needed.
 - [CompTIA Network+ N10-009 practice labs](/comptia-network-plus-labs): Hands-on Network+ simulation labs.
-- [CompTIA Security+ SY0-701 practice labs](/comptia-security-plus-labs): Hands-on Security+ simulation labs.
+- [CompTIA Security+ SY0-701 practice exam and PBQ labs](/comptia-security-plus-labs): Security+ practice: hands-on simulation labs for performance-based questions, a timed practice exam scored out of 900, and study questions with reasoning. Two free taster labs.
 - [CompTIA CySA+ CS0-004 practice labs](/comptia-cysa-plus-labs): Hands-on CySA+ simulation labs.
 - [CompTIA A+ Core 1 220-1201 practice labs](/comptia-aplus-core1-labs): Hands-on A+ Core 1 practice labs.
 - [CompTIA A+ Core 2 220-1202 practice labs](/comptia-aplus-core2-labs): Hands-on A+ Core 2 practice labs.

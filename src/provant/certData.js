@@ -2,7 +2,7 @@
 // page title and description. Moved here from the five legacy *LabsPage.jsx
 // files so one template (ProvantCertPage) can render every cert. Prices are
 // never literals: FAQ answers read them from the catalogue.
-import { priceOf, savingOf, lookup, formatPrice } from '@/lib/catalogue';
+import { priceOf, savingOf, lookup, formatPrice, CONTENT, EXAM_FORMAT } from '@/lib/catalogue';
 
 const secplus = (() => {
   const PACK1_LABS = [
@@ -21,7 +21,23 @@ const secplus = (() => {
     { num: 4, title: 'Firewall policy audit and remediation',                                                      diff: 'Hard',         time: 25, obj: '4.4 / 4.5',       tool: 'FORTIGUARD Auditor' },
     { num: 5, title: 'Certificate authority compromise — full PKI rotation and trust chain re-establishment',      diff: 'Expert',       time: 40, obj: '1.4 / 3.9 / 4.1', tool: 'Linux CLI' },
   ];
+  // Figures in the practice answers come from the catalogue, so they cannot drift from the page.
+  const MOCK = EXAM_FORMAT.secplus;
+  const POOL = CONTENT.secplus;
+  const FREE_LABS = PACK1_LABS.filter((l) => l.free).length;
   const FAQ = [
+    {
+      q: 'Is there a Security+ SY0-701 practice exam?',
+      a: `Yes. The Exam Engine (${formatPrice(priceOf('secplus_exam'))}) has two modes. Exam Mode is a timed practice exam in the exam's own format: ${MOCK.labs} hands-on labs, then ${MOCK.mcqs} multiple-choice questions, on one ${MOCK.minutes}-minute clock, with a score out of 900 and ${MOCK.pass} to pass. Each sitting draws a different set from ${POOL.mcqExam.toLocaleString('en-GB')} exam-only questions and ${POOL.pbqExam} exam-only labs, and the report shows your three weakest domains. Study Mode is untimed practice questions with full reasoning. The practice exams are independently written by Provant and are not official CompTIA exam content, and the score is our estimate.`,
+    },
+    {
+      q: 'How do I practise Security+ performance-based questions (PBQs)?',
+      a: `By doing them. Each lab on this page is PBQ practice: a simulated system with a brief, a fault to find and a scoring checklist, mapped to SY0-701 objectives. There are ${POOL.sellableLabs} labs across two packs, and every practice exam in the Exam Engine opens with ${MOCK.labs} more. For what a PBQ is and how it is scored, see our explainer: What is a CompTIA PBQ? at /what-is-a-comptia-pbq.`,
+    },
+    {
+      q: 'Can I try Security+ practice labs for free?',
+      a: `Yes. ${FREE_LABS === 2 ? 'Two' : FREE_LABS} taster labs are free: a firewall policy audit and an SSH hardening review. Open either from the lab list on this page and create a free Provant Learn account to start it. No card is needed.`,
+    },
     {
       q: 'How realistic is the Linux environment in the labs?',
       a: "A representative Linux environment — not a click-through simulator, but also not a containerised Linux VM. The Foundation Labs put you in a Linux-style CLI where you type ss -tlnp, ls /etc/ssh/, grep PermitRootLogin and other diagnostic commands, get realistic output, and make configuration changes that affect the lab state. The available commands panel guides what's possible in each scenario, but you type every command yourself.",
@@ -59,8 +75,10 @@ const secplus = (() => {
     pack1Labs: PACK1_LABS,
     pack2Labs: PACK2_LABS,
     faq: FAQ,
-    title: 'CompTIA Security+ SY0-701 Practice Labs | Provant Learn',
-    description: '10 hands-on Security+ SY0-701 simulation labs across 2 tiers. Linux-style CLI hardening, FORTIGUARD firewall policy auditing, and identity management. One-time purchase, Lifetime access. CompTIA Authorised Partner.',
+    title: 'CompTIA Security+ SY0-701 Practice Exam and PBQ Labs | Provant Learn',
+    // No partner claim here: this line is also the page's opening paragraph and its
+    // product description, and canon brand.partner_status keeps an unpaired claim off lab pages.
+    description: `Security+ SY0-701 practice: ${POOL.sellableLabs} hands-on PBQ labs, a timed practice exam scored out of 900, and study questions with full reasoning. ${FREE_LABS === 2 ? 'Two' : FREE_LABS} labs are free to try. One-off payment, lifetime access.`,
   };
 })();
 

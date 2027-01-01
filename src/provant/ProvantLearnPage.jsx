@@ -57,7 +57,7 @@ export default function ProvantLearnPage() {
 
   return (
     <div className="pv">
-      <Seo title="Provant Learn: hands-on CompTIA exam preparation" description="Practise performance-based questions in simulated Cisco IOS-style and Linux labs, then sit full, timed mock exams with a score by domain." path="/learn" />
+      <Seo title="Provant Learn: hands-on CompTIA exam preparation" description="Practise performance-based questions in simulated firewall, SIEM and service desk consoles and on Linux command lines, then sit full, timed mock exams with a score by domain." path="/learn" />
       <div style={{"background": "#F1F5F9", "color": "#0B1D3A", "fontFamily": "'Red Hat Text', system-ui, sans-serif", "fontSize": "18px", "lineHeight": "1.5"}}>
 
 <section id="labs" style={{"background": "#0B1D3A", "color": "#FFFFFF", "position": "relative", "overflow": "hidden"}}>

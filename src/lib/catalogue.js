@@ -226,7 +226,7 @@ export const CERTS = [
       highlights: [
         'Internal port scan detection & containment',
         'Malicious cron job persistence removal',
-        'SIEM log correlation via Arclight SIEM visual',
+        'SIEM log correlation and incident triage',
         'Vulnerability assessment and remediation triage',
         'Credential harvesting & ransomware eradication',
       ],

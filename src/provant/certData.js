@@ -51,7 +51,7 @@ function practiceFaqs({ key, short, code, free }) {
 
 const secplus = (() => {
   const PACK1_LABS = [
-    { num: 'F', title: 'Firewall policy audit: remote access',                                       diff: 'Easy',         obj: '4.5',                          tool: 'FORTIGUARD Auditor', free: true, learnPath: '/pbq-lab/comptia-security-plus/lab/bd52d4ae-b8fa-49a8-b8c3-6d6b13fe720a' },
+    { num: 'F', title: 'Firewall policy audit: remote access',                                       diff: 'Easy',         obj: '4.5',                          tool: 'Firewall console', free: true, learnPath: '/pbq-lab/comptia-security-plus/lab/bd52d4ae-b8fa-49a8-b8c3-6d6b13fe720a' },
     { num: 'F', title: 'SSH hardening: daemon configuration review',                                 diff: 'Easy',         obj: '4.1',                          tool: 'Linux CLI', free: true, learnPath: '/pbq-lab/comptia-security-plus/lab/2e5a8b1f-3c4d-4f6a-9b7c-1d2e3f4a5b6c' },
     { num: 1, title: 'Firewall rule misconfiguration',                                           diff: 'Easy',         time: 8,  obj: '1.1 / 3.2',       tool: 'Linux CLI' },
     { num: 2, title: 'Sensitive file permission misconfiguration',                               diff: 'Easy',         time: 8,  obj: '1.1 / 3.3',       tool: 'Linux CLI' },
@@ -63,7 +63,7 @@ const secplus = (() => {
     { num: 1, title: 'Unauthorised service account — privilege audit and remediation',                              diff: 'Easy',         time: 10, obj: '4.4 / 4.6',       tool: 'Linux CLI' },
     { num: 2, title: 'Stale user account lockdown — offboarded employee access audit',                             diff: 'Easy',         time: 10, obj: '4.6 / 4.9',       tool: 'Linux CLI' },
     { num: 3, title: 'MFA enforcement — TOTP on production bastion SSH',                                           diff: 'Intermediate', time: 20, obj: '4.1 / 4.6 / 4.9', tool: 'Linux CLI' },
-    { num: 4, title: 'Firewall policy audit and remediation',                                                      diff: 'Hard',         time: 25, obj: '4.4 / 4.5',       tool: 'FORTIGUARD Auditor' },
+    { num: 4, title: 'Firewall policy audit and remediation',                                                      diff: 'Hard',         time: 25, obj: '4.4 / 4.5',       tool: 'Firewall console' },
     { num: 5, title: 'Certificate authority compromise — full PKI rotation and trust chain re-establishment',      diff: 'Expert',       time: 40, obj: '1.4 / 3.9 / 4.1', tool: 'Linux CLI' },
   ];
   // Figures in the practice answers come from the catalogue, so they cannot drift from the page.
@@ -93,7 +93,7 @@ const secplus = (() => {
     },
     {
       q: "What's the difference between Foundation Labs and Advanced Labs?",
-      a: `Foundation Labs is the ${formatPrice(priceOf('secplus_pack'))} entry pack — five Linux CLI scenarios covering firewall rule misconfiguration, file permission auditing, insecure legacy services (Telnet/FTP), privilege escalation triage, and post-pentest remediation. Advanced Labs is the ${formatPrice(priceOf('secplus_pack_2'))} second pack and adds the FORTIGUARD Policy Auditor — a visual firewall rule audit tool — plus identity management labs covering service account auditing, MFA enforcement on bastion SSH, stale account lockdown, and a full PKI rotation. Complete (${formatPrice(priceOf('secplus_complete'))}) is both packs together at a ${formatPrice(savingOf('secplus_complete'))} discount. All packs are one-time purchases with lifetime access from your purchase date and unlimited retries on every lab.`,
+      a: `Foundation Labs is the ${formatPrice(priceOf('secplus_pack'))} entry pack — five Linux CLI scenarios covering firewall rule misconfiguration, file permission auditing, insecure legacy services (Telnet/FTP), privilege escalation triage, and post-pentest remediation. Advanced Labs is the ${formatPrice(priceOf('secplus_pack_2'))} second pack and adds a firewall policy console for auditing rules, plus identity management labs covering service account auditing, MFA enforcement on bastion SSH, stale account lockdown, and a full PKI rotation. Complete (${formatPrice(priceOf('secplus_complete'))}) is both packs together at a ${formatPrice(savingOf('secplus_complete'))} discount. All packs are one-time purchases with lifetime access from your purchase date and unlimited retries on every lab.`,
     },
     {
       q: 'Are these labs enough on their own to pass Security+?',
@@ -130,20 +130,20 @@ const secplus = (() => {
 
 const netplus = (() => {
   const PACK1_LABS = [
-    { num: 'F', title: 'Port down — finance workstation offline',                                 diff: 'Easy',         obj: '5.2',                          tool: 'FL-NETSIM', free: true, learnPath: '/pbq-lab/comptia-network-plus/lab/7290f083-9e6f-4947-a032-a817eb518a8a' },
+    { num: 'F', title: 'Port down — finance workstation offline',                                 diff: 'Easy',         obj: '5.2',                          tool: 'Live topology', free: true, learnPath: '/pbq-lab/comptia-network-plus/lab/7290f083-9e6f-4947-a032-a817eb518a8a' },
     { num: 'F', title: 'Workstation connectivity fault triage',                                   diff: 'Easy',         obj: '5.3',                          tool: 'Connectivity board', free: true, learnPath: '/pbq-lab/comptia-network-plus/lab/7951a1a5-0d23-4ed9-a18c-29c62f1edd91' },
     { num: 1, title: 'DNS server misconfiguration',                                                diff: 'Easy',         time: 8,  obj: '1.6 / 5.3 / 5.5',             tool: 'Cisco IOS' },
     { num: 2, title: 'Default gateway fault diagnosis',                                           diff: 'Easy',         time: 8,  obj: '1.4 / 5.3',                    tool: 'Cisco IOS' },
-    { num: 3, title: 'DMZ configuration and ACL troubleshooting',                                diff: 'Intermediate', time: 30, obj: '3.5 / 2.4 / 3.2',              tool: 'FL-NETSIM' },
-    { num: 4, title: 'Dual ACL fault — multi-VLAN routing failure',                             diff: 'Hard',         time: 30, obj: '3.5 / 2.4 / 5.1',              tool: 'FL-NETSIM' },
-    { num: 5, title: 'Enterprise multi-fault: VLAN trunk, ACL and static route recovery',       diff: 'Expert',       time: 25, obj: '1.4 / 2.3 / 2.4 / 3.5',        tool: 'FL-NETSIM' },
+    { num: 3, title: 'DMZ configuration and ACL troubleshooting',                                diff: 'Intermediate', time: 30, obj: '3.5 / 2.4 / 3.2',              tool: 'Live topology' },
+    { num: 4, title: 'Dual ACL fault — multi-VLAN routing failure',                             diff: 'Hard',         time: 30, obj: '3.5 / 2.4 / 5.1',              tool: 'Live topology' },
+    { num: 5, title: 'Enterprise multi-fault: VLAN trunk, ACL and static route recovery',       diff: 'Expert',       time: 25, obj: '1.4 / 2.3 / 2.4 / 3.5',        tool: 'Live topology' },
   ];
   const PACK2_LABS = [
     { num: 1, title: 'DHCP scope exhaustion — lease pool troubleshooting',        diff: 'Easy',         time: 10, obj: '2.2 / 3.1',             tool: 'Cisco IOS' },
     { num: 2, title: 'Port security violation — MAC binding recovery',            diff: 'Easy',         time: 10, obj: '2.3 / 4.3 / 5.5',       tool: 'Cisco IOS' },
-    { num: 3, title: 'VLAN trunk misconfiguration — finance network isolation',   diff: 'Intermediate', time: 25, obj: '2.3 / 5.3',             tool: 'FL-NETSIM' },
-    { num: 4, title: 'Asymmetric routing investigation via packet capture',       diff: 'Hard',         time: 15, obj: '2.3 / 5.4 / 5.5',       tool: 'NETCAP Analyzer' },
-    { num: 5, title: 'SNMP multi-site bandwidth and interface fault triage',      diff: 'Expert',       time: 20, obj: '2.1 / 3.2 / 5.4 / 5.5', tool: 'NETPULSE NMS' },
+    { num: 3, title: 'VLAN trunk misconfiguration — finance network isolation',   diff: 'Intermediate', time: 25, obj: '2.3 / 5.3',             tool: 'Live topology' },
+    { num: 4, title: 'Asymmetric routing investigation via packet capture',       diff: 'Hard',         time: 15, obj: '2.3 / 5.4 / 5.5',       tool: 'Packet capture' },
+    { num: 5, title: 'SNMP multi-site bandwidth and interface fault triage',      diff: 'Expert',       time: 20, obj: '2.1 / 3.2 / 5.4 / 5.5', tool: 'Network monitor' },
   ];
   const FAQ = [
     ...practiceFaqs({ key: 'netplus', short: 'Network+', code: 'N10-009', free: ['a switch port fault', 'a workstation connectivity triage'] }),
@@ -157,7 +157,7 @@ const netplus = (() => {
     },
     {
       q: "What's the difference between Foundation Labs and Advanced Labs?",
-      a: `Foundation Labs is the ${formatPrice(priceOf('netplus_pack'))} entry pack — five Cisco IOS scenarios covering DNS misconfiguration, default gateway faults, DMZ ACL troubleshooting, dual-VLAN routing, and an enterprise multi-fault recovery. Advanced Labs is the ${formatPrice(priceOf('netplus_pack_2'))} second pack and adds three Provant Learn-built tools beyond the CLI: FL-NETSIM (network topology simulator), NETCAP Analyzer (packet capture), and NETPULSE NMS (multi-site monitoring). Complete (${formatPrice(priceOf('netplus_complete'))}) is both packs together at a ${formatPrice(savingOf('netplus_complete'))} discount. All packs are one-time purchases with lifetime access from your purchase date and unlimited retries on every lab.`,
+      a: `Foundation Labs is the ${formatPrice(priceOf('netplus_pack'))} entry pack — five Cisco IOS scenarios covering DNS misconfiguration, default gateway faults, DMZ ACL troubleshooting, dual-VLAN routing, and an enterprise multi-fault recovery. Advanced Labs is the ${formatPrice(priceOf('netplus_pack_2'))} second pack and adds three tools beyond the command line: a live network topology, packet capture and a multi-site network monitor. Complete (${formatPrice(priceOf('netplus_complete'))}) is both packs together at a ${formatPrice(savingOf('netplus_complete'))} discount. All packs are one-time purchases with lifetime access from your purchase date and unlimited retries on every lab.`,
     },
     {
       q: 'Are these labs enough on their own to pass Network+?',
@@ -202,8 +202,8 @@ const cysa = (() => {
   const PACK2_LABS = [
     { num: 1, title: 'Malicious cron job — persistence investigation and removal',                     diff: 'Easy',         time: 10, obj: '1.2 / 2.2',             tool: 'Linux CLI' },
     { num: 2, title: 'Internal port scan detection and host containment',                              diff: 'Easy',         time: 10, obj: '1.2 / 1.3',             tool: 'Linux CLI' },
-    { num: 3, title: 'SIEM log correlation and incident triage',                                       diff: 'Intermediate', time: 25, obj: '1.2 / 1.3 / 2.4',       tool: 'Arclight SIEM' },
-    { num: 4, title: 'Vulnerability assessment and remediation triage',                                diff: 'Hard',         time: 30, obj: '2.1 / 2.2 / 2.3 / 2.4', tool: 'NETSCAN PRO' },
+    { num: 3, title: 'SIEM log correlation and incident triage',                                       diff: 'Intermediate', time: 25, obj: '1.2 / 1.3 / 2.4',       tool: 'SIEM console' },
+    { num: 4, title: 'Vulnerability assessment and remediation triage',                                diff: 'Hard',         time: 30, obj: '2.1 / 2.2 / 2.3 / 2.4', tool: 'Vulnerability scanner' },
     { num: 5, title: 'Credential harvesting and ransomware staging — multi-server eradication',       diff: 'Expert',       time: 25, obj: '1.2 / 1.4 / 2.2 / 3.3', tool: 'Linux CLI' },
   ];
   const FAQ = [
@@ -218,7 +218,7 @@ const cysa = (() => {
     },
     {
       q: "What's the difference between Foundation Labs and Advanced Labs?",
-      a: `Foundation Labs is the ${formatPrice(priceOf('cysa_pack'))} entry pack — five Linux CLI investigation scenarios covering suspicious process and outbound connection investigation, web application brute force, SSH brute force and containment, web shell compromise and lateral movement, and a multi-stage APT campaign threat hunt. Advanced Labs is the ${formatPrice(priceOf('cysa_pack_2'))} second pack and adds the Arclight SIEM and NETSCAN PRO interactive tools, plus cron persistence, port scan detection, SIEM log correlation, vulnerability assessment triage, and a credential harvesting and ransomware staging incident. Complete (${formatPrice(priceOf('cysa_complete'))}) is both packs together at a ${formatPrice(savingOf('cysa_complete'))} discount. All packs are one-time purchases with lifetime access from your purchase date and unlimited retries on every lab.`,
+      a: `Foundation Labs is the ${formatPrice(priceOf('cysa_pack'))} entry pack — five Linux CLI investigation scenarios covering suspicious process and outbound connection investigation, web application brute force, SSH brute force and containment, web shell compromise and lateral movement, and a multi-stage APT campaign threat hunt. Advanced Labs is the ${formatPrice(priceOf('cysa_pack_2'))} second pack and adds a SIEM console and a vulnerability scanner, plus cron persistence, port scan detection, SIEM log correlation, vulnerability assessment triage, and a credential harvesting and ransomware staging incident. Complete (${formatPrice(priceOf('cysa_complete'))}) is both packs together at a ${formatPrice(savingOf('cysa_complete'))} discount. All packs are one-time purchases with lifetime access from your purchase date and unlimited retries on every lab.`,
     },
     {
       q: 'Are these labs enough on their own to pass CySA+?',
@@ -250,18 +250,18 @@ const cysa = (() => {
 const aplus_core1 = (() => {
   const PACK1_LABS = [
     { num: 'F', title: 'Laptop hardware health triage', diff: 'Easy', obj: '5.0', tool: 'Hardware diagnostics', free: true, learnPath: '/pbq-lab/comptia-a-plus-core-1/lab/401fe7be-d883-4a50-9847-a6c187883a48' },
-    { num: 1, title: 'Thermal throttling and fan-curve diagnosis',            diff: 'Easy',         time: 10, obj: '3.0 / 5.0', tool: 'THERMGRID' },
-    { num: 2, title: 'Mobile hotspot and eSIM provisioning triage',           diff: 'Intermediate', time: 12, obj: '1.0',       tool: 'CELLPLAN' },
-    { num: 3, title: 'Printer fleet outage — driver, spooler and queue path', diff: 'Intermediate', time: 12, obj: '5.0',       tool: 'FLEETSPOOL' },
-    { num: 4, title: 'Switch port, VLAN and uplink misconfiguration',         diff: 'Hard',         time: 15, obj: '2.0',       tool: 'PORTGRID' },
-    { num: 5, title: 'Two concurrent faults — multi-symptom isolation',       diff: 'Expert',       time: 25, obj: '5.0 / 3.0', tool: 'FAULTGRID' },
+    { num: 1, title: 'Thermal throttling and fan-curve diagnosis',            diff: 'Easy',         time: 10, obj: '3.0 / 5.0', tool: 'Diagnostic workbench' },
+    { num: 2, title: 'Mobile hotspot and eSIM provisioning triage',           diff: 'Intermediate', time: 12, obj: '1.0',       tool: 'Diagnostic workbench' },
+    { num: 3, title: 'Printer fleet outage — driver, spooler and queue path', diff: 'Intermediate', time: 12, obj: '5.0',       tool: 'Diagnostic workbench' },
+    { num: 4, title: 'Switch port, VLAN and uplink misconfiguration',         diff: 'Hard',         time: 15, obj: '2.0',       tool: 'Diagnostic workbench' },
+    { num: 5, title: 'Two concurrent faults — multi-symptom isolation',       diff: 'Expert',       time: 25, obj: '5.0 / 3.0', tool: 'Diagnostic workbench' },
   ];
   const PACK2_LABS = [
-    { num: 1, title: 'Office Wi-Fi channel and interference planning', diff: 'Easy',         time: 10, obj: '2.0',       tool: 'RFPLAN' },
-    { num: 2, title: 'UEFI boot order and Secure Boot recovery',       diff: 'Intermediate', time: 12, obj: '3.0',       tool: 'FIRMBOOT' },
-    { num: 3, title: 'Intermittent shutdown and POST-code isolation',  diff: 'Hard',         time: 15, obj: '5.0 / 3.0', tool: 'POSTTRACE' },
-    { num: 4, title: 'VDI host contention and client provisioning',    diff: 'Hard',         time: 15, obj: '4.0',       tool: 'VDIOPS' },
-    { num: 5, title: 'Degraded array rebuild and backplane fault',     diff: 'Expert',       time: 25, obj: '3.0 / 5.0', tool: 'ARRAYOPS' },
+    { num: 1, title: 'Office Wi-Fi channel and interference planning', diff: 'Easy',         time: 10, obj: '2.0',       tool: 'Diagnostic workbench' },
+    { num: 2, title: 'UEFI boot order and Secure Boot recovery',       diff: 'Intermediate', time: 12, obj: '3.0',       tool: 'Diagnostic workbench' },
+    { num: 3, title: 'Intermittent shutdown and POST-code isolation',  diff: 'Hard',         time: 15, obj: '5.0 / 3.0', tool: 'Diagnostic workbench' },
+    { num: 4, title: 'VDI host contention and client provisioning',    diff: 'Hard',         time: 15, obj: '4.0',       tool: 'Diagnostic workbench' },
+    { num: 5, title: 'Degraded array rebuild and backplane fault',     diff: 'Expert',       time: 25, obj: '3.0 / 5.0', tool: 'Diagnostic workbench' },
   ];
   const FAQ = [
     ...practiceFaqs({ key: 'aplus_core1', short: 'A+ Core 1', code: '220-1201', free: ['a laptop hardware health triage'] }),
@@ -311,18 +311,18 @@ const aplus_core1 = (() => {
 const aplus_core2 = (() => {
   const PACK1_LABS = [
     { num: 'F', title: 'Suspicious process: find it, stop it and quarantine it', diff: 'Easy', obj: '2.0', tool: 'Process and scan console', free: true, learnPath: '/pbq-lab/comptia-a-plus-core-2/lab/afd3655f-f966-4961-8c20-c9372ec084e9' },
-    { num: 1, title: 'Disk Management — partition, volume and drive-letter repair', diff: 'Easy',         time: 10, obj: '1.0',       tool: 'DISKMGR' },
-    { num: 2, title: 'Ticket triage, prioritisation and documentation quality',     diff: 'Easy',         time: 10, obj: '4.0',       tool: 'SERVICEDESK' },
-    { num: 3, title: 'Workstation hardening baseline — firewall, Defender, policy', diff: 'Intermediate', time: 12, obj: '2.0',       tool: 'HARDENOPS' },
-    { num: 4, title: 'Boot failure recovery — WinRE, bootrec and BCD rebuild',      diff: 'Hard',         time: 15, obj: '3.0',       tool: 'RECOVERYSHELL' },
-    { num: 5, title: 'Malware removal — seven-step remediation under quarantine',   diff: 'Expert',       time: 25, obj: '2.0 / 3.0', tool: 'MALOPS' },
+    { num: 1, title: 'Disk Management — partition, volume and drive-letter repair', diff: 'Easy',         time: 10, obj: '1.0',       tool: 'Windows admin console' },
+    { num: 2, title: 'Ticket triage, prioritisation and documentation quality',     diff: 'Easy',         time: 10, obj: '4.0',       tool: 'Service desk' },
+    { num: 3, title: 'Workstation hardening baseline — firewall, Defender, policy', diff: 'Intermediate', time: 12, obj: '2.0',       tool: 'Diagnostic workbench' },
+    { num: 4, title: 'Boot failure recovery — WinRE, bootrec and BCD rebuild',      diff: 'Hard',         time: 15, obj: '3.0',       tool: 'Windows admin console' },
+    { num: 5, title: 'Malware removal — seven-step remediation under quarantine',   diff: 'Expert',       time: 25, obj: '2.0 / 3.0', tool: 'Diagnostic workbench' },
   ];
   const PACK2_LABS = [
-    { num: 1, title: 'Slow boot and startup-application triage',            diff: 'Easy',         time: 10, obj: '3.0',       tool: 'STARTUPSCOPE' },
-    { num: 2, title: 'Local users, groups and UAC elevation repair',        diff: 'Intermediate', time: 12, obj: '1.0 / 2.0', tool: 'ACCTMGR' },
-    { num: 3, title: 'NTFS vs share permissions — effective-access repair', diff: 'Hard',         time: 15, obj: '2.0',       tool: 'ACCESSAUDIT' },
-    { num: 4, title: 'Backup verification and change-controlled restore',   diff: 'Hard',         time: 15, obj: '4.0',       tool: 'RESTOREOPS' },
-    { num: 5, title: 'Domain join, GPO application and profile corruption', diff: 'Expert',       time: 25, obj: '1.0',       tool: 'DOMAINOPS' },
+    { num: 1, title: 'Slow boot and startup-application triage',            diff: 'Easy',         time: 10, obj: '3.0',       tool: 'Diagnostic workbench' },
+    { num: 2, title: 'Local users, groups and UAC elevation repair',        diff: 'Intermediate', time: 12, obj: '1.0 / 2.0', tool: 'Windows admin console' },
+    { num: 3, title: 'NTFS vs share permissions — effective-access repair', diff: 'Hard',         time: 15, obj: '2.0',       tool: 'Windows admin console' },
+    { num: 4, title: 'Backup verification and change-controlled restore',   diff: 'Hard',         time: 15, obj: '4.0',       tool: 'Windows admin console' },
+    { num: 5, title: 'Domain join, GPO application and profile corruption', diff: 'Expert',       time: 25, obj: '1.0',       tool: 'Diagnostic workbench' },
   ];
   const FAQ = [
     ...practiceFaqs({ key: 'aplus_core2', short: 'A+ Core 2', code: '220-1202', free: ['a suspicious process hunt on a Windows laptop'] }),

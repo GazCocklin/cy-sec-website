@@ -18,11 +18,29 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800;900&amp;family=Red+Hat+Text:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Caveat:wght@600&amp;display=swap" />
     
     <!-- Google tag (gtag.js) — single library load serves both GA4 and Google Ads -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LRMVJPVBMZ"></script>
     <script>
+      // Visits that are not customers are not measured: any address other than the live
+      // site (staging, previews), and any device marked as the team's own at /api/count-me.
+      // "Quiet" means no tag below is loaded and src/lib/track.js sends nothing.
+      window.__pvQuiet = (function() {
+        try {
+          var h = window.location.hostname;
+          if (h !== 'provant.co.uk' && h !== 'www.provant.co.uk') return 'host';
+          if (/(?:^|;\s*)pv_internal=1(?:;|$)/.test(document.cookie)) return 'device';
+        } catch(e) {}
+        return '';
+      })();
+      if (window.__pvQuiet) window['ga-disable-G-LRMVJPVBMZ'] = true;
+
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
+      if (!window.__pvQuiet) {
+        var gtagLib = document.createElement('script');
+        gtagLib.async = true;
+        gtagLib.src = 'https://www.googletagmanager.com/gtag/js?id=G-LRMVJPVBMZ';
+        document.head.appendChild(gtagLib);
+      }
 
       // Default: deny all until user consents via banner
       gtag('consent', 'default', {
@@ -58,7 +76,7 @@
       window._linkedin_data_partner_ids.push(_linkedin_partner_id);
 
       window.__loadLinkedIn = function() {
-        if (window.__linkedinLoaded) return;
+        if (window.__pvQuiet || window.__linkedinLoaded) return;
         window.__linkedinLoaded = true;
         (function(l) {
           if (!l){window.lintrk = function(a,b){window.lintrk.q.push([a,b])};
@@ -72,7 +90,7 @@
 
       // Meta Pixel — loaded only after marketing consent
       window.__loadMetaPixel = function() {
-        if (window.__metaLoaded) return;
+        if (window.__pvQuiet || window.__metaLoaded) return;
         window.__metaLoaded = true;
         // The pixel ID from Meta Events Manager. Empty means the pixel stays off.
         // Dataset "Provant website" in the Meta business portfolio.

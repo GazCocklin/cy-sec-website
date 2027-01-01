@@ -1,83 +1,61 @@
-// Hero graphic for the AI governance page: how a governed organisation runs AI, drawn in the
-// control room's map style (boxes with an icon tile, lines that draw in, top to bottom).
-// Gaz asked for "a visual map like the agent screen" (Growth chat, 30 Dec 2026).
-// It plays once on load and rests in its finished state; with reduced motion nothing moves.
+// Hero graphic for the AI governance page: the work in three steps, drawn straight onto the navy.
+// Every use of AI found (the ones on a list and the ones on nobody's), one register, one board.
+// History: the first version was a nine-box flow chart on a desk photograph, which Gaz found too
+// much (1 Jan 2027); a register table in its place read as generic. This sits between the two:
+// still a map, as he asked for on 30 Dec 2026, with three stops instead of nine.
+// The uses and the figures are the film's own (explainers/markup.js, TEAMS): 12 found, 7 of them
+// on nobody's list. Keep the two in step. It plays once on load; with reduced motion nothing moves.
 import React, { useEffect, useState } from 'react';
 import { prefersStill } from './useProvantPage';
 import { TICK } from './parts';
 
-// No stock line icons (Gaz, 30 Dec 2026): people and meetings are small crops of the site's own
-// photographs (public/provant/ai, cut from the explainer photos), and the register carries the
-// Provant tick. The plate itself is the white-desk photograph.
-const PIC = '/provant/ai';
-// The middle row is what people actually ask, not a set of invented tools: the coloured tool marks
-// read as generic (Gaz, 30 Dec 2026), so the hero keeps to the Provant palette.
-const ASKS = [['Can I use this tool?', 20], ['What can it see?', 196], ['Who signed it off?', 372]];
-// [path, seconds before it draws]
-const LINES = [
-  ['M280 84 V108 H104 V128', 0.5], ['M280 84 V128', 0.55], ['M280 84 V108 H456 V128', 0.6],
-  ['M104 188 V240', 1.3], ['M280 188 V240', 1.35], ['M456 188 V240', 1.4],
-  ['M150 360 V408', 2.1], ['M410 360 V408', 2.2],
-  ['M150 476 V498 H232 V516', 2.9], ['M410 476 V498 H328 V516', 3],
+// [use, already on a list]
+const USES = [
+  ['Office suite copilot', true], ['Website chat assistant', false], ['Code assistant', true], ['CV screening', false],
+  ['CRM email drafting', true], ['Call notes summariser', false], ['Invoice reading workflow', false], ['Reply suggestions', true],
+  ['Forecast copilot', false], ['Test generator', true], ['Log triage agent', false], ['Policy Q&A bot', false],
 ];
+const FOUND = USES.length;
+const UNLISTED = USES.filter(([, known]) => !known).length;
+const Tick = ({ fill, h }) => (<svg aria-hidden="true" viewBox="-2 -742 701 742" style={{ height: `${h}px`, width: 'auto', flex: 'none' }}><path fill={fill} d={TICK} /></svg>);
 const d = (t) => ({ animationDelay: `${t}s` });
 
-function Box({ x, y, w, h = 64, t, you, pic, title, sub }) {
-  return (
-    <g className="mn" style={d(t)}>
-      <rect x={x} y={y} width={w} height={h} rx="6" fill={you ? '#0B1D3A' : '#FFFFFF'} stroke="#0B1D3A" strokeWidth="1.5" />
-      <image href={`${PIC}/${pic}.webp`} x={x + 8} y={y + 8} width="48" height="48" preserveAspectRatio="xMidYMid slice" style={{ clipPath: 'inset(0 round 6px)' }} />
-      <text x={x + 68} y={y + 29} className="mt" fill={you ? '#FFFFFF' : '#0B1D3A'}>{title}</text>
-      <text x={x + 68} y={y + 48} className="ms" fill={you ? '#C9D3E2' : '#33425C'}>{sub}</text>
-    </g>
-  );
-}
-
 export default function AiHeroMap() {
+  const still = prefersStill();
   const [anim, setAnim] = useState(false);
-  useEffect(() => { if (!prefersStill()) setAnim(true); }, []);
+  const [n, setN] = useState(still ? FOUND : 0);
+  useEffect(() => {
+    if (still) return undefined;
+    setAnim(true);
+    // The count follows the chips as they arrive: the listed ones first, then the ones the review finds.
+    const timers = USES.map((_, i) => setTimeout(() => setN(i + 1), 450 + i * 130));
+    return () => timers.forEach(clearTimeout);
+  }, [still]);
+  // Listed uses arrive first, then the found ones, so the number climbs past what the firm thought it had.
+  const order = [...USES.filter(([, k]) => k), ...USES.filter(([, k]) => !k)].map(([u]) => u);
+  const after = 0.45 + FOUND * 0.13;
+
   return (
-    <div className="aim-plate" role="img" aria-label="How a governed organisation runs AI. Your teams ask three things: can I use this tool, what can it see, and who signed it off. Every tool goes on one AI register with its owner and its risk: in this example 12 uses, 3 of them high risk and 1 waiting at intake. From the register, an approval gate decides go, limit or stop, and a quarterly review has owners confirm each use. Both feed the proof you can show your board. The example is illustrative.">
-      <svg aria-hidden="true" viewBox="0 0 560 600" className={`aim${anim ? ' anim' : ''}`}>
-        <defs>
-          <marker id="aimarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#0B1D3A" strokeWidth="1.8" /></marker>
-        </defs>
-        <image href="/provant/explainers/b3.webp" x="0" y="0" width="560" height="600" preserveAspectRatio="xMaxYMid slice" />
-        {LINES.map(([p, t]) => {
-          const m = /^M(\d+) (\d+)/.exec(p);
-          return (
-            <g key={p}>
-              <path className="ln" style={d(t)} d={p} pathLength="1" fill="none" stroke="#0B1D3A" strokeWidth="2" strokeLinejoin="round" />
-              <path className="lf" style={d(t + 0.4)} d={p} fill="none" stroke="none" markerEnd="url(#aimarr)" />
-              <circle className="lf" style={d(t)} cx={m[1]} cy={m[2]} r="4" fill="#0B1D3A" />
-            </g>
-          );
-        })}
-        <Box x={145} y={20} w={270} t={0.1} you pic="teams" title="Your teams" sub="Ask for a tool, or use one" />
-        {ASKS.map(([q, x], i) => (
-          <g key={q} className="mn" style={d(0.85 + i * 0.1)}>
-            <rect x={x} y={132} width="168" height="56" rx="6" fill="#FFFFFF" stroke="#0B1D3A" strokeWidth="1.5" />
-            <text x={x + 84} y={166} textAnchor="middle" className="mt" style={{ fontSize: '15.5px' }} fill="#0B1D3A">{q}</text>
-          </g>
-        ))}
-        <g className="mn" style={d(1.7)}>
-          <rect x="40" y="244" width="480" height="116" rx="6" fill="#FFFFFF" stroke="#0891B2" strokeWidth="2.5" />
-          <rect x="54" y="258" width="40" height="40" rx="6" fill="#0B1D3A" />
-          <path d={TICK} transform="translate(63.5 289) scale(0.03)" fill="#35C3DE" />
-          <text x="106" y="276" className="mt" fill="#0B1D3A">AI register</text>
-          <text x="106" y="295" className="ms" fill="#33425C">Every use, its owner and its risk</text>
-          {[['12 uses', 54, 96], ['3 high risk', 160, 116], ['1 at intake', 286, 112]].map(([label, x, w]) => (
-            <g key={label}>
-              <rect x={x} y="314" width={w} height="30" rx="6" fill="#F1F5F9" stroke="#C5D0DE" />
-              <text x={x + w / 2} y="334" className="mp" textAnchor="middle" fill="#0B1D3A">{label}</text>
-            </g>
+    <div className={`aim${anim ? ' anim' : ''}`} role="img" aria-label={`How Provant brings AI under control, in an example firm. ${FOUND} uses of AI are found, ${UNLISTED} of them on nobody's list. Every one goes on a single AI register with an owner and a decision. The board gets proof it can show.`}>
+      <div aria-hidden="true">
+        <div className="aim-top"><b>{n}</b><span>uses of AI found.<em>{UNLISTED} were on nobody&#39;s list.</em></span></div>
+        <div className="aim-chips">
+          {USES.map(([use, known]) => (
+            <i key={use} className={`aim-chip ${known ? 'k' : 'n'}`} style={d(0.45 + order.indexOf(use) * 0.13)}>{known && <Tick fill="#0891B2" h={11} />}{use}</i>
           ))}
-        </g>
-        <Box x={20} y={412} w={250} t={2.45} pic="gate" title="Approval gate" sub="Go, limit or stop" />
-        <Box x={290} y={412} w={250} t={2.55} pic="review" title="Quarterly review" sub="Owners confirm it" />
-        <Box x={145} y={520} w={270} t={3.35} you pic="board" title="Your board" sub="Proof you can show" />
-      </svg>
-      <p className="aim-note">Tessel Group. Illustrative example.</p>
+        </div>
+        <div className="aim-key" style={d(after)}><span><i className="k"></i>Already on a list</span><span><i className="n"></i>Found by the review</span></div>
+        <svg className="aim-join" viewBox="0 0 100 58" preserveAspectRatio="none">
+          {[8, 29, 50, 71, 92].map((x, i) => (<path key={x} pathLength="1" style={d(after + 0.15 + i * 0.05)} d={`M${x} 6 C ${x} 34 50 26 50 56`} />))}
+        </svg>
+        <div className="aim-reg" style={d(after + 0.65)}>
+          <span className="aim-mark"><Tick fill="#35C3DE" h={18} /></span>
+          <div><b>One AI register</b><span>Every use gets an owner, a decision and a gate.</span></div>
+        </div>
+        <svg className="aim-join" viewBox="0 0 100 58" preserveAspectRatio="none" style={{ height: '40px' }}><path pathLength="1" style={d(after + 1.05)} d="M50 2 V56" /></svg>
+        <div className="aim-board" style={d(after + 1.45)}>Your board<em>Proof you can show</em></div>
+        <p className="aim-note">Tessel Group. Illustrative example.</p>
+      </div>
     </div>
   );
 }

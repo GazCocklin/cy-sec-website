@@ -2,19 +2,38 @@
 .ai-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:44px;align-items:center}
 @media (min-width:1000px){.ai-hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px}}
 /* Hero map: a white plate with an offset plate behind it, as the homepage hero cards have. */
-.aim-plate{position:relative;max-width:520px;width:100%;justify-self:end;margin:0 16px 16px 0}
-.aim-plate::before{content:"";position:absolute;inset:16px -16px -16px 16px;background:#16305A}
-.aim{position:relative;display:block;width:100%;height:auto;background:#E9EBEE}
-.aim text{font-family:'Red Hat Text',system-ui,sans-serif}
-.aim .mt{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:17px}
-.aim .ms{font-size:13px}
-.aim .mp{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:13px}
-.aim.anim .mn,.aim.anim .lf{opacity:0;animation:aimin .4s ease-out forwards}
-.aim.anim .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:aimdraw .5s ease-out forwards}
-@keyframes aimin{to{opacity:1}}
-@keyframes aimdraw{to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion:reduce){.aim.anim .mn,.aim.anim .lf{opacity:1;animation:none}.aim.anim .ln{stroke-dashoffset:0;animation:none}}
-.aim-note{position:relative;margin:0;padding:8px 14px 10px;background:#FFFFFF;color:#33425C;font-size:13px}
 /* Services: one ruled row each. */
 .ai-svc{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 40px;padding:24px 0;border-bottom:1px solid #C5D0DE}
 @media (min-width:860px){.ai-svc{grid-template-columns:minmax(0,1.1fr) minmax(0,1.8fr) minmax(0,1.2fr);align-items:baseline}}
+
+/* Hero: three steps drawn straight onto the navy (AiHeroMap.jsx): the uses found, the register, the board */
+.aim{position:relative;max-width:540px;width:100%;justify-self:end;color:#FFFFFF}
+.aim i,.aim em{font-style:normal}
+.aim-top{display:flex;gap:18px;align-items:flex-end;padding-bottom:18px}
+.aim-top b{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:900;font-size:clamp(84px,8.6vw,124px);line-height:.8;letter-spacing:-0.05em;font-variant-numeric:tabular-nums;color:#35C3DE;min-width:1.15em}
+.aim-top span{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:clamp(20px,1.9vw,25px);line-height:1.15;letter-spacing:-0.015em;padding-bottom:2px}
+.aim-top em{display:block;color:#B8C4D6}
+.aim-chips{display:flex;flex-wrap:wrap;gap:8px}
+.aim-chip{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:6px;font-weight:700;font-size:14px;white-space:nowrap;box-sizing:border-box}
+.aim-chip.k{background:#FFFFFF;color:#0B1D3A}
+.aim-chip.n{border:1.5px dashed #35C3DE;color:#FFFFFF;background:#0B1D3A}
+.aim-key{display:flex;flex-wrap:wrap;gap:6px 22px;padding-top:14px;font-size:13.5px;color:#B8C4D6}
+.aim-key span{display:inline-flex;align-items:center;gap:8px}
+.aim-key i{width:16px;height:12px;border-radius:3px;box-sizing:border-box}
+.aim-key i.k{background:#FFFFFF}.aim-key i.n{border:1.5px dashed #35C3DE}
+.aim-join{display:block;width:100%;height:58px}
+.aim-join path{fill:none;stroke:#35C3DE;stroke-width:2;vector-effect:non-scaling-stroke}
+.aim-reg{display:flex;gap:16px;align-items:center;background:#FFFFFF;color:#0B1D3A;border-radius:8px;padding:18px 20px}
+.aim-reg .aim-mark{padding:0;flex:none;width:48px;height:48px;border-radius:6px;background:#0B1D3A;display:flex;align-items:center;justify-content:center}
+.aim-reg b{display:block;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:22px;letter-spacing:-0.015em;line-height:1.15}
+.aim-reg span{display:block;color:#33425C;font-size:15px;line-height:1.3;padding-top:2px}
+.aim-board{background:#0B1D3A;display:flex;gap:12px;align-items:center;justify-content:center;border:1.5px solid #35C3DE;border-radius:8px;padding:14px 20px;font-family:'Red Hat Display',system-ui,sans-serif;font-weight:800;font-size:19px;letter-spacing:-0.01em}
+.aim-board em{font-family:'Red Hat Text',system-ui,sans-serif;font-weight:400;font-size:15px;color:#B8C4D6}
+.aim-note{margin:0;padding-top:14px;font-size:13px;color:#8FA1BD}
+.aim.anim .aim-chip,.aim.anim .aim-reg,.aim.anim .aim-board,.aim.anim .aim-key{opacity:0;animation:aimin .45s cubic-bezier(.2,.8,.2,1) forwards}
+.aim.anim .aim-chip{transform:translateY(6px)}
+.aim.anim .aim-join path{opacity:0;animation:aimin .5s ease-out forwards}
+@keyframes aimin{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.aim.anim .aim-chip,.aim.anim .aim-reg,.aim.anim .aim-board,.aim.anim .aim-key{opacity:1;transform:none;animation:none}.aim.anim .aim-join path{opacity:1;animation:none}}
+@media (max-width:999px){.aim{justify-self:start;max-width:600px}}
+@media (max-width:520px){.aim-chip{font-size:13px;height:30px;padding:0 10px}.aim-board{flex-direction:column;gap:2px}}

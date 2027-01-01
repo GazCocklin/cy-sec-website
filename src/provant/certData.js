@@ -2,7 +2,7 @@
 // page title and description. Moved here from the five legacy *LabsPage.jsx
 // files so one template (ProvantCertPage) can render every cert. Prices are
 // never literals: FAQ answers read them from the catalogue.
-import { priceOf, savingOf, lookup, formatPrice, CONTENT, EXAM_FORMAT } from '@/lib/catalogue';
+import { priceOf, savingOf, lookup, formatPrice, CONTENT, EXAM_FORMAT, hasExamMode } from '@/lib/catalogue';
 
 // The line search engines and link previews show for a cert page. It is separate from
 // the page's opening paragraph (description) so the partner claim can appear in search
@@ -10,6 +10,43 @@ import { priceOf, savingOf, lookup, formatPrice, CONTENT, EXAM_FORMAT } from '@/
 // not-official wording, and after it, so a shortened snippet can never show the claim
 // alone (canon brand.partner_status, lab pages). Kept under 155 characters.
 const searchLine = (lead) => `${lead} Independent practice, not official CompTIA content, from an authorised CompTIA training partner.`;
+
+// The practice answers that open a cert page's FAQ (Growth chat, 1-Jan-2027): people ask
+// for practice exams, practice questions and PBQ practice, so the page answers in those
+// words. Figures and prices come from the catalogue. A practice exam is described in
+// numbers only where the cert's sitting is listed in EXAM_FORMAT, the same test the mock
+// exam block uses; elsewhere the answer says only what the Exam Engine holds today.
+// free: the wording for the free taster labs, or leave out where a cert has none.
+function practiceFaqs({ key, short, code, free }) {
+  const mock = hasExamMode(key) ? EXAM_FORMAT[key] : null;
+  const pool = CONTENT[key];
+  const price = formatPrice(priceOf(`${key}_exam`));
+  const out = [];
+  if (mock) {
+    out.push({
+      q: `Is there a ${short} ${code} practice exam?`,
+      a: `Yes. The Exam Engine (${price}) has two modes. Exam Mode is a timed practice exam in the exam's own format: ${mock.labs} hands-on labs, then ${mock.mcqs} multiple-choice questions, on one ${mock.minutes}-minute clock, with a score out of 900 and ${mock.pass} to pass. Each sitting draws a different set from ${pool.mcqExam.toLocaleString('en-GB')} exam-only questions and ${pool.pbqExam} exam-only labs, and the report shows your three weakest domains. Study Mode is untimed practice questions with full reasoning. The practice exams are independently written by Provant and are not official CompTIA exam content, and the score is our estimate.`,
+    });
+  } else {
+    out.push({
+      q: `Are there ${short} practice questions as well as labs?`,
+      a: hasExamMode(key)
+        ? `Yes. The Exam Engine (${price}) has Study Mode, which is untimed practice questions with full reasoning, and a timed Exam Mode that mixes labs and questions. The questions are independently written by Provant and are not official CompTIA exam content.`
+        : `Yes. The Exam Engine (${price}) has Study Mode: untimed practice questions with full reasoning. Timed Exam Mode for ${short} is still being authored and unlocks on your account when it ships. The questions are independently written by Provant and are not official CompTIA exam content.`,
+    });
+  }
+  out.push({
+    q: `How do I practise ${short} performance-based questions (PBQs)?`,
+    a: `By doing them. Each lab on this page is PBQ practice: a simulated system with a brief, a fault to find and a scoring checklist, mapped to ${code} objectives. There are ${pool.sellableLabs} labs across two packs${mock ? `, and every practice exam in the Exam Engine opens with ${mock.labs} more` : ''}. For what a PBQ is and how it is scored, see our explainer: What is a CompTIA PBQ? at /what-is-a-comptia-pbq.`,
+  });
+  if (free) {
+    out.push({
+      q: `Can I try ${short} practice labs for free?`,
+      a: `Yes. Two taster labs are free: ${free}. Open either from the lab list on this page and create a free Provant Learn account to start it. No card is needed.`,
+    });
+  }
+  return out;
+}
 
 const secplus = (() => {
   const PACK1_LABS = [
@@ -108,6 +145,7 @@ const netplus = (() => {
     { num: 5, title: 'SNMP multi-site bandwidth and interface fault triage',      diff: 'Expert',       time: 20, obj: '2.1 / 3.2 / 5.4 / 5.5', tool: 'NETPULSE NMS' },
   ];
   const FAQ = [
+    ...practiceFaqs({ key: 'netplus', short: 'Network+', code: 'N10-009', free: 'a switch port fault and a workstation connectivity triage' }),
     {
       q: 'How realistic is the Cisco IOS environment in the labs?',
       a: "A representative Cisco IOS environment — not a click-through simulator, but also not Cisco's actual licensed IOS firmware. The Foundation Labs put you in an IOS-style CLI where you type show running-config, show vlan brief, show interfaces trunk and other diagnostic commands, get realistic output, and make configuration changes that affect the lab state. The available commands panel guides what's possible in each scenario, but you type every command yourself.",
@@ -145,9 +183,9 @@ const netplus = (() => {
     pack1Labs: PACK1_LABS,
     pack2Labs: PACK2_LABS,
     faq: FAQ,
-    title: 'CompTIA Network+ N10-009 Practice Labs | Provant Learn',
-    description: '10 hands-on Network+ N10-009 simulation labs across 2 tiers. Cisco IOS-style CLI environments, FL-NETSIM network topology, NETCAP packet analyser, and NETPULSE NMS. One-time purchase, Lifetime access.',
-    searchDescription: searchLine('Network+ N10-009 hands-on PBQ practice labs.'),
+    title: 'CompTIA Network+ N10-009 Practice Exam and PBQ Labs | Provant Learn',
+    description: `Network+ N10-009 practice: ${CONTENT.netplus.sellableLabs} hands-on PBQ labs, a timed practice exam scored out of 900, and study questions with full reasoning. Two labs are free to try. One-off payment, lifetime access.`,
+    searchDescription: searchLine('Network+ N10-009 practice exam and PBQ labs.'),
   };
 })();
 
@@ -167,6 +205,7 @@ const cysa = (() => {
     { num: 5, title: 'Credential harvesting and ransomware staging — multi-server eradication',       diff: 'Expert',       time: 25, obj: '1.2 / 1.4 / 2.2 / 3.3', tool: 'Linux CLI' },
   ];
   const FAQ = [
+    ...practiceFaqs({ key: 'cysa', short: 'CySA+', code: 'CS0-004' }),
     {
       q: 'How realistic is the CLI environment in the CySA+ labs?',
       a: "A representative Linux environment — not a click-through simulator, but also not a containerised Linux VM. The Foundation Labs put you in a Linux-style CLI where you type ps, netstat, grep, less and other diagnostic commands across log files and system state, get realistic output, and make containment decisions that affect the lab state. The available commands panel guides what's possible in each scenario, but you type every command yourself.",
@@ -204,8 +243,8 @@ const cysa = (() => {
     pack1Labs: PACK1_LABS,
     pack2Labs: PACK2_LABS,
     faq: FAQ,
-    title: 'CompTIA CySA+ CS0-004 Practice Labs | Provant Learn',
-    description: '10 hands-on CySA+ CS0-004 simulation labs across 2 tiers. Realistic CLI investigation, Arclight SIEM triage, and NETSCAN PRO vulnerability assessment. One-time purchase, Lifetime access.',
+    title: 'CompTIA CySA+ CS0-004 PBQ Practice Labs | Provant Learn',
+    description: `CySA+ CS0-004 practice: ${CONTENT.cysa.sellableLabs} hands-on PBQ labs covering CLI investigation, Arclight SIEM triage and NETSCAN PRO vulnerability assessment, plus study questions with full reasoning. One-off payment, lifetime access.`,
     searchDescription: searchLine('CySA+ CS0-004 hands-on PBQ practice labs.'),
   };
 })();
@@ -226,6 +265,7 @@ const aplus_core1 = (() => {
     { num: 5, title: 'Degraded array rebuild and backplane fault',     diff: 'Expert',       time: 25, obj: '3.0 / 5.0', tool: 'ARRAYOPS' },
   ];
   const FAQ = [
+    ...practiceFaqs({ key: 'aplus_core1', short: 'A+ Core 1', code: '220-1201' }),
     {
       q: 'What does an A+ Core 1 lab look like in Provant Learn?',
       a: 'Each lab puts you in a structured diagnostic workflow — a hardware fault, a mobile sync issue, a virtualisation misconfiguration — and asks you to identify the cause and the fix. The environments are representative tooling: console dashboards for hardware health, CLI-style diagnostic prompts, mobile device configuration screens, and topology diagnostic interfaces. They mirror the kind of decision-making the 220-1201 PBQs test, not actual hardware or networking equipment.',
@@ -263,7 +303,7 @@ const aplus_core1 = (() => {
     pack1Labs: PACK1_LABS,
     pack2Labs: PACK2_LABS,
     faq: FAQ,
-    title: 'CompTIA A+ Core 1 (220-1201) Practice Labs | Provant Learn',
+    title: 'CompTIA A+ Core 1 (220-1201) PBQ Practice Labs | Provant Learn',
     description: 'Hands-on CompTIA A+ Core 1 (220-1201) PBQ practice labs covering mobile devices, networking, hardware, virtualisation, and troubleshooting. Realistic diagnostic workflows. One-time purchase, lifetime access.',
     searchDescription: searchLine('A+ Core 1 (220-1201) hands-on PBQ practice labs.'),
   };
@@ -285,6 +325,7 @@ const aplus_core2 = (() => {
     { num: 5, title: 'Domain join, GPO application and profile corruption', diff: 'Expert',       time: 25, obj: '1.0',       tool: 'DOMAINOPS' },
   ];
   const FAQ = [
+    ...practiceFaqs({ key: 'aplus_core2', short: 'A+ Core 2', code: '220-1202' }),
     {
       q: 'What does an A+ Core 2 lab look like in Provant Learn?',
       a: 'Each lab puts you in a structured Windows admin or incident-response workflow — auditing user accounts, quarantining malware, recovering an OS, walking through a backup drill — and asks you to identify the cause and the fix. The environments are representative tooling: Windows admin and storage console panels, a service-desk ticket queue, an endpoint hardening console, a WinRE-style recovery console, and identity, permission and backup management dashboards. They mirror the kind of decision-making the 220-1202 PBQs test, not actual Windows machines.',
@@ -322,7 +363,7 @@ const aplus_core2 = (() => {
     pack1Labs: PACK1_LABS,
     pack2Labs: PACK2_LABS,
     faq: FAQ,
-    title: 'CompTIA A+ Core 2 (220-1202) Practice Labs | Provant Learn',
+    title: 'CompTIA A+ Core 2 (220-1202) PBQ Practice Labs | Provant Learn',
     description: 'Hands-on CompTIA A+ Core 2 (220-1202) PBQ practice labs covering operating systems, security, software troubleshooting, and operational procedures. Realistic Windows admin and incident-response workflows. One-time purchase, lifetime access.',
     searchDescription: searchLine('A+ Core 2 (220-1202) hands-on PBQ practice labs.'),
   };

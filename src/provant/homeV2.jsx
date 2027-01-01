@@ -443,23 +443,6 @@ export function GrcVisual() {
 const SHADOW_DARK = '0 34px 70px -24px rgba(1,6,16,.85)';
 
 // Learn hero: the page's own typing terminal (children) in front of two real lab screens.
-export function LearnStage({ children }) {
-  const ref = useRef(null);
-  const on = useArrive();
-  useDrift(ref);
-  return (
-    <div ref={ref} className={`ls${on ? ' hv-on' : ''}`}>
-      <div className="hv-in ls-a" style={{ '--i': 1 }}><div className="hv-l" style={{ '--d': 14 }}>
-        <img src="/screenshots/fl-fortiguard.png" width="919" height="595" alt="A Provant Learn lab: a firewall policy auditor listing nine rules and their hit counts" style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '10px', boxShadow: SHADOW_DARK }} />
-      </div></div>
-      <div className="hv-in ls-b" style={{ '--i': 2 }}><div className="hv-l" style={{ '--d': 26, boxShadow: SHADOW_DARK, borderRadius: '10px' }}>{children}</div></div>
-      <div className="hv-in ls-c" style={{ '--i': 3 }}><div className="hv-l" style={{ '--d': 42 }}>
-        <img src="/screenshots/fl-netcap.png" width="914" height="589" alt="A Provant Learn lab: a packet-capture tool tracing traffic that bypasses the firewall" style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '10px', boxShadow: SHADOW_DARK }} />
-      </div></div>
-    </div>
-  );
-}
-
 // A running exam clock, starting from the time shown in the Exam Mode screenshot.
 export function ExamTimer() {
   const ref = useRef(null);

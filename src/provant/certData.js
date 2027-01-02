@@ -55,8 +55,10 @@ const packNames = (labs) => labs.filter((l) => !l.free).map((l) => l.title).join
 
 const secplus = (() => {
   const PACK1_LABS = [
-    { num: 'F', title: 'SSH Hardening: Daemon Configuration Review', diff: 'Easy', obj: '4.1', tool: 'Command line', free: true, learnPath: '/pbq-lab/comptia-security-plus/lab/2e5a8b1f-3c4d-4f6a-9b7c-1d2e3f4a5b6c' },
+    // Firewall taster first: the hero button opens the first free lab, and the Security+ advert
+    // shows the firewall console (Gaz, Growth chat, 2-Jan-2027).
     { num: 'F', title: 'Firewall Policy Audit: Remote Access', diff: 'Easy', obj: '4.5', tool: 'Firewall console', free: true, learnPath: '/pbq-lab/comptia-security-plus/lab/bd52d4ae-b8fa-49a8-b8c3-6d6b13fe720a' },
+    { num: 'F', title: 'SSH Hardening: Daemon Configuration Review', diff: 'Easy', obj: '4.1', tool: 'Command line', free: true, learnPath: '/pbq-lab/comptia-security-plus/lab/2e5a8b1f-3c4d-4f6a-9b7c-1d2e3f4a5b6c' },
     { num: 1, title: 'Exposed Configuration File', diff: 'Easy', time: 8, obj: '3.3', tool: 'Command line' },
     { num: 2, title: 'Sensitive Data Egress: DLP Policy Triage', diff: 'Easy', time: 10, obj: '4.5', tool: 'Data loss prevention console' },
     { num: 3, title: 'Insecure Legacy Services', diff: 'Intermediate', time: 30, obj: '2.5', tool: 'Command line' },
